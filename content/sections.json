@@ -5,22 +5,26 @@
       "mid": [],
       "bottom": []
     },
-    "chill-zone": {
-      "top": [],
-      "bottom": []
-    },
     "blog": {
       "top": [],
       "bottom": []
     },
     "about": {
       "top": [],
-      "bottom": [
+      "bottom": []
+    },
+    "chill-zone": {
+      "top": [],
+      "bottom": []
+    },
+    "gallery": {
+      "top": [
         {
           "type": "strip",
-          "ref": "about"
+          "ref": "gallery"
         }
-      ]
+      ],
+      "bottom": []
     }
   },
   "panels": {

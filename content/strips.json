@@ -40,6 +40,13 @@
         "t": "Stay Tuned ",
         "s": "ticket"
       }
+    ],
+    "gallery": [
+      {
+        "t": "Keep Calm",
+        "s": "sweep",
+        "i": "shades"
+      }
     ]
   }
 }
