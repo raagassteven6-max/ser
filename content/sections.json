@@ -1,0 +1,32 @@
+{
+  "pages": {
+    "home": {
+      "top": [],
+      "mid": [],
+      "bottom": []
+    },
+    "chill-zone": {
+      "top": [],
+      "bottom": []
+    },
+    "blog": {
+      "top": [],
+      "bottom": []
+    },
+    "about": {
+      "top": [],
+      "bottom": [
+        {
+          "type": "strip",
+          "ref": "about"
+        }
+      ]
+    }
+  },
+  "panels": {
+    "main": {
+      "side": "both"
+    }
+  },
+  "names": {}
+}
