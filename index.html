@@ -784,7 +784,7 @@
 
 @layer utilities {
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    :not(.st-prev, .st-prev *), :not(.st-prev, .st-prev *)::before, :not(.st-prev, .st-prev *)::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 }
 @layer utilities {
@@ -1482,10 +1482,10 @@
   @keyframes mk-blink { 50% { opacity: .25; } }
   @keyframes mk-shine { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
   /* paused or reduced motion: everything holds a good-looking still frame */
-  html.os.still .mk, html.os.still .mk * { animation: none !important; }
+  html.os.still .mk:not(.st-prev .mk), html.os.still .mk *:not(.st-prev *) { animation: none !important; }
   html.os.still .mk .sw, html.os.still .mk .dr { opacity: 1; } html.os.still .mk .bub { opacity: .8; } html.os.still .mk .g1 { transform: translate(-.5px, 0); } html.os.still .mk .g2 { transform: translate(.5px, 0); }
   @media (prefers-reduced-motion: reduce) {
-    .mk, .mk * { animation: none !important; }
+    .mk:not(.st-prev .mk), .mk *:not(.st-prev *) { animation: none !important; }
     .mk .sw, .mk .dr { opacity: 1; } .mk .bub { opacity: .8; } .mk .g1 { transform: translate(-.5px, 0); } .mk .g2 { transform: translate(.5px, 0); }
   }
 
@@ -1569,6 +1569,26 @@
     html.os .wu-radar b { opacity: .8; } html.os .wu-radar .sw { transform: rotate(40deg); }
     html.os .nm.en { opacity: 1; } html.os .nm.en i { opacity: 1; transform: none; }
     html.os .nm .w { clip-path: none; filter: none; opacity: 1; }
+  }
+}
+
+/* ---- page sections (strip / What's Up! / name box) ---- */
+@layer os {
+  html.os .sec-slot { display: contents; }
+  html.os:not(.in-app) .os-more > .sec-slot:empty { display: none; }
+  html.os.in-app .sec-slot { display: grid; gap: .875rem; padding: .875rem 1rem; }
+  html.os.in-app .sec-slot[data-pos="top"] { padding-block-end: 0; }
+  html.os.in-app .sec-slot[data-pos="bottom"] { padding-block-start: 0; }
+  html.os.in-app .sec-slot:empty { display: none; }
+  html.os .os-namebox { grid-column: 1 / -1; padding: 0; overflow: hidden; }
+  html.os .os-namebox .wu-name { margin: 0; border: 0; border-radius: 0; min-block-size: 11rem; background: transparent; }
+  html.os .os-wu.no-side { grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); }
+  html.os .wu-side.one .wu-radar { border-block-end: 0; flex: 1; aspect-ratio: auto; min-block-size: 14rem; }
+  html.os .wu-side.one .wu-name { flex: 1; }
+  @media (max-width: 48rem) {
+    html.os .os-wu.no-side { grid-template-columns: minmax(0, 1fr); }
+    html.os.in-app .sec-slot { padding: .75rem; gap: .75rem; }
+    html.os .wu-side.one .wu-radar { border-inline-end: 0; aspect-ratio: auto; min-block-size: 9rem; }
   }
 }
 
@@ -1906,6 +1926,28 @@
   .ed-look input[type="color"] { inline-size: 2.2rem; padding: 0; cursor: pointer; }
   .ed-tools select[data-st] { inline-size: 6rem; }
 
+  /* page sections screen */
+  .sc-ed { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; margin-block-start: .6rem; }
+  .sc-ed > * { min-inline-size: 0; }
+  .sc-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .sc-tabs button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-bg, var(--fill)); font-weight: 700; }
+  .sc-n { display: inline-block; min-inline-size: 1.2rem; padding: 0 .3rem; border-radius: 1rem; background: var(--accent); color: #fff; font: 700 .7rem/1.2rem var(--sans); text-align: center; }
+  #sc-body { display: grid; gap: .9rem; }
+  .sc-pos { display: grid; gap: .5rem; padding: .8rem .9rem; border: 1px solid var(--hair); border-radius: var(--r-s); background: var(--fill); }
+  .sc-pos h3 { margin: 0; font: 700 .95rem var(--sans); }
+  .sc-pos h3 small { display: block; font-weight: 400; color: var(--text-2); }
+  .sc-pos > button { justify-self: start; }
+  .sc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .sc-row { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; justify-content: space-between; padding: .55rem .7rem; border: 1px solid var(--hair); border-radius: var(--r-s); background: var(--bg, #fff); }
+  .sc-main { display: grid; gap: .1rem; min-inline-size: 0; flex: 1 1 14rem; }
+  .sc-main b { overflow-wrap: anywhere; }
+  .sc-main small { color: var(--text-2); }
+  .sc-tag { justify-self: start; padding: 0 .45rem; border-radius: 1rem; background: var(--hair); font: 700 .68rem/1.4rem var(--sans); letter-spacing: .03em; text-transform: uppercase; }
+  .sc-btns { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+  .sc-btns select { min-inline-size: 0; max-inline-size: 11rem; }
+  .sc-empty { color: var(--text-2); font-style: italic; padding: .3rem .1rem; }
+  .sc-help { margin: .5rem 0 0; padding-inline-start: 1.1rem; display: grid; gap: .35rem; }
+
   /* logo strip editor */
   .st-ed { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; margin-block-start: .6rem; }
   .st-ed > * { min-inline-size: 0; }
@@ -1999,26 +2041,16 @@
 </div>
 
 <section class="os-more" aria-label="More from the archive">
+  <div class="sec-slot" data-pos="top"></div>
   <a class="os-panel os-gal" id="os-gal" href="#/gallery" hidden></a>
   <a class="os-panel os-gal" id="os-post" href="#/blog" hidden></a>
-  <div class="os-marks" id="os-marks" data-strip="home" role="img" aria-label="Collected marks"></div>
-  <section class="os-panel os-wu" id="os-wu" aria-label="What's Up!">
-    <div class="wu-text">
-      <div class="wu-md md" id="wu-md"></div>
-      <p class="wu-arrows" aria-hidden="true">&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</p>
-      <div class="wu-foot" aria-hidden="true"><span class="wu-chk"></span><span>What's up!</span><span class="wu-fig"></span><span>001 // Now</span></div>
-    </div>
-    <div class="wu-stack" id="wu-stack"></div>
-    <div class="wu-side">
-      <div class="wu-radar" id="wu-radar" aria-hidden="true"></div>
-      <div class="wu-name" id="wu-name"></div>
-    </div>
-  </section>
+  <div class="sec-slot" data-pos="mid"></div>
   <div class="os-panel worn2"><div class="os-bar" style="--g:30%"><span>Latest</span><span>Blog</span></div><div class="os-pbody" id="os-latest"><p class="os-dim">Loading…</p></div></div>
   <div class="os-panel"><div class="os-bar" style="--g:22%"><span>Now playing</span><span>Chill zone</span></div>
     <div class="os-pbody"><div class="os-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="os-big">Zen corner</p><p class="os-dim">Scenes, lo-fi and ambient sound for when I need to slow down.</p><a class="os-link" href="#/chill-zone/zen-corner">▶ Open</a></div></div>
   <div class="os-panel worn"><div class="os-bar" style="--g:46%"><span>Featured</span><span>Projects</span></div><div class="os-pbody" id="os-feature"><p class="os-dim">Loading…</p></div></div>
+  <div class="sec-slot" data-pos="bottom"></div>
 </section>
 
 
@@ -4387,6 +4419,7 @@ function mainScreen() {
     <header class="adm-bar">
       <b class="adm-repo">${esc(A.repo.owner)}/${esc(A.repo.repo)}</b>
       <div class="adm-acts">
+        <button type="button" data-a="sections" title="Choose which strips, What's Up! boxes and name boxes each page shows, and where">Page sections</button>
         <button type="button" data-a="whatsup" title="Write the What's Up! box on the home page">What's Up!</button>
         <button type="button" data-a="strips" title="Change the pixel logos on the home page">Logo strip</button>
         <button type="button" data-a="newpage" title="Add a page to one of my page types, like a new blog post or model">New page</button>
@@ -4443,6 +4476,7 @@ function welcome() {
     <h2>Pick a file, or add something</h2>
     <p>Pick a file on the left to edit it. Everything I change waits here until I press <b>Publish</b>, which saves it all to GitHub in one go.</p>
     <details class="adm-quick" open><summary>The quick way</summary><ol>
+      <li><b>Page sections</b> chooses what each page shows (logo strips, What's Up! boxes, name boxes) and whether it sits at the top, middle or bottom.</li>
       <li><b>What's Up!</b> opens the box on the home page, where I can write whatever is going on right now.</li>
       <li><b>Logo strip</b> is where I choose the pixel logos on the home page: the words, the design and the icon for each.</li>
       <li><b>New page type</b> makes a new app on the desktop (once per kind of content).</li>
@@ -4475,6 +4509,7 @@ async function paintMain() {
   if (token !== A.token) return;
   if (proj) { projectEditor(host, head + tail, path, text); return; }
   if (path === STRIPS_PATH) { stripEditor(host, head, path, text); return; }
+  if (path === SEC_PATH) { sectionsEditor(host, head, path, text); return; }
   A.fm = null;
   const isMd = kind === "md";
   host.innerHTML = `${head}${tail}
@@ -4759,7 +4794,8 @@ function stripEditor(host, head, path, text) {
   }
   for (const k of Object.keys(data.strips)) data.strips[k] = (Array.isArray(data.strips[k]) ? data.strips[k] : []).map(x => typeof x === "string" ? { t: x } : { ...x });
   if (!data.strips.home) data.strips.home = STRIP_DEFAULT.map(x => ({ ...x }));
-  const st = { name: "home", sel: 0 }, items = () => data.strips[st.name];
+  const st = { name: A.pickStrip && data.strips[A.pickStrip] ? A.pickStrip : "home", sel: 0 }, items = () => data.strips[st.name];
+  A.pickStrip = "";
   const styleOpts = cur => `<option value="">Design: Auto</option>` + LOGO_ORDER.map(k => `<option value="${k}"${cur === k ? " selected" : ""}>${esc(LOGO_NAMES[k])}</option>`).join("");
   const iconOpts = cur => `<option value="">Icon: Auto (from emoji)</option><option value="none"${cur === "none" ? " selected" : ""}>Icon: None</option>` + Object.keys(ICON_NAMES).map(k => `<option value="${k}"${cur === k ? " selected" : ""}>${esc(ICON_NAMES[k])}</option>`).join("");
   host.innerHTML = `${head}<div class="st-ed">
@@ -4829,11 +4865,111 @@ function stripEditor(host, head, path, text) {
 }
 
 const WHATSUP = "content/whatsup.md";
-const whatsUpTemplate = () => `---\nname: Steven Edward Raagas\nkatakana: スティーブン エドワード ラーガス\nbaybayin: ᜐ᜔ᜆᜒᜊᜒᜈ᜔ ᜁᜇ᜔ᜏᜍ᜔ᜇ᜔ ᜍᜀᜄᜐ᜔\n---\nWrite what is going on with me right now. ==Highlight== a few words like this, or add links and lists.\n\nThe three lines at the top are my name in the three writings on the home page. Each is separated by spaces, one word each.\n`;
-function openWhatsUp() {
-  if (!merged().has(WHATSUP)) { stagePut(WHATSUP, { text: whatsUpTemplate(), size: 0 }); note("Made the What's Up! box. It goes live when I publish."); }
-  A.open = WHATSUP; A.cwd = "content"; A.screen = "edit";
+const whatsUpTemplate = () => `Write what is going on with me right now. ==Highlight== a few words like this, or add links, lists and **bold**.\n\nThis text sits in a What's Up! box. The box looks after the moving title, so I only write the words.\n`;
+function openPanelText(id) {
+  const file = panelFile(id);
+  if (!merged().has(file)) { stagePut(file, { text: whatsUpTemplate(), size: 0 }); note("Made the text for this What's Up! box. It goes live when I publish."); }
+  A.open = file; A.cwd = dirOf(file); A.screen = "edit";
   paintTree(); paintMain(); paintBar();
+}
+const openWhatsUp = () => openPanelText("main");
+
+/* ---- the Page sections screen: which strip / What's Up! box / name box each page shows, and where ---- */
+function openSections() {
+  if (!merged().has(SEC_PATH)) { stagePut(SEC_PATH, { text: JSON.stringify(secDefault(), null, 2), size: 0 }); note("Made the page sections file. It goes live when I publish."); }
+  A.open = SEC_PATH; A.cwd = "content"; A.screen = "edit";
+  paintTree(); paintMain(); paintBar();
+}
+async function stripNames() {
+  try { const d = JSON.parse(await readFile(STRIPS_PATH)); const k = Object.keys(d.strips || {}); return k.length ? k : ["home"]; } catch { return ["home"]; }
+}
+function sectionsEditor(host, head, path, text) {
+  let raw = null; try { raw = JSON.parse(text); } catch { /* handled below */ }
+  if (!raw || typeof raw !== "object") {
+    host.innerHTML = `${head}<p class="adm-err">This file is not in the shape the editor expects.</p><button type="button" class="primary" id="sc-reset">Start over with the built-in layout</button>`;
+    $a("#sc-reset").onclick = () => { setText(path, JSON.stringify(secDefault(), null, 2)); paintTree(); paintBar(); paintMain(); };
+    return;
+  }
+  const data = secClean(raw), st = { page: "home" };
+  data.panels.main ||= { side: "both" };
+  const pg = (page = st.page) => { const o = (data.pages[page] ||= {}); for (const [k] of secPositions(page)) o[k] ||= []; return o; };
+  const save = () => { setText(path, JSON.stringify(data, null, 2)); paintTree(); paintBar(); };
+  const label = x => x.type === "strip" ? `Logo strip “${x.ref}”` : x.type === "whatsup" ? (x.ref === "main" ? "What's Up! box" : `What's Up! box “${x.ref}”`) : (x.ref === "main" ? "Name box" : `Name box “${x.ref}”`);
+  const sub = x => x.type === "strip" ? "Scrolling pixel logos" : x.type === "whatsup" ? `Your text, the moving title${data.panels[x.ref]?.side && data.panels[x.ref].side !== "none" ? " and the " + SEC_SIDES[data.panels[x.ref].side].toLowerCase() : ""}` : "Your name in three writings, one at a time";
+  host.innerHTML = `${head}<div class="sc-ed">
+    <p class="hint">Pick a page, then choose what shows at each position. The home page has Top, Middle and Bottom. Other pages show Top and Bottom around their own content. Nothing here changes the site until I publish.</p>
+    <div class="sc-tabs" role="tablist" aria-label="Page" id="sc-tabs"></div>
+    <div id="sc-body"></div>
+    <details class="st-box"><summary>What can I add?</summary>
+      <ul class="sc-help"><li><b>Logo strip</b>: a row of pixel logos that slides along. I change the words, designs and icons in the Logo strip editor. I can make more than one strip.</li>
+      <li><b>What's Up! box</b>: my own text with the lit-up title, and a radar and name box beside it if I want them. I write the text in the same editor as my pages.</li>
+      <li><b>Name box</b>: my name in English letters, Katakana and Baybayin, shown one at a time.</li></ul></details>
+  </div>`;
+  const paintTabs = () => { $a("#sc-tabs").innerHTML = SEC_PAGES.map(([k, n]) => { const c = secPositions(k).reduce((t, [p]) => t + ((data.pages[k] || {})[p] || []).length, 0); return `<button type="button" role="tab" data-sc="page" data-p="${k}" aria-selected="${k === st.page}">${esc(n)}${c ? ` <span class="sc-n">${c}</span>` : ""}</button>`; }).join(""); };
+  const paintBody = () => {
+    const o = pg(), poss = secPositions(st.page);
+    $a("#sc-body").innerHTML = poss.map(([pos, name, desc]) => {
+      const list = o[pos];
+      return `<section class="sc-pos" data-pos="${pos}"><h3>${esc(name)} <small>${esc(desc)}</small></h3>
+        <ol class="sc-list">${list.length ? list.map((x, i) => `<li class="sc-row" data-pos="${pos}" data-i="${i}">
+          <span class="sc-main"><span class="sc-tag" data-t="${x.type}">${esc(SEC_TYPES[x.type])}</span><b>${esc(label(x))}</b><small>${esc(sub(x))}</small></span>
+          <span class="sc-btns">${x.type === "strip" ? `<button type="button" data-sc="edit-strip">Edit logos</button>` : x.type === "whatsup" ? `<button type="button" data-sc="edit-text">Edit text</button><button type="button" data-sc="edit-look">Layout</button>` : `<button type="button" data-sc="edit-name">Edit name</button>`}
+            <select class="sc-mv" aria-label="Move to another position">${poss.map(([p, n]) => `<option value="${p}"${p === pos ? " selected" : ""}>${p === pos ? "Position: " : "Move to "}${esc(n)}</option>`).join("")}</select>
+            <button type="button" data-sc="up" aria-label="Move up"${i === 0 ? " disabled" : ""}>↑</button><button type="button" data-sc="dn" aria-label="Move down"${i === list.length - 1 ? " disabled" : ""}>↓</button>
+            <button type="button" data-sc="rm" class="danger" title="Take it off this page. The strip, text or name itself is kept.">Remove</button></span></li>`).join("") : `<li class="sc-empty">Nothing here.</li>`}</ol>
+        <button type="button" data-sc="add" data-pos="${pos}">+ Add to ${esc(name.toLowerCase())}</button></section>`;
+    }).join("");
+  };
+  const paintAll = () => { paintTabs(); paintBody(); };
+  paintAll();
+  const uniq = (base, taken) => { let n = base, i = 2; while (taken.includes(n)) n = `${base}-${i++}`; return n; };
+  const ed = $a(".sc-ed", host);
+  ed.addEventListener("change", e => {
+    if (!e.target.classList.contains("sc-mv")) return;
+    const row = e.target.closest(".sc-row"), from = pg()[row.dataset.pos], [x] = from.splice(+row.dataset.i, 1);
+    pg()[e.target.value].push(x); save(); paintAll(); note(`Moved to ${secPositions(st.page).find(p => p[0] === e.target.value)[1].toLowerCase()}.`);
+  });
+  ed.addEventListener("click", async e => {
+    const b = e.target.closest("[data-sc]"); if (!b) return;
+    const a = b.dataset.sc;
+    if (a === "page") { st.page = b.dataset.p; paintAll(); return; }
+    if (a === "add") {
+      const pos = b.dataset.pos, strips = await stripNames();
+      const pans = [...new Set(["main", ...Object.keys(data.panels)])], nms = [...new Set(["main", ...Object.keys(data.names)])];
+      const fd = await ask({ title: `Add to ${secPositions(st.page).find(p => p[0] === pos)[1].toLowerCase()} of ${SEC_PAGES.find(p => p[0] === st.page)[1]}`, ok: "Add", html: `<label>What to add<select name="what">
+        <optgroup label="Logo strips">${strips.map(n => `<option value="strip:${esc(n)}">Logo strip “${esc(n)}”</option>`).join("")}<option value="strip:+">New logo strip…</option></optgroup>
+        <optgroup label="What's Up! boxes">${pans.map(n => `<option value="whatsup:${esc(n)}">What's Up! box${n === "main" ? "" : ` “${esc(n)}”`}</option>`).join("")}<option value="whatsup:+">New What's Up! box…</option></optgroup>
+        <optgroup label="Name boxes">${nms.map(n => `<option value="name:${esc(n)}">Name box${n === "main" ? "" : ` “${esc(n)}”`}</option>`).join("")}<option value="name:+">New name box…</option></optgroup></select></label>
+        <small class="hint">“New” makes a fresh one to edit. Picking an existing one shows the same thing on this page too.</small>` });
+      if (!fd) return;
+      let [type, ref] = String(fd.get("what")).split(":");
+      if (ref === "+") {
+        if (type === "strip") { ref = uniq(st.page, strips); let d; try { d = JSON.parse(await readFile(STRIPS_PATH)); } catch { d = { strips: { home: STRIP_DEFAULT } }; } d.strips ||= {}; d.strips[ref] = [{ t: "New Logo" }]; if (merged().has(STRIPS_PATH)) setText(STRIPS_PATH, JSON.stringify(d, null, 2)); else stagePut(STRIPS_PATH, { text: JSON.stringify(d, null, 2), size: 0 }); }
+        else if (type === "whatsup") { ref = uniq(st.page, pans); data.panels[ref] = { side: "both" }; }
+        else { ref = uniq(st.page, nms); data.names[ref] = { en: NAME_DEFAULT.en, jp: NAME_DEFAULT.jp, bay: NAME_DEFAULT.bay }; }
+      }
+      pg()[pos].push({ type, ref }); save(); paintAll();
+      note(ref !== "main" && fd.get("what").endsWith("+") ? `Added a new ${SEC_TYPES[type].toLowerCase()}. Use its Edit button to change it.` : `Added the ${SEC_TYPES[type].toLowerCase()}.`);
+      return;
+    }
+    const row = b.closest(".sc-row"); if (!row) return;
+    const list = pg()[row.dataset.pos], i = +row.dataset.i, x = list[i];
+    if (a === "rm") { list.splice(i, 1); save(); paintAll(); return; }
+    if (a === "up" && i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; save(); paintBody(); return; }
+    if (a === "dn" && i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; save(); paintBody(); return; }
+    if (a === "edit-strip") { A.pickStrip = x.ref; openStrips(); return; }
+    if (a === "edit-text") { openPanelText(x.ref); return; }
+    if (a === "edit-look") {
+      const cur = (data.panels[x.ref] || {}).side || "both";
+      const fd = await ask({ title: "What's Up! box layout", ok: "Save", html: `<label>Beside the text<select name="side">${Object.entries(SEC_SIDES).map(([k, n]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label><small class="hint">The lit-up title is always there. The radar and the name box are optional.</small>` });
+      if (!fd) return; data.panels[x.ref] = { side: SEC_SIDES[fd.get("side")] ? fd.get("side") : "both" }; save(); paintBody(); return;
+    }
+    if (a === "edit-name") {
+      const cur = data.names[x.ref] || {}, v = k => esc(cur[k] || NAME_DEFAULT[k]);
+      const fd = await ask({ title: x.ref === "main" ? "My name" : `Name “${x.ref}”`, ok: "Save", html: `<label>English letters<input name="en" maxlength="60" value="${v("en")}"></label><label>Katakana<input name="jp" maxlength="60" value="${v("jp")}" lang="ja"></label><label>Baybayin<input name="bay" maxlength="60" value="${v("bay")}" lang="tl"></label><small class="hint">Up to four words in each. Every writing has its own movement. Empty fields use the built-in spelling.</small>` });
+      if (!fd) return; data.names[x.ref] = { en: String(fd.get("en")).trim(), jp: String(fd.get("jp")).trim(), bay: String(fd.get("bay")).trim() }; save(); note("Saved. The name changes on the site when I publish."); return;
+    }
+  });
 }
 
 async function newPage() {
@@ -4976,6 +5112,7 @@ function onClick(e) {
   else if (a === "undel") { A.pend.delete(p); persist(); paintTree(); paintBar(); note("Kept. It won't be deleted.", "ok"); }
   else if (a === "back") { A.open = ""; A.screen = "list"; paintTree(); paintMain(); }
   else if (a === "whatsup") openWhatsUp();
+  else if (a === "sections") openSections();
   else if (a === "strips") openStrips();
   else if (a === "newpage") newPage();
   else if (a === "newtype") newType();
@@ -5784,8 +5921,8 @@ async function loadStrips(paths) {
   return STRIPS = { strips: { home: STRIP_DEFAULT, ...(data && data.strips && typeof data.strips === "object" ? data.strips : {}) } };
 }
 /* any element with data-strip="name" gets that strip. Today only the home page has one; new pages can add more. */
-async function hydrateStrips(paths) {
-  const hosts = [...document.querySelectorAll("[data-strip]")]; if (!hosts.length) return;
+async function hydrateStrips(paths, root = document) {
+  const hosts = [...root.querySelectorAll("[data-strip]")]; if (!hosts.length) return;
   const d = await loadStrips(paths);
   hosts.forEach(h => renderStrip(h, d.strips[h.dataset.strip]));
 }
@@ -5867,15 +6004,15 @@ function stackRow(variant, i, n) {
   }
   return `<span class="wu-row" style="--i:${i};--n:${n}"><svg viewBox="-.5 -.5 ${w + 1} ${h + 1}" aria-hidden="true" focusable="false"><path class="o" d="${edge}"/><path class="f fa" d="${fill}"/><path class="f fb" d="${fill}"/></svg></span>`;
 }
-function renderStack() {
-  const host = $("#wu-stack"); if (!host || host.firstChild) return;
+function renderStack(host) {
+  if (!host || host.firstChild) return;
   const N = 5, rows = v => Array.from({ length: N }, (_, i) => stackRow(v, i, N)).join("");
   host.innerHTML = `<div class="wu-v2" aria-hidden="true">${rows(2)}</div><div class="wu-v1" aria-hidden="true">${rows(1)}</div>`;
 }
 
 /* ---- radar square: the sweep and the blips are timed together, so each blip lights as the beam passes it ---- */
-function renderRadar() {
-  const host = $("#wu-radar"); if (!host || host.firstChild) return;
+function renderRadar(host) {
+  if (!host || host.firstChild) return;
   const P = 3.6, pts = [[29, 24], [70, 31], [62, 71], [22, 63], [80, 56], [47, 44]];
   host.innerHTML = `<i class="sw"></i>` + pts.map(([x, y]) => { const a = (Math.atan2(x - 50, 50 - y) * 180 / Math.PI + 360) % 360; return `<b style="left:${x}%;top:${y}%;--d:${(a / 360 * P).toFixed(2)}s"></b>`; }).join("") + `<span class="wu-cap">SCAN</span>`;
   host.style.setProperty("--P", P + "s");
@@ -5883,9 +6020,9 @@ function renderRadar() {
 
 /* ---- the name panel: Latin, Katakana, Baybayin, one at a time, each moving its own way ---- */
 const NAME_DEFAULT = { en: "Steven Edward Raagas", jp: "スティーブン エドワード ラーガス", bay: "ᜐ᜔ᜆᜒᜊᜒᜈ᜔ ᜁᜇ᜔ᜏᜍ᜔ᜇ᜔ ᜍᜀᜄᜐ᜔" };
-function renderName(meta = {}) {
-  const host = $("#wu-name"); if (!host) return;
-  const words = k => String(meta[{ en: "name", jp: "katakana", bay: "baybayin" }[k]] || NAME_DEFAULT[k]).trim().split(/\s+/).slice(0, 4);
+function renderName(host, nm = {}) {
+  if (!host) return;
+  const words = k => String(nm[k] || NAME_DEFAULT[k]).trim().split(/\s+/).slice(0, 4);
   const en = words("en").map(w => `<span class="w">${[...w.toUpperCase()].map((c, i) => `<i style="--n:${i}">${esc(c)}</i>`).join("")}</span>`).join("");
   const jp = words("jp").map((w, i) => `<span class="w" style="--n:${i}">${esc(w)}</span>`).join("");
   const bay = words("bay").map((w, i) => `<span class="w" style="--n:${i}">${esc(w)}</span>`).join("");
@@ -5894,19 +6031,108 @@ function renderName(meta = {}) {
 }
 
 const WU_DEFAULT = "==What's Up!== is the corner of this site where I say what is going on **right now**: what I'm building, playing, watching and listening to.\n\nNothing posted here yet. The first update lands soon.";
-async function renderWhatsUp(paths) {
-  renderStack(); renderRadar(); renderName();
-  const fig = $(".wu-fig"); if (fig && !fig.firstChild) { const c = icon("person"); fig.innerHTML = `<svg viewBox="0 0 ${c.w} ${c.h}" aria-hidden="true" focusable="false"><path d="${fillPath(c.cells)}"/></svg>`; }
-  const box = $("#wu-md"); if (!box) return;
+/* fills the text of one What's Up! box from its Markdown file; returns the front matter (older files kept the name there) */
+async function renderPanelText(box, file, paths) {
   let meta = {}, body = WU_DEFAULT;
   try {
-    if (!paths || paths.includes("content/whatsup.md")) {
-      const f = parseFront(await getText("content/whatsup.md"));
-      meta = f.meta; if (f.body.trim()) body = f.body;
-    }
-  } catch { /* no whatsup.md yet: the placeholder stays */ }
+    if (!paths || paths.includes(file)) { const f = parseFront(await getText(file)); meta = f.meta; if (f.body.trim()) body = f.body; }
+  } catch { /* no file yet: the placeholder stays */ }
   box.innerHTML = md(body, "content/");
-  renderName(meta);
+  return meta;
+}
+function renderFigure(fig) {
+  if (!fig || fig.firstChild) return;
+  const c = icon("person"); fig.innerHTML = `<svg viewBox="0 0 ${c.w} ${c.h}" aria-hidden="true" focusable="false"><path d="${fillPath(c.cells)}"/></svg>`;
+}
+
+
+/* ---------- Page sections: the logo strip, the What's Up! box and the name box can be placed on any page.
+   content/sections.json says which sections each page shows and where (Top / Middle / Bottom). ---------- */
+const SEC_PATH = "content/sections.json";
+const SEC_PAGES = [["home", "Home"], ["blog", "Blog"], ["gallery", "Gallery"], ["about", "About"], ["projects", "Projects"], ["stuff-in-here", "Stuff in here"], ["tools", "Tools"], ["chill-zone", "Chill zone"]];
+const SEC_POS = {
+  home: [["top", "Top", "Above everything else"], ["mid", "Middle", "Under the gallery highlight, above Latest / Now playing / Featured"], ["bottom", "Bottom", "After the last box"]],
+  other: [["top", "Top", "Above the page's own content"], ["bottom", "Bottom", "Below the page's own content"]],
+};
+const SEC_TYPES = { strip: "Logo strip", whatsup: "What's Up! box", name: "Name box" };
+const SEC_SIDES = { both: "Radar and name", radar: "Radar only", name: "Name only", none: "Text only" };
+const secPositions = page => SEC_POS[page === "home" ? "home" : "other"];
+const secDefault = () => ({ pages: { home: { top: [], mid: [{ type: "strip", ref: "home" }, { type: "whatsup", ref: "main" }], bottom: [] } }, panels: { main: { side: "both" } }, names: {} });
+const panelFile = id => id === "main" ? "content/whatsup.md" : `content/panels/${id}.md`;
+
+/* anything unexpected in the file is dropped, so a typo can never break a page */
+function secClean(raw) {
+  const D = secDefault(), out = { pages: {}, panels: { ...D.panels }, names: {} };
+  const ok = x => x && typeof x === "object" && SEC_TYPES[x.type] && /^[a-z0-9-]{1,30}$/.test(String(x.ref || ""));
+  const src = raw && typeof raw === "object" ? raw : {};
+  const pages = src.pages && typeof src.pages === "object" ? src.pages : D.pages;
+  for (const [page] of SEC_PAGES) {
+    const p = pages[page] && typeof pages[page] === "object" ? pages[page] : null; if (!p) continue;
+    out.pages[page] = {};
+    for (const [pos] of secPositions(page)) out.pages[page][pos] = (Array.isArray(p[pos]) ? p[pos] : []).filter(ok).map(x => ({ type: x.type, ref: x.ref })).slice(0, 8);
+  }
+  if (src.panels && typeof src.panels === "object") for (const [k, v] of Object.entries(src.panels)) if (v && typeof v === "object") out.panels[k] = { side: SEC_SIDES[v.side] ? v.side : "both" };
+  if (src.names && typeof src.names === "object") for (const [k, v] of Object.entries(src.names)) if (v && typeof v === "object") out.names[k] = { en: String(v.en || "").slice(0, 60), jp: String(v.jp || "").slice(0, 60), bay: String(v.bay || "").slice(0, 60) };
+  return out;
+}
+
+let SECS = null;
+async function loadSections(paths) {
+  if (SECS) return SECS;
+  let data = null;
+  try { if (!paths || paths.includes(SEC_PATH)) data = JSON.parse(await getText(SEC_PATH)); } catch { /* no file yet: the built-in layout */ }
+  const c = secClean(data || null);
+  if (!data) c.pages = secDefault().pages;
+  return SECS = c;
+}
+
+function secHtml(sec, D) {
+  const ref = esc(sec.ref);
+  if (sec.type === "strip") return `<div class="os-marks sec" data-strip="${ref}" role="img" aria-label="Collected marks"></div>`;
+  if (sec.type === "name") return `<div class="os-panel os-namebox sec"><div class="wu-name" data-name="${ref}"></div></div>`;
+  const side = (D.panels[sec.ref] || {}).side || "both";
+  const radar = side === "both" || side === "radar", name = side === "both" || side === "name";
+  return `<section class="os-panel os-wu sec${side === "none" ? " no-side" : ""}" data-panel="${ref}" aria-label="What's Up!">
+    <div class="wu-text"><div class="wu-md md" data-file="${esc(panelFile(sec.ref))}"></div>
+      <p class="wu-arrows" aria-hidden="true">${"&gt;".repeat(24)}</p>
+      <div class="wu-foot" aria-hidden="true"><span class="wu-chk"></span><span>What's up!</span><span class="wu-fig"></span><span>001 // Now</span></div></div>
+    <div class="wu-stack"></div>
+    ${radar || name ? `<div class="wu-side${radar && name ? "" : " one"}">${radar ? `<div class="wu-radar" aria-hidden="true"></div>` : ""}${name ? `<div class="wu-name" data-name="${ref}"></div>` : ""}</div>` : ""}
+  </section>`;
+}
+const slotHtml = (page, pos, D) => ((D.pages[page] || {})[pos] || []).map(s => secHtml(s, D)).join("");
+
+/* gives life to every section inside root: strips, light stacks, radars, names and the text boxes */
+async function hydrateSections(root, paths, D) {
+  hydrateStrips(paths, root);
+  root.querySelectorAll(".wu-stack").forEach(renderStack);
+  root.querySelectorAll(".wu-radar").forEach(renderRadar);
+  root.querySelectorAll(".wu-fig").forEach(renderFigure);
+  const legacy = {};
+  await Promise.all([...root.querySelectorAll(".wu-md[data-file]")].map(async box => {
+    const meta = await renderPanelText(box, box.dataset.file, paths);
+    if (box.dataset.file === panelFile("main")) Object.assign(legacy, meta);
+  }));
+  root.querySelectorAll("[data-name]").forEach(h => {
+    const own = D.names[h.dataset.name];
+    renderName(h, own || (h.dataset.name === "main" ? { en: legacy.name, jp: legacy.katakana, bay: legacy.baybayin } : {}));
+  });
+}
+
+/* the home page has three fixed slots in its markup */
+async function mountHomeSections(paths) {
+  const D = await loadSections(paths);
+  for (const [pos] of SEC_POS.home) { const slot = document.querySelector(`.sec-slot[data-pos="${pos}"]`); if (slot) { slot.innerHTML = slotHtml("home", pos, D); await hydrateSections(slot, paths, D); } }
+}
+/* an app's main screen gets its top and bottom sections around the page's own content */
+async function mountPageSections(page, paths, stale) {
+  const D = await loadSections(paths); if (stale()) return;
+  const top = slotHtml(page, "top", D), bot = slotHtml(page, "bottom", D); if (!top && !bot) return;
+  const mk = (pos, html) => { const d = document.createElement("div"); d.className = "sec-slot"; d.dataset.pos = pos; d.innerHTML = html; return d; };
+  const nodes = [];
+  if (top) { const d = mk("top", top); main.prepend(d); nodes.push(d); }
+  if (bot) { const d = mk("bottom", bot); main.append(d); nodes.push(d); }
+  for (const d of nodes) await hydrateSections(d, paths, D);
 }
 
 
@@ -6005,7 +6231,7 @@ let homeDone = false;
 async function setupHome() {
   if (homeDone) return; homeDone = true;
   const latest = $("#os-latest"), feat = $("#os-feature"), gal = $("#os-gal");
-  contentFiles().then(f => { const ps = f.ok ? f.paths : null; hydrateStrips(ps); renderWhatsUp(ps); }).catch(() => { hydrateStrips(null); renderWhatsUp(null); });
+  contentFiles().then(f => { const ps = f.ok ? f.paths : null; mountHomeSections(ps); }).catch(() => { mountHomeSections(null); });
   try {
     const { paths } = await contentFiles(), last = galleryItems(paths).at(-1);
     if (last) { gal.innerHTML = `<span class="os-gimg"><img src="${esc(encPath(last.path))}" alt="" loading="lazy"></span><span class="os-gtxt"><span class="os-lab">■ Latest in the gallery / 001</span><span class="os-giant">${esc(last.title)}</span><span class="os-dim">${esc(last.album || "My artworks")}</span><span class="os-link">Open the gallery →</span></span>`; gal.hidden = false; }
@@ -6079,6 +6305,7 @@ function route() {
   document.title = v.title === site.title ? site.title : `${v.title} — ${site.title}`;
   if (md_ && v.desc) md_.content = v.desc;
   if (v.after) v.after(stale);
+  if (OS && a !== "admin" && !v.flush && parts.length < 2 && SEC_PAGES.some(p => p[0] === a)) contentFiles().then(f => mountPageSections(a, f.ok ? f.paths : null, stale)).catch(() => mountPageSections(a, null, stale));
   main.scrollTop = 0;
   main.focus({ preventScroll: true });
 }
