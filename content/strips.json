@@ -1,0 +1,34 @@
+{
+  "strips": {
+    "home": [
+      {
+        "t": "Tinker Click",
+        "s": "plate",
+        "i": "robot"
+      },
+      {
+        "t": "Pixel Rockz",
+        "s": "block",
+        "i": "invader"
+      },
+      {
+        "t": "BurpBop",
+        "s": "bubble"
+      },
+      {
+        "t": "Skrrrt",
+        "s": "skid",
+        "i": "copy"
+      },
+      {
+        "t": "MyCorner",
+        "s": "corner"
+      },
+      {
+        "t": "La di da!",
+        "i": "note",
+        "s": "sweep"
+      }
+    ]
+  }
+}
