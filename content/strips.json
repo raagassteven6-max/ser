@@ -28,6 +28,11 @@
         "t": "La di da!",
         "i": "note",
         "s": "sweep"
+      },
+      {
+        "t": "Keep Out",
+        "s": "tape",
+        "i": "skull"
       }
     ]
   }
