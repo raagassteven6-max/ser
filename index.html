@@ -1399,6 +1399,103 @@
 
   html.os .os-gal.no-img .os-gtxt { max-inline-size: 100%; }
   html.os .os-gal.no-img { min-block-size: 14rem; }
+
+  /* collected marks: a strip of pixel-drawn logos */
+  html.os .os-marks { grid-column: 1 / -1; overflow: hidden; white-space: nowrap; padding: 1.3rem 0; border: 1.5px solid var(--line); border-radius: var(--rad); background: var(--panel); }
+  html.os .os-marks > div { display: inline-flex; align-items: center; animation: os-run 70s linear infinite; }
+  html.os .mk-i, html.os .mk-sep { flex: none; }
+  html.os .mk-i { display: inline-flex; padding-inline: 1.6rem; }
+  html.os .mk-sep svg { display: block; inline-size: 1.3rem; block-size: 1.3rem; fill: var(--cream-2); }
+  html.os .mk { flex: none; max-inline-size: none; display: block; inline-size: calc(var(--w) * var(--u)); block-size: calc(var(--h) * var(--u)); overflow: visible; }
+  html.os .mk .c { fill: var(--cream); } html.os .mk .a { fill: var(--ac); } html.os .mk .g { fill: var(--graph); }
+  html.os .mk .s { fill: none; stroke: var(--cream); stroke-width: .3; stroke-linecap: square; stroke-linejoin: miter; }
+  html.os .mk-block { transform: rotate(var(--tilt, 0deg)); }
+  html.os .mk .bb { animation: os-bounce 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * -.17s); }
+  html.os .mk .bub { stroke-width: .25; opacity: 0; animation: os-rise 3s linear infinite; animation-delay: calc(var(--i) * -1s); }
+  @keyframes os-bounce { 50% { transform: translateY(-1.8px); } }
+  @keyframes os-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-3px); opacity: 0; } }
+
+  /* What's Up! */
+  html.os .os-wu { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem) minmax(0, 14rem); flex-direction: initial; }
+  html.os .wu-text { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 20rem; padding: 1.3rem 1.3rem 0; }
+  html.os .wu-md { flex: 1; color: var(--cream); font: 400 .82rem/1.95 var(--os-mono); letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere; }
+  html.os .wu-md > :first-child { margin-block-start: 0; }
+  html.os .wu-md mark { background: var(--cream); color: var(--graph); padding: .1em .45em; }
+  html.os .wu-md a { color: var(--ac); }
+  html.os .wu-arrows { margin: .6rem 0 1rem; overflow: hidden; white-space: nowrap; color: var(--cream-2); font: 400 .6rem/1 var(--os-mono); letter-spacing: .12em; }
+  html.os .wu-foot { display: flex; margin: 0 -1.3rem; border-block-start: 1.5px solid var(--line); font: 400 .75rem/1 var(--os-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cream-2); }
+  html.os .wu-foot > span { display: flex; align-items: center; padding: .85rem 1rem; border-inline-end: 1.5px solid var(--line); white-space: nowrap; }
+  html.os .wu-foot > span:nth-child(2) { flex: 1; color: var(--cream); }
+  html.os .wu-foot > span:last-child { border-inline-end: 0; }
+  html.os .wu-chk { inline-size: 3.6rem; background: conic-gradient(var(--cream) 25%, transparent 0 50%, var(--cream) 0 75%, transparent 0) 0 0 / .8rem .8rem; }
+  html.os .wu-fig svg { display: block; inline-size: 1.1rem; block-size: 1.3rem; fill: var(--cream); }
+
+  html.os .wu-stack, html.os .wu-side { border-inline-start: 1.5px solid var(--line); }
+  html.os .wu-stack { display: flex; align-items: center; padding: 1.2rem 1rem; }
+  html.os .wu-v2, html.os .wu-v1 { display: flex; flex-direction: column; gap: .5rem; inline-size: 100%; }
+  html.os .wu-v1 { display: none; }
+  html.os .wu-row svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+  html.os .wu-row .o { fill: none; stroke: var(--cream-2); stroke-width: .3; stroke-linecap: square; opacity: .6; }
+  html.os .wu-row .f { fill: var(--cream); opacity: 0; animation: os-lit 2.8s linear infinite; animation-delay: calc(var(--i) * .35s); }
+  html.os .wu-row .fb { animation-delay: calc((2 * (var(--n) - 1) - var(--i)) * .35s); }
+  @keyframes os-lit { 0% { opacity: 0; } 1% { opacity: 1; } 8% { opacity: 1; } 15% { opacity: .35; } 24% { opacity: 0; } 100% { opacity: 0; } }
+
+  html.os .wu-side { display: flex; flex-direction: column; min-inline-size: 0; }
+  html.os .wu-radar { position: relative; flex: none; aspect-ratio: 1; overflow: hidden; border-block-end: 1.5px solid var(--line);
+    background:
+      linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat,
+      repeating-radial-gradient(circle at 50% 50%, transparent 0 calc(16.6% - 1px), var(--line) calc(16.6% - 1px) 16.6%); }
+  html.os .wu-radar .sw { position: absolute; inset: -25%; border-radius: 50%; opacity: .55; background: conic-gradient(from 0deg, transparent 0 290deg, var(--ac) 360deg); animation: os-spin var(--P, 3.6s) linear infinite; }
+  html.os .wu-radar b { position: absolute; inline-size: .55rem; block-size: .55rem; margin: -.275rem 0 0 -.275rem; border-radius: 50%; background: var(--cream); box-shadow: 0 0 .7rem var(--ac); opacity: 0; animation: os-blip var(--P, 3.6s) linear infinite; animation-delay: var(--d); }
+  html.os .wu-cap { position: absolute; inset-block-end: .6rem; inset-inline-start: .75rem; z-index: 2; font: 400 .6rem/1 var(--os-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cream-2); }
+  html.os .wu-radar .wu-cap { animation: os-blink 1s steps(1) infinite; }
+  @keyframes os-spin { to { transform: rotate(360deg); } }
+  @keyframes os-blip { 0% { opacity: 1; transform: scale(1.8); } 10% { opacity: 1; transform: scale(1); } 65% { opacity: 0; } 100% { opacity: 0; } }
+
+  html.os .wu-name { position: relative; flex: 1; min-block-size: 15rem; margin: .8rem; overflow: hidden; container-type: size; border: 1.5px solid var(--line); border-radius: var(--rad); background: rgba(10, 11, 12, .35); }
+  html.os .wu-name .wu-cap { inset-block-end: .5rem; inset-inline: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .5rem; }
+  html.os .nm { position: absolute; inset: 0 0 1.2rem; margin: 0; display: flex; align-items: center; justify-content: center; opacity: 0; color: var(--cream); animation: os-layer 12s linear infinite; animation-delay: var(--ld); --fs: 1.3rem; }
+  @supports (width: 1cqw) { html.os .nm { --fs: min(9.6cqh, 19cqw); } html.os .nm.bay { --fs: min(13cqw, 8cqh); } }
+  @keyframes os-layer { 0% { opacity: 0; } 2% { opacity: 1; } 30% { opacity: 1; } 33% { opacity: 0; } 100% { opacity: 0; } }
+  /* Latin: letters drop in and flicker */
+  html.os .nm.en { gap: calc(var(--fs) * .4); font: 700 var(--fs)/1 var(--os-mono); }
+  html.os .nm.en .w { display: flex; flex-direction: column; align-items: center; }
+  html.os .nm.en i { display: block; font-style: normal; line-height: 1.08; animation: os-drop 12s linear infinite both; animation-delay: calc(var(--ld) + var(--n) * .08s); }
+  @keyframes os-drop { 0% { opacity: 0; transform: translateY(-1.2em); } 2.5% { opacity: 1; transform: none; } 3.5% { opacity: .3; } 4.5% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  /* Katakana: each column is wiped in from the top, with a flash of orange at the leading edge */
+  html.os .nm.jp { flex-direction: row-reverse; gap: calc(var(--fs) * .3); font: 400 var(--fs)/1.15 "DotGothic16", "Noto Sans JP", sans-serif; }
+  html.os .nm.jp .w { writing-mode: vertical-rl; animation: os-wipe 12s linear infinite both; animation-delay: calc(var(--ld) + var(--n) * .55s); }
+  @keyframes os-wipe { 0% { clip-path: inset(0 0 100% 0); color: var(--ac); } 7% { clip-path: inset(0); color: var(--ac); } 10% { color: var(--cream); } 100% { clip-path: inset(0); color: var(--cream); } }
+  /* Baybayin: the lines bleed in out of blur, like ink soaking into paper */
+  html.os .nm.bay { flex-direction: column; gap: .35em; font: 400 var(--fs)/1.25 "Noto Sans Tagalog", sans-serif; }
+  html.os .nm.bay .w { animation: os-ink 12s linear infinite both; animation-delay: calc(var(--ld) + var(--n) * .6s); }
+  @keyframes os-ink { 0% { opacity: 0; filter: blur(.5em); letter-spacing: .45em; } 8% { opacity: 1; filter: blur(0); letter-spacing: .05em; } 100% { opacity: 1; filter: blur(0); letter-spacing: .05em; } }
+
+  @media (max-width: 48rem) {
+    html.os .os-wu { grid-template-columns: minmax(0, 1fr); }
+    html.os .wu-stack { order: 1; border-inline-start: 0; border-block-end: 1.5px solid var(--line); }
+    html.os .wu-text { order: 2; min-block-size: 0; }
+    html.os .wu-side { order: 3; flex-direction: row; border-inline-start: 0; border-block-start: 1.5px solid var(--line); }
+    html.os .wu-v2 { display: none; } html.os .wu-v1 { display: flex; }
+    html.os .wu-radar { flex: 1; border-block-end: 0; border-inline-end: 1.5px solid var(--line); }
+    html.os .wu-name { min-block-size: 0; flex: 1; }
+    html.os .mk-i { padding-inline: 1.2rem; }
+  }
+
+  /* everything that moves here stops with the pause button, and for people who asked their device for less motion */
+  html.os.still :is(.os-marks > div, .mk .bb, .mk .bub, .wu-row .f, .wu-radar .sw, .wu-radar b, .wu-cap, .nm, .nm i, .nm .w) { animation: none !important; }
+  html.os.still .wu-row:nth-child(3) .fa { opacity: 1; }
+  html.os.still .wu-radar b { opacity: .8; } html.os.still .wu-radar .sw { transform: rotate(40deg); }
+  html.os.still .nm.en { opacity: 1; } html.os.still .nm.en i { opacity: 1; transform: none; }
+  html.os.still .nm .w { clip-path: none; filter: none; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    html.os :is(.os-marks > div, .mk .bb, .mk .bub, .wu-row .f, .wu-radar .sw, .wu-radar b, .wu-cap, .nm, .nm i, .nm .w) { animation: none !important; }
+    html.os .wu-row:nth-child(3) .fa { opacity: 1; }
+    html.os .wu-radar b { opacity: .8; } html.os .wu-radar .sw { transform: rotate(40deg); }
+    html.os .nm.en { opacity: 1; } html.os .nm.en i { opacity: 1; transform: none; }
+    html.os .nm .w { clip-path: none; filter: none; opacity: 1; }
+  }
 }
 
 /* blocks, charts and the model page, in the frosted glass look */
@@ -1800,8 +1897,20 @@
 
 <section class="os-more" aria-label="More from the archive">
   <a class="os-panel os-gal" id="os-gal" href="#/gallery" hidden></a>
-  <a class="os-panel os-gal worn" id="os-proj" href="#/projects" hidden></a>
   <a class="os-panel os-gal" id="os-post" href="#/blog" hidden></a>
+  <div class="os-marks" id="os-marks" role="img" aria-label="Collected marks"></div>
+  <section class="os-panel os-wu" id="os-wu" aria-label="What's Up!">
+    <div class="wu-text">
+      <div class="wu-md md" id="wu-md"></div>
+      <p class="wu-arrows" aria-hidden="true">&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;</p>
+      <div class="wu-foot" aria-hidden="true"><span class="wu-chk"></span><span>What's up!</span><span class="wu-fig"></span><span>001 // Now</span></div>
+    </div>
+    <div class="wu-stack" id="wu-stack"></div>
+    <div class="wu-side">
+      <div class="wu-radar" id="wu-radar" aria-hidden="true"></div>
+      <div class="wu-name" id="wu-name"></div>
+    </div>
+  </section>
   <div class="os-panel worn2"><div class="os-bar" style="--g:30%"><span>Latest</span><span>Blog</span></div><div class="os-pbody" id="os-latest"><p class="os-dim">Loading…</p></div></div>
   <div class="os-panel"><div class="os-bar" style="--g:22%"><span>Now playing</span><span>Chill zone</span></div>
     <div class="os-pbody"><div class="os-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -4175,6 +4284,7 @@ function mainScreen() {
     <header class="adm-bar">
       <b class="adm-repo">${esc(A.repo.owner)}/${esc(A.repo.repo)}</b>
       <div class="adm-acts">
+        <button type="button" data-a="whatsup" title="Write the What's Up! box on the home page">What's Up!</button>
         <button type="button" data-a="newpage" title="Add a page to one of my page types, like a new blog post or model">New page</button>
         <button type="button" data-a="newtype" title="Make a brand new app on the desktop, like AI Models">New page type</button>
         <button type="button" data-a="upload" title="Add images, CSVs or other files to a folder">Upload</button>
@@ -4229,6 +4339,7 @@ function welcome() {
     <h2>Pick a file, or add something</h2>
     <p>Pick a file on the left to edit it. Everything I change waits here until I press <b>Publish</b>, which saves it all to GitHub in one go.</p>
     <details class="adm-quick" open><summary>The quick way</summary><ol>
+      <li><b>What's Up!</b> opens the box on the home page, where I can write whatever is going on right now.</li>
       <li><b>New page type</b> makes a new app on the desktop (once per kind of content).</li>
       <li><b>New page</b> adds a page inside one. Fill in the top, then write.</li>
       <li><b>+ Block</b> adds pictures, charts, videos and more. <b>Upload</b> brings in the files they use.</li>
@@ -4525,6 +4636,14 @@ const folders = () => [...new Set([...merged().keys()].filter(p => p.startsWith(
 const topFolders = () => [...new Set([...merged().keys()].filter(p => p.startsWith("content/") && p.split("/").length > 2).map(p => p.split("/")[1]))].filter(f => !f.startsWith("_")).sort(byName);
 const pickPageTypes = () => [...new Set([...topFolders().filter(f => merged().has(`content/${f}/_app.md`)), "blog", "stuff", "projects"])];
 
+const WHATSUP = "content/whatsup.md";
+const whatsUpTemplate = () => `---\nname: Steven Edward Raagas\nkatakana: スティーブン エドワード ラーガス\nbaybayin: ᜐ᜔ᜆᜒᜊᜒᜈ᜔ ᜁᜇ᜔ᜏᜍ᜔ᜇ᜔ ᜍᜀᜄᜐ᜔\n---\nWrite what is going on with me right now. ==Highlight== a few words like this, or add links and lists.\n\nThe three lines at the top are my name in the three writings on the home page. Each is separated by spaces, one word each.\n`;
+function openWhatsUp() {
+  if (!merged().has(WHATSUP)) { stagePut(WHATSUP, { text: whatsUpTemplate(), size: 0 }); note("Made the What's Up! box. It goes live when I publish."); }
+  A.open = WHATSUP; A.cwd = "content"; A.screen = "edit";
+  paintTree(); paintMain(); paintBar();
+}
+
 async function newPage() {
   const types = pickPageTypes(), cur = A.open ? A.open.split("/")[1] : "";
   const fd = await ask({
@@ -4664,6 +4783,7 @@ function onClick(e) {
   else if (a === "deldir") deleteFile(p, true);
   else if (a === "undel") { A.pend.delete(p); persist(); paintTree(); paintBar(); note("Kept. It won't be deleted.", "ok"); }
   else if (a === "back") { A.open = ""; A.screen = "list"; paintTree(); paintMain(); }
+  else if (a === "whatsup") openWhatsUp();
   else if (a === "newpage") newPage();
   else if (a === "newtype") newType();
   else if (a === "upload") uploadDialog();
@@ -5285,6 +5405,216 @@ function zenLeave() {
   zen.ui = null; zen.lists = null; zen.audio = null; zen.wins = {}; zen.bub = {}; zen.reader = null; zen.repaintShelf = null;
 }
 
+/* ---------- S.E.R./OS pixel wordmarks and the What's Up! panel art.
+   Everything is drawn from a 5x7 bitmap, so the logos look the same on every phone and never wait for a font. ---------- */
+const PF = Object.fromEntries(Object.entries({
+  A: ".###./#...#/#...#/#####/#...#/#...#/#...#", B: "####./#...#/#...#/####./#...#/#...#/####.", C: ".####/#..../#..../#..../#..../#..../.####",
+  D: "####./#...#/#...#/#...#/#...#/#...#/####.", E: "#####/#..../#..../####./#..../#..../#####", F: "#####/#..../#..../####./#..../#..../#....",
+  G: ".####/#..../#..../#..##/#...#/#...#/.####", H: "#...#/#...#/#...#/#####/#...#/#...#/#...#", I: "#####/..#../..#../..#../..#../..#../#####",
+  J: "..###/...#./...#./...#./...#./#..#./.##..", K: "#...#/#..#./#.#../##.../#.#../#..#./#...#", L: "#..../#..../#..../#..../#..../#..../#####",
+  M: "#...#/##.##/#.#.#/#.#.#/#...#/#...#/#...#", N: "#...#/##..#/#.#.#/#..##/#...#/#...#/#...#", O: ".###./#...#/#...#/#...#/#...#/#...#/.###.",
+  P: "####./#...#/#...#/####./#..../#..../#....", Q: ".###./#...#/#...#/#...#/#.#.#/#..#./.##.#", R: "####./#...#/#...#/####./#.#../#..#./#...#",
+  S: ".####/#..../#..../.###./....#/....#/####.", T: "#####/..#../..#../..#../..#../..#../..#..", U: "#...#/#...#/#...#/#...#/#...#/#...#/.###.",
+  V: "#...#/#...#/#...#/#...#/#...#/.#.#./..#..", W: "#...#/#...#/#...#/#.#.#/#.#.#/##.##/#...#", X: "#...#/#...#/.#.#./..#../.#.#./#...#/#...#",
+  Y: "#...#/#...#/.#.#./..#../..#../..#../..#..", Z: "#####/....#/...#./..#../.#.../#..../#####",
+  0: ".###./#...#/#..##/#.#.#/##..#/#...#/.###.", 1: "..#../.##../..#../..#../..#../..#../.###.", 2: ".###./#...#/....#/...#./..#../.#.../#####",
+  3: "####./....#/....#/.###./....#/....#/####.", 4: "...#./..##./.#.#./#..#./#####/...#./...#.", 5: "#####/#..../####./....#/....#/#...#/.###.",
+  6: "..##./.#.../#..../####./#...#/#...#/.###.", 7: "#####/....#/...#./..#../.#.../.#.../.#...", 8: ".###./#...#/#...#/.###./#...#/#...#/.###.",
+  9: ".###./#...#/#...#/.####/....#/...#./.##..",
+  "'": "..#../..#../.#.../...../...../...../.....", "!": "..#../..#../..#../..#../..#../...../..#..", ".": "...../...../...../...../...../.##../.##..",
+  "-": "...../...../...../#####/...../...../.....", "&": ".##../#..#./#.#../.#.../#.#.#/#..#./.##.#", "?": ".###./#...#/....#/...#./..#../...../..#..",
+  ",": "...../...../...../...../.##../..#../.#...", "+": "...../..#../..#../#####/..#../..#../.....", ":": "...../.##../.##../...../.##../.##../.....",
+}).map(([k, v]) => [k, v.split("/")]));
+
+const ICO = {
+  robot: ["....#....", "....#....", ".#######.", "#########", "##.###.##", "##.###.##", "#########", "#.#.#.#.#", ".#######.", "..#...#.."],
+  invader: ["..#.....#..", "...#...#...", "..#######..", ".##.###.##.", "###########", "#.#######.#", "#.#.....#.#", "...##.##..."],
+  heart: [".##...##.", "####.####", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."],
+  spark: ["...#...", ".#.#.#.", "..###..", "#######", "..###..", ".#.#.#.", "...#..."],
+  copy: ["..#####..", ".#.....#.", "#..###..#", "#.#.....#", "#.#.....#", "#.#.....#", "#..###..#", ".#.....#.", "..#####.."],
+  person: ["..###..", "..###..", "...#...", ".#####.", "#.###.#", "#.###.#", "..#.#..", "..#.#..", ".##.##."],
+};
+const ICON_OF = { "🤖": "robot", "👾": "invader", "©": "copy", "❤️": "heart", "❤": "heart", "💖": "heart", "⭐": "spark", "✳": "spark", "✨": "spark", "★": "spark" };
+const rowsToCells = rows => { const out = []; rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === "#") out.push([x, y]); })); return out; };
+const icon = name => { const r = ICO[name]; return r ? { cells: rowsToCells(r), w: r[0].length, h: r.length } : { cells: [], w: 0, h: 0 }; };
+
+/* text -> cells. Returns each letter separately too, so a logo can move its letters on their own. */
+function pixText(text) {
+  const cells = [], letters = []; let x = 0;
+  for (const ch of String(text).toUpperCase()) {
+    if (ch === " ") { x += 3; continue; }
+    const g = PF[ch]; if (!g) continue;
+    const mine = rowsToCells(g).map(([cx, cy]) => [cx + x, cy]);
+    cells.push(...mine); letters.push({ x, cells: mine }); x += 6;
+  }
+  return { cells, letters, w: Math.max(0, x - 1), h: 7 };
+}
+
+/* cells -> one SVG path of filled squares (neighbours in a row are merged) */
+function fillPath(cells, ox = 0, oy = 0, sx = 1, sy = 1) {
+  const rows = new Map();
+  for (const [x, y] of cells) { if (!rows.has(y)) rows.set(y, []); rows.get(y).push(x); }
+  let d = "";
+  for (const [y, xs] of rows) {
+    xs.sort((a, b) => a - b); let s = xs[0], p = s;
+    for (let i = 1; i <= xs.length; i++) {
+      if (xs[i] === p + 1) { p = xs[i]; continue; }
+      d += `M${ox + s * sx} ${oy + y * sy}h${(p - s + 1) * sx}v${sy}h${-(p - s + 1) * sx}z`; s = xs[i]; p = s;
+    }
+  }
+  return d;
+}
+/* cells -> only the outside edge of the shape, to be drawn as a line */
+function edgePath(cells, ox = 0, oy = 0, sx = 1, sy = 1) {
+  const set = new Set(cells.map(([x, y]) => x + "," + y)); let d = "";
+  for (const [x, y] of cells) {
+    const X = ox + x * sx, Y = oy + y * sy;
+    if (!set.has(x + "," + (y - 1))) d += `M${X} ${Y}h${sx}`;
+    if (!set.has(x + "," + (y + 1))) d += `M${X} ${Y + sy}h${sx}`;
+    if (!set.has((x - 1) + "," + y)) d += `M${X} ${Y}v${sy}`;
+    if (!set.has((x + 1) + "," + y)) d += `M${X + sx} ${Y}v${sy}`;
+  }
+  return d;
+}
+const dotPath = (cells, ox, oy, r) => cells.map(([x, y]) => `M${ox + x + .5 - r} ${oy + y + .5}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`).join("");
+
+/* ---- five different logo treatments. Each returns { w, h, body, u } (u = rem per unit) ---- */
+const camelSplit = w => { const p = w.split(/(?=[A-Z])/); return p.length > 1 ? [p[0], p.slice(1).join("")] : [w, ""]; };
+const twoParts = w => { const s = w.trim().split(/\s+/); return s.length > 1 ? [s[0], s.slice(1).join(" ")] : camelSplit(w.trim()); };
+
+const LOGO = {
+  /* a name plate: big word on top, second word knocked out of a solid label */
+  plate(label, ic) {
+    const [a, b] = twoParts(label), A = pixText(a), B = pixText(b), ico = icon(ic);
+    const bw = b ? B.w + 5 : 0, W = Math.max(A.w + 1, bw), x0 = 0;
+    let body = `<path class="c" d="${fillPath(A.cells, x0 + 1, 1)}"/>`;
+    if (b) body += `<rect class="c" x="0" y="10" width="${bw}" height="10" rx="1.2"/><path class="g" d="${fillPath(B.cells, 2.5, 11.5)}"/>`;
+    if (ico.w) body += `<path class="a" d="${fillPath(ico.cells, W + 4, (21 - ico.h) / 2)}"/>`;
+    return { w: W + (ico.w ? ico.w + 6 : 2), h: 21, body, u: .19 };
+  },
+  /* chunky letters standing on a stepped 3D block */
+  block(label, ic) {
+    const [a, b] = twoParts(label), A = pixText(a), B = pixText(b), ico = icon(ic), W = Math.max(A.w, B.w) + 4;
+    const lay = (T, y) => { let s = ""; s += `<path class="a" d="${fillPath(T.cells, 1.2, y + 1.2)}"/>`; return s + `<path class="c" d="${fillPath(T.cells, 0, y)}"/>`; };
+    let body = lay(A, 0) + (b ? lay(B, 10) : "");
+    if (ico.w) body += `<path class="c" d="${fillPath(ico.cells, W + 3, ((b ? 20 : 11) - ico.h) / 2)}"/>`;
+    return { w: W + (ico.w ? ico.w + 5 : 1), h: b ? 21 : 11, body, u: .19, tilt: -3 };
+  },
+  /* round LED dots that bounce, with bubbles rising off the top */
+  bubble(label, ic) {
+    const T = pixText(label.replace(/\s+/g, "")), ico = icon(ic); let body = "";
+    T.letters.forEach((L, i) => { body += `<path class="${i % 2 ? "a" : "c"} bb" style="--i:${i}" d="${dotPath(L.cells, 0, 4, .52)}"/>`; });
+    body += `<circle class="bub s" style="--i:0" cx="${T.w * .2}" cy="3" r="1.1"/><circle class="bub s" style="--i:1" cx="${T.w * .55}" cy="3" r="1.6"/><circle class="bub s" style="--i:2" cx="${T.w * .85}" cy="3" r=".8"/>`;
+    if (ico.w) body += `<path class="c" d="${fillPath(ico.cells, T.w + 3, 4 + (7 - ico.h) / 2)}"/>`;
+    return { w: T.w + (ico.w ? ico.w + 5 : 2), h: 12, body, u: .34 };
+  },
+  /* leaning letters leaving ghost outlines behind them, like a skid */
+  skid(label, ic) {
+    const T = pixText(label.replace(/\s+/g, "")), ico = icon(ic), sh = 7 * Math.tan(14 * Math.PI / 180);
+    const x0 = 9; let g = "";
+    [6, 3].forEach((d, i) => { g += `<path class="c" style="opacity:${.14 + i * .16}" d="${fillPath(T.cells, x0 - d, 0)}"/>`; });
+    let body = `<g transform="translate(${sh} 0) skewX(-14)">${g}<path class="c" d="${fillPath(T.cells, x0, 0)}"/></g>`;
+    if (ico.w) body += `<path class="a" d="${fillPath(ico.cells, x0 + T.w + sh + 3, (7 - ico.h) / 2)}"/>`;
+    return { w: x0 + T.w + sh + (ico.w ? ico.w + 5 : 2), h: 8, body, u: .42 };
+  },
+  /* a small solid tag over an outlined word, held in corner brackets */
+  corner(label, ic) {
+    const [a, b] = twoParts(label), A = pixText(a), B = pixText(b || a), ico = icon(ic), W = Math.max(A.w + 5, B.w) + 6;
+    let body = `<rect class="c" x="3" y="0" width="${A.w + 5}" height="10" rx="1.2"/><path class="g" d="${fillPath(A.cells, 5.5, 1.5)}"/>`;
+    body += `<path class="s" d="${edgePath(B.cells, 3, 13)}"/>`;
+    const x1 = W - 1, y0 = 11, y1 = 22;
+    body += `<path class="s" d="M0 ${y0 + 3}V${y0}H3M${x1 - 3} ${y0}H${x1}V${y0 + 3}M0 ${y1 - 3}V${y1}H3M${x1 - 3} ${y1}H${x1}V${y1 - 3}"/>`;
+    if (ico.w) body += `<path class="a" d="${fillPath(ico.cells, W + 3, 7)}"/>`;
+    return { w: W + (ico.w ? ico.w + 5 : 1), h: 23, body, u: .2 };
+  },
+};
+const LOGO_ORDER = ["plate", "block", "bubble", "skid", "corner"];
+const LOGO_ICON = { plate: "robot", block: "invader", bubble: "", skid: "copy", corner: "" };
+
+function markSvg(raw, i) {
+  let text = String(raw).trim(), ic = null;
+  for (const [e, n] of Object.entries(ICON_OF)) if (text.includes(e)) { ic = ic || n; text = text.split(e).join(""); }
+  text = text.replace(/[️‍]/g, "").trim();
+  const kind = LOGO_ORDER[i % LOGO_ORDER.length];
+  const L = LOGO[kind](text, ic ?? (i < LOGO_ORDER.length ? LOGO_ICON[kind] : ""));
+  return `<svg class="mk mk-${kind}" viewBox="0 0 ${L.w} ${L.h}" style="--w:${L.w};--h:${L.h};--u:${L.u}rem${L.tilt ? `;--tilt:${L.tilt}deg` : ""}" aria-hidden="true" focusable="false">${L.body}</svg>`;
+}
+
+const MARKS = ["Tinker Click🤖", "Pixel Rockz👾", "BurpBop", "Skrrrt©", "MyCorner"];
+function renderMarks(words) {
+  const host = $("#os-marks"); if (!host) return;
+  const list = (words && words.length ? words : MARKS).slice(0, 24);
+  const set = list.map((w, i) => `<span class="mk-i">${markSvg(w, i)}</span><span class="mk-sep">${(() => { const c = icon("spark"); return `<svg viewBox="0 0 ${c.w} ${c.h}" aria-hidden="true" focusable="false"><path d="${fillPath(c.cells)}"/></svg>`; })()}</span>`).join("");
+  host.setAttribute("aria-label", "Collected marks: " + list.map(w => w.replace(/[^\p{L}\p{N} ]/gu, "").trim()).filter(Boolean).join(", "));
+  host.innerHTML = `<div aria-hidden="true">${set}${set}</div>`;
+}
+
+/* ---- the What's Up! stack: the title repeats and the light runs up and down it ---- */
+function stackRow(variant, i, n) {
+  let cells, w, h, fill, edge;
+  if (variant === 2) {
+    const A = pixText("WHAT'S"), B = pixText("UP!"), sx = 2, ox = 0;
+    w = A.w; h = 7 + 2 + 7;
+    fill = fillPath(A.cells, 0, 0) + fillPath(B.cells, 0, 9, sx, 1);
+    edge = edgePath(A.cells, 0, 0) + edgePath(B.cells, 0, 9, sx, 1);
+  } else {
+    const A = pixText("WHAT'S UP!"); w = A.w; h = 7;
+    fill = fillPath(A.cells); edge = edgePath(A.cells);
+  }
+  return `<span class="wu-row" style="--i:${i};--n:${n}"><svg viewBox="-.5 -.5 ${w + 1} ${h + 1}" aria-hidden="true" focusable="false"><path class="o" d="${edge}"/><path class="f fa" d="${fill}"/><path class="f fb" d="${fill}"/></svg></span>`;
+}
+function renderStack() {
+  const host = $("#wu-stack"); if (!host || host.firstChild) return;
+  const N = 5, rows = v => Array.from({ length: N }, (_, i) => stackRow(v, i, N)).join("");
+  host.innerHTML = `<div class="wu-v2" aria-hidden="true">${rows(2)}</div><div class="wu-v1" aria-hidden="true">${rows(1)}</div>`;
+}
+
+/* ---- radar square: the sweep and the blips are timed together, so each blip lights as the beam passes it ---- */
+function renderRadar() {
+  const host = $("#wu-radar"); if (!host || host.firstChild) return;
+  const P = 3.6, pts = [[29, 24], [70, 31], [62, 71], [22, 63], [80, 56], [47, 44]];
+  host.innerHTML = `<i class="sw"></i>` + pts.map(([x, y]) => { const a = (Math.atan2(x - 50, 50 - y) * 180 / Math.PI + 360) % 360; return `<b style="left:${x}%;top:${y}%;--d:${(a / 360 * P).toFixed(2)}s"></b>`; }).join("") + `<span class="wu-cap">SCAN</span>`;
+  host.style.setProperty("--P", P + "s");
+}
+
+/* ---- the name panel: Latin, Katakana, Baybayin, one at a time, each moving its own way ---- */
+const NAME_DEFAULT = { en: "Steven Edward Raagas", jp: "スティーブン エドワード ラーガス", bay: "ᜐ᜔ᜆᜒᜊᜒᜈ᜔ ᜁᜇ᜔ᜏᜍ᜔ᜇ᜔ ᜍᜀᜄᜐ᜔" };
+function renderName(meta = {}) {
+  const host = $("#wu-name"); if (!host) return;
+  const words = k => String(meta[{ en: "name", jp: "katakana", bay: "baybayin" }[k]] || NAME_DEFAULT[k]).trim().split(/\s+/).slice(0, 4);
+  const en = words("en").map(w => `<span class="w">${[...w.toUpperCase()].map((c, i) => `<i style="--n:${i}">${esc(c)}</i>`).join("")}</span>`).join("");
+  const jp = words("jp").map((w, i) => `<span class="w" style="--n:${i}">${esc(w)}</span>`).join("");
+  const bay = words("bay").map((w, i) => `<span class="w" style="--n:${i}">${esc(w)}</span>`).join("");
+  host.innerHTML = `<p class="nm en" style="--ld:0s" lang="en">${en}</p><p class="nm jp" style="--ld:4s" lang="ja">${jp}</p><p class="nm bay" style="--ld:8s" lang="tl">${bay}</p><span class="wu-cap">ID / ${esc(words("en").join(" "))}</span>`;
+  host.setAttribute("role", "img"); host.setAttribute("aria-label", words("en").join(" "));
+}
+
+const WU_DEFAULT = "==What's Up!== is the corner of this site where I say what is going on **right now**: what I'm building, playing, watching and listening to.\n\nNothing posted here yet. The first update lands soon.";
+async function renderWhatsUp(paths) {
+  renderStack(); renderRadar(); renderName();
+  const fig = $(".wu-fig"); if (fig && !fig.firstChild) { const c = icon("person"); fig.innerHTML = `<svg viewBox="0 0 ${c.w} ${c.h}" aria-hidden="true" focusable="false"><path d="${fillPath(c.cells)}"/></svg>`; }
+  const box = $("#wu-md"); if (!box) return;
+  let meta = {}, body = WU_DEFAULT;
+  try {
+    if (!paths || paths.includes("content/whatsup.md")) {
+      const f = parseFront(await getText("content/whatsup.md"));
+      meta = f.meta; if (f.body.trim()) body = f.body;
+    }
+  } catch { /* no whatsup.md yet: the placeholder stays */ }
+  box.innerHTML = md(body, "content/");
+  renderName(meta);
+}
+async function renderMarksFromContent(paths) {
+  let words = null;
+  try {
+    if (paths && paths.includes("content/marks.txt")) {
+      words = (await getText("content/marks.txt")).split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith("#"));
+    }
+  } catch { /* use the built-in list */ }
+  renderMarks(words);
+}
+
+
 /* ---------- desktop shell ---------- */
 const desk = $("#desk"), win = $("#win"), main = $("#main"), icons = $("#icons"), smenu = $("#smenu"), startBtn = $("#start"), tk = $("#tk");
 const OS = document.documentElement.classList.contains("os");
@@ -5380,6 +5710,7 @@ let homeDone = false;
 async function setupHome() {
   if (homeDone) return; homeDone = true;
   const latest = $("#os-latest"), feat = $("#os-feature"), gal = $("#os-gal");
+  contentFiles().then(f => { const ps = f.ok ? f.paths : null; renderMarksFromContent(ps); renderWhatsUp(ps); }).catch(() => { renderMarks(); renderWhatsUp(null); });
   try {
     const { paths } = await contentFiles(), last = galleryItems(paths).at(-1);
     if (last) { gal.innerHTML = `<span class="os-gimg"><img src="${esc(encPath(last.path))}" alt="" loading="lazy"></span><span class="os-gtxt"><span class="os-lab">■ Latest in the gallery / 001</span><span class="os-giant">${esc(last.title)}</span><span class="os-dim">${esc(last.album || "My artworks")}</span><span class="os-link">Open the gallery →</span></span>`; gal.hidden = false; }
@@ -5397,7 +5728,6 @@ async function setupHome() {
   try {
     const { entries } = await loadEntries(PROJECTS), list = entries.map(projectOf);
     const p = list[0];
-    if (p) highlight($("#os-proj"), "Current transmission / 001", p.title, p.summary, "Open the record →", p.cover);
     feat.innerHTML = p ? `<span class="status" data-s="${esc(p.status)}">${esc(p.status)}</span><p class="os-big">${esc(p.title)}</p>${p.summary ? `<p class="os-dim">${esc(p.summary)}</p>` : ""}<a class="os-link" href="#/projects/${slugHref(p.slug)}">▶ Read the story</a>` : `<p class="os-dim">Nothing in Projects yet.</p>`;
   } catch { feat.innerHTML = `<p class="os-dim">My projects aren't loading right now.</p>`; }
 }
