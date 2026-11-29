@@ -1644,6 +1644,60 @@
   @media (max-width: 40rem) { html.os .task::before { display: none; } }
 }
 
+/* ---- app pages, round 2: Projects, About, Blog, Gallery ---- */
+@layer os {
+  html.os .pg { counter-reset: tc cr pj po; }
+
+  /* Projects: each story is a numbered panel; covers stay in proportion */
+  html.os .story { counter-increment: pj; position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.2rem); align-items: center; padding: 1rem; margin-block-end: 1.1rem; background: var(--fill); border: 1.5px solid var(--line); border-radius: var(--rad-s); box-shadow: none; }
+  html.os .story::before { content: counter(pj, decimal-leading-zero) " / PROJECT"; position: absolute; inset-block-start: .8rem; inset-inline-end: 1rem; z-index: 2; font: 400 .64rem/1 var(--os-mono); letter-spacing: .12em; color: var(--text-3); }
+  html.os .story .art { aspect-ratio: 16 / 9; max-block-size: 20rem; inline-size: 100%; border: 1.5px solid var(--line); }
+  html.os .story h2 { font: 700 clamp(1.4rem, 1rem + 1.6vw, 2.1rem)/1.15 var(--os-sans); color: var(--cream); text-wrap: balance; }
+  html.os .story a.plain:hover h2 { color: var(--ac); }
+  html.os .story p { color: var(--cream-2); max-inline-size: 36rem; }
+  html.os .story .more { display: inline-block; margin-block-start: .4rem; padding: .55rem .8rem; border: 1.5px solid var(--ac); border-radius: var(--rad-s); color: var(--ac); font: 400 .72rem/1 var(--os-mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+  html.os .story .more:hover, html.os .story .more:focus-visible { background: var(--ac); color: #121316; outline: 0; }
+  @media (max-width: 48rem) { html.os .story { grid-template-columns: minmax(0, 1fr); padding: .8rem; } html.os .story::before { position: static; margin-block-end: -.2rem; } html.os .story .art { max-block-size: 14rem; } }
+
+  /* Blog: numbered entries, covers capped, title lights up on hover */
+  html.os a.post { counter-increment: po; position: relative; }
+  html.os a.post::after { content: counter(po, decimal-leading-zero); position: absolute; inset-block-start: .8rem; inset-inline-end: 1rem; z-index: 2; padding: .2rem .4rem; border-radius: var(--rad-s); background: rgba(21, 22, 24, .78); font: 400 .64rem/1 var(--os-mono); letter-spacing: .1em; color: var(--cream-2); }
+  html.os a.post:hover h3, html.os a.post:focus-visible h3 { color: var(--ac); }
+  html.os .post .art { aspect-ratio: 21 / 8; max-block-size: 17rem; inline-size: 100%; }
+  html.os .post .meta { font: 400 .7rem/1 var(--os-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cream-2); }
+  html.os .post p { max-inline-size: 52rem; overflow-wrap: anywhere; }
+
+  /* Gallery: tiles fill the frame */
+  html.os .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); }
+  @media (max-width: 30rem) { html.os .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } }
+
+  /* About: an ID-card photo beside a left-aligned, labelled intro */
+  html.os .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  html.os .about.has-photo { grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 2.6rem); }
+  html.os .about > img { float: none; inline-size: 100%; margin: 0; padding: .45rem; background: var(--fill); border: 1.5px solid var(--line); outline: 1px dashed var(--line); outline-offset: .45rem; filter: grayscale(.2) contrast(1.05); }
+  html.os .about .md { min-inline-size: 0; }
+  html.os .about .md > .md-center:first-child { text-align: start; }
+  html.os .about .md > .md-center:first-child > h1 { text-align: start; font-family: var(--os-head); font-weight: 400; -webkit-text-stroke: .045em currentColor; text-transform: uppercase; color: var(--cream); font-size: clamp(1.8rem, 1rem + 3.4vw, 3.2rem); line-height: 1.05; margin-block: 0 .5rem; }
+  html.os .about .md > .md-center:first-child > h1 + p { text-align: start; margin-block-start: 0; color: var(--cream-2); font-style: normal; font: 400 .78rem/1.5 var(--os-mono); letter-spacing: .08em; text-transform: uppercase; }
+  html.os .about .md > .md-center:first-child > h1 + p em { font-style: normal; }
+  html.os .about .md > hr { border: 0; block-size: 1.5px; background: var(--line); margin-block: 1.1rem 1.4rem; position: relative; overflow: visible; }
+  html.os .about .md > hr::after { content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 0; inline-size: 3.2rem; block-size: 1.5px; background: var(--ac); }
+  html.os .about .md > h2 { font: 400 .75rem/1 var(--os-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ac); margin-block: 0 .8rem; }
+  html.os .about .md p { max-inline-size: 46rem; }
+  @media (max-width: 48rem) { html.os .about.has-photo { grid-template-columns: minmax(0, 1fr); } html.os .about > img { inline-size: min(13rem, 70%); } }
+}
+
+/* ---- content blocks (link buttons, cards) in the new look ---- */
+@layer os {
+  html.os .blk-btn { background: var(--ac); border: 1.5px solid var(--ac); color: #121316; border-radius: var(--rad-s); font: 700 .8rem/1 var(--os-mono); text-transform: uppercase; letter-spacing: .08em; transform: none; box-shadow: none; }
+  html.os .blk-btn:hover, html.os .blk-btn:focus-visible { background: var(--cream); border-color: var(--cream); color: #121316; transform: none; }
+  html.os .blk-btn.outline { background: none; border-color: var(--line); color: var(--cream); }
+  html.os .blk-btn.outline:hover, html.os .blk-btn.outline:focus-visible { background: var(--cream); border-color: var(--cream); color: var(--graph); }
+  html.os .blk-textlink { color: var(--ac); }
+  html.os .blk-link { background: var(--fill); border: 1.5px solid var(--line); border-radius: var(--rad-s); box-shadow: none; color: var(--cream); }
+  html.os .blk-link:hover { border-color: var(--ac); transform: none; }
+}
+
 /* blocks, charts and the model page, in the frosted glass look */
 @layer glass {
   :root {
