@@ -1,10 +1,17 @@
-{
-  "pages": {
-    "home": {
-      "top": [],
-      "mid": [],
-      "bottom": []
+"home": {
+  "top": [],
+  "mid": [
+    {
+      "type": "strip",
+      "ref": "home"
     },
+    {
+      "type": "whatsup",
+      "ref": "main"
+    }
+  ],
+  "bottom": []
+}
     "blog": {
       "top": [],
       "bottom": []
