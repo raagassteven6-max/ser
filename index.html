@@ -2044,7 +2044,7 @@ html.adm-on, html.adm-on body { overflow: hidden; }
 .adm-view:hover { background: var(--fill); }
 .adm-repo { font: 500 .72rem var(--mono); color: var(--text-3); overflow-wrap: anywhere; padding-inline: .5rem; margin: 0 !important; }
 .adm-col { min-inline-size: 0; display: flex; flex-direction: column; }
-.adm-top { position: sticky; inset-block-start: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem clamp(1rem, 3vw, 2rem); background: rgba(245, 244, 240, .94); backdrop-filter: blur(6px); border-block-end: 1px solid var(--hair); }
+.adm-top { position: sticky; inset-block-start: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem clamp(1rem, 3vw, 2rem); background: rgb(245, 244, 240); border-block-end: 1px solid var(--hair); }
 .adm-top h1 { font: 700 1.3rem var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .adm-pubbox { display: flex; align-items: center; gap: .8rem; flex: none; }
 .adm-pendtxt { font: 500 .85rem var(--sans); color: var(--text-3); }
@@ -2189,6 +2189,37 @@ html.adm-on, html.adm-on body { overflow: hidden; }
 .adm-shell .adm-mini.danger { margin-inline-start: auto; }
 .adm-topview { display: none !important; padding-inline: .6rem !important; }
 @media (max-width: 48rem) { .adm-topview { display: inline-flex !important; } }
+
+/* help */
+.hp-gr { font: 700 .78rem var(--sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 1.4rem 0 .5rem !important; }
+.hp { margin-block-end: .6rem; border: 1px solid var(--hair); border-radius: var(--r-m); background: var(--a-surface); overflow: hidden; }
+.hp > summary { display: grid; gap: .1rem; padding: .8rem 1rem; cursor: pointer; }
+.hp-t { font: 700 .98rem var(--sans); }
+.hp > summary small { color: var(--text-2); font-size: .85rem; }
+.hp[open] > summary { background: var(--fill); border-block-end: 1px solid var(--hair); }
+.hp-b { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .9rem; }
+.hp-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: .7rem; }
+.hp-steps li { counter-increment: s; position: relative; display: block; padding-inline-start: 2.5rem; min-block-size: 1.8rem; line-height: 1.55; overflow-wrap: anywhere; }
+.hp-steps li::before { content: counter(s); position: absolute; inset-inline-start: 0; inset-block-start: 0; display: grid; place-items: center; inline-size: 1.7rem; block-size: 1.7rem; border-radius: 50%; background: var(--accent-bg); color: var(--accent-hi); font: 700 .8rem var(--sans); }
+.hp-tip { padding: .7rem .9rem; border-radius: var(--r-s); background: #fdf6e3; color: #5c4300; font-size: .9rem; }
+.hp-go { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ed-help { font-size: .8rem !important; }
+@media (max-width: 48rem) { .adm-shell .adm-tb { font-size: .62rem; } .adm-shell .adm-tb .adm-ico { inline-size: 1.15rem; block-size: 1.15rem; } }
+
+/* ---- Page sections: the sketch of a page ---- */
+.sc-frame { display: grid; gap: .6rem; padding: .7rem; border: 1px solid var(--hair); border-radius: .8rem; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 28px -18px rgba(30,30,60,.35); }
+.sc-bar { display: flex; align-items: center; gap: .5rem; padding: .35rem .6rem; border-radius: .5rem; background: var(--fill); font: 700 .8rem var(--sans); color: var(--text-2); }
+.sc-bar b { margin-inline-end: auto; color: var(--text); }
+.sc-bar i { inline-size: 2.2rem; block-size: .4rem; border-radius: .3rem; background: var(--hair); }
+.adm-shell .sc-pos { border: 2px dashed var(--hair); background: var(--fill); transition: border-color .15s, background .15s; }
+.adm-shell .sc-pos.over { border-color: var(--accent); background: var(--accent-bg, #eef1fc); }
+.sc-own { display: grid; gap: .35rem; padding: .9rem; border-radius: .6rem; background: repeating-linear-gradient(135deg, #f4f4f1 0 .6rem, #efefeb .6rem 1.2rem); color: var(--text-2); font: 600 .82rem var(--sans); }
+.sc-own i { block-size: .45rem; border-radius: .3rem; background: rgba(0,0,0,.07); }
+.sc-own i:nth-of-type(2) { inline-size: 70%; } .sc-own i:nth-of-type(3) { inline-size: 45%; }
+.sc-row { cursor: grab; } .sc-row.dragging { opacity: .45; }
+.sc-grip { color: var(--text-2); letter-spacing: -.15em; user-select: none; font-weight: 700; }
+.adm-shell .sc-addbtn { border-style: dashed; background: transparent; }
+@media (max-width: 48rem) { .sc-grip { display: none; } .sc-row { cursor: default; } }
 
 </style>
 </head>
@@ -4295,11 +4326,11 @@ const sizeText = n => n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1) 
 /* ---- GitHub ---- */
 class GhError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
 const ghWhy = (status, msg = "") => {
-  if (status === 401) return "GitHub didn't accept the token. It may be wrong, expired or revoked. Make a new one and paste it again.";
-  if (status === 403) return /rate limit/i.test(msg) ? "GitHub says I've asked too many times. Wait a minute and try again." : "GitHub refused. The token needs “Contents: Read and write” on this repo.";
-  if (status === 404) return "GitHub can't find that repo with this token. Check the repo name, and that the token was made for this repo.";
-  if (status === 409 || status === 422 && /fast.?forward|reference/i.test(msg)) return "GitHub has newer changes than the ones I loaded. Press Reload, then publish again. Your edits are kept.";
-  if (status === 422) return "GitHub refused the change: " + (msg || "unknown reason");
+  if (status === 401) return "GitHub didn't accept your key. It may be wrong, expired or turned off. Make a new one and paste it in again.";
+  if (status === 403) return /rate limit/i.test(msg) ? "GitHub says we've asked too many times. Wait a minute and try again." : "GitHub said no. Your key needs “Contents: Read and write” for this repo.";
+  if (status === 404) return "GitHub can't find that repo with this key. Check the repo name, and that the key was made for this repo.";
+  if (status === 409 || status === 422 && /fast.?forward|reference/i.test(msg)) return "GitHub has newer changes than the ones loaded here. Press Reload, then publish again. Your edits are safe.";
+  if (status === 422) return "GitHub turned the change down: " + (msg || "unknown reason");
   return `GitHub answered HTTP ${status}${msg ? ": " + msg : ""}`;
 };
 async function gh(path, { method = "GET", body } = {}) {
@@ -4309,7 +4340,7 @@ async function gh(path, { method = "GET", body } = {}) {
       method, signal: AbortSignal.timeout(60000), body: body ? JSON.stringify(body) : undefined,
       headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", Authorization: "Bearer " + tokGet(), ...(body ? { "Content-Type": "application/json" } : {}) }
     });
-  } catch { throw new GhError("I couldn't reach GitHub. Check your connection and try again."); }
+  } catch { throw new GhError("Couldn't reach GitHub. Check your internet connection and try again."); }
   if (r.ok) return r.status === 204 ? null : r.json();
   const j = await r.json().catch(() => ({}));
   throw new GhError(ghWhy(r.status, j.message), r.status);
@@ -4505,6 +4536,8 @@ const BODY_HINT = {
   callout: "The message inside the box.", quote: "The quote itself.", collapse: "What's hidden inside.", split: "The text beside the image.",
   columns: "Each ::: column holds one column's text. Add or remove columns as needed.", cards: "Each ::: credit is one card. Give it a title, a url and a line of text.", chart: "Optional. Paste the CSV here instead of uploading a file."
 };
+const BLOCK_LABEL = { callout: "Highlighted note", quote: "Quote", divider: "Divider line", collapse: "Show / hide section", image: "Picture", pair: "Two pictures side by side", grid: "Picture grid", split: "Picture next to text", banner: "Wide banner picture", columns: "Columns of text", cards: "Link cards", video: "Video", file: "Download button", link: "Link (card, button or text)", chart: "Chart from a spreadsheet" };
+const FIELD_LABEL = { title: "Title", date: "Date", tags: "Tags", summary: "Short description", cover: "Cover picture", order: "Order", draft: "Hide it (draft)", status: "Status", tech: "Tools used", link: "Link to open it", repo: "Source code link", hf: "Hugging Face name", pipeline_tag: "What it does", library_name: "Library", license: "License", language: "Languages", params: "Size", version: "Version", base_model: "Built from", datasets: "Data used", metrics: "Scores", github: "Code link", paper: "Paper link", demo: "Live demo link", website: "Website", icon: "Icon", layout: "How pages are shown", sort: "Sort by", hidden: "Hide from desktop", description: "Description" };
 const FIELD_HELP = {
   status: "Concept, Prototype, In Progress or Completed", tech: "Tools used, like [HTML, CSS]", link: "Where to open the project", repo: "Link to the source code",
   title: "The page's name", date: "Used to sort, like 2026-11-23", tags: "Short labels, like [ai, tts]", summary: "One line shown in lists", cover: "Picture for the list and page top", order: "Smaller numbers come first", draft: "true hides the page",
@@ -4601,14 +4634,17 @@ const AICO = {
   home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', pages: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
   layout: '<rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="11" width="11" height="9" rx="1"/><rect x="16" y="11" width="5" height="9" rx="1"/>',
   media: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/>',
   settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
   write: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>', note: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   strip: '<rect x="2" y="8" width="5" height="8" rx="1"/><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="17" y="8" width="5" height="8" rx="1"/>',
   upload: '<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>', check: '<path d="M5 12l4 4 10-10"/>', out: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
 };
 const ico = n => `<svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${AICO[n]}</svg>`;
-const NAV = [["home", "Home"], ["pages", "Pages"], ["layout", "Look & layout"], ["media", "Media"], ["settings", "Settings"]];
+const NAV = [["home", "Home"], ["pages", "Pages"], ["layout", "Look & layout"], ["media", "Media"], ["settings", "Settings"], ["help", "Help"]];
+const TAB_SHORT = { layout: "Layout" };
 const admNice = s => { const t = String(s).replace(/\.(md|markdown)$/i, "").replace(/[-_]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+const helpTopic = p => p === STRIPS_PATH ? "strips" : p === SEC_PATH ? "sections" : p === WHATSUP || p.startsWith("content/panels/") ? "whatsup" : isProjectFile(p) ? "projects" : secOf(p) === "media" ? "upload" : "edit-page";
 const SPECIAL = p => p === STRIPS_PATH || p === SEC_PATH || p === WHATSUP || p.startsWith("content/panels/");
 const secOf = p => SPECIAL(p) ? "layout" : ["img", "file"].includes(kindOf(p)) || /\.csv$/i.test(p) ? "media" : "pages";
 const pendCount = () => [...A.pend.keys()].filter(allowed).length;
@@ -4616,7 +4652,7 @@ const pendCount = () => [...A.pend.keys()].filter(allowed).length;
 function friendly(p) {
   const parts = p.replace(/^content\//, "").split("/"), f = parts.pop(), base = f.replace(/\.[^.]+$/, "");
   if (SPECIAL(p)) return p === STRIPS_PATH ? "Logo strips" : p === SEC_PATH ? "Page sections" : p === WHATSUP ? "What's Up! text" : "What's Up! box text";
-  if (f === "_app.md") return (parts[0] ? admNice(parts[0]) + ": " : "") + "page type settings";
+  if (f === "_app.md") return (parts[0] ? admNice(parts[0]) + ": " : "") + "settings for this kind of page";
   const name = (/^index$/i.test(base) && parts.length ? parts.pop() : base).replace(/^\d{4}-\d{2}-\d{2}[-_]?/, "");
   return (parts[0] ? admNice(parts[0]) + ": " : "") + admNice(name || base);
 }
@@ -4672,7 +4708,7 @@ function connectScreen(err = "") {
 }
 
 function mainScreen() {
-  const nav = cls => NAV.map(([k, n]) => `<button type="button" class="${cls}" data-a="nav" data-s="${k}">${ico(k)}<span>${esc(n)}</span></button>`).join("");
+  const nav = cls => NAV.map(([k, n]) => `<button type="button" class="${cls}" data-a="nav" data-s="${k}">${ico(k)}<span>${esc(cls === "adm-tb" && TAB_SHORT[k] || n)}</span></button>`).join("");
   root().innerHTML = `<div class="adm" id="adm-in" data-sec="${A.sec}">
     <aside class="adm-side" aria-label="Admin sections">
       <div class="adm-brand"><b>S.E.R.</b><span>Admin</span></div>
@@ -4724,7 +4760,7 @@ function paintTree() {
     const full = "content/" + d.key, shut = A.collapsed.has(full), isApp = m.has(full + "/_app.md");
     return `<div class="t-dir" style="--d:${depth}"><button type="button" class="t-name" data-a="tog" data-p="${esc(full)}" aria-expanded="${!shut}"><span aria-hidden="true">${shut ? "▸" : "▾"}</span> ${esc(name)}${isApp ? ' <i class="t-tag">page type</i>' : ""}${name.startsWith("_") ? ' <i class="t-tag">draft</i>' : ""}</button><button type="button" class="t-x" data-a="deldir" data-p="${esc(full)}" aria-label="Delete folder ${esc(name)}">✕</button></div>${shut ? "" : walk(d, depth + 1)}`;
   }).join("") + node.files.map(f => f.state === "del" ? `<button type="button" class="t-file gone" style="--d:${depth}" data-a="undel" data-p="${esc(f.path)}" title="Marked for deletion. Click to keep it after all"><span class="t-k">${KIND[kindOf(f.path)]}</span><span class="t-n">${esc(fileName(f.path))}</span><i class="t-tag">will delete · Undo</i></button>` : `<button type="button" class="t-file${f.path === A.open ? " on" : ""}" style="--d:${depth}" data-a="open" data-p="${esc(f.path)}"><span class="t-k">${KIND[kindOf(f.path)]}</span><span class="t-n">${esc(fileName(f.path))}</span>${fileName(f.path).startsWith("_") && fileName(f.path) !== "_app.md" ? '<i class="t-tag">draft</i>' : ""}${f.state ? `<i class="t-st ${f.state}" title="${f.state === "new" ? "New" : "Changed"}"></i>` : ""}</button>`).join("");
-  host.innerHTML = m.size ? walk(top, 0) : `<p class="adm-empty">There are no files in content/ yet. Add a page type or upload a file to start.</p>`;
+  host.innerHTML = m.size ? walk(top, 0) : `<p class="adm-empty">There are no files in content/ yet. Add a kind of page or upload a file to start.</p>`;
 }
 
 /* ---- the five sections ---- */
@@ -4788,7 +4824,7 @@ function pagesView() {
   const groups = pageGroups();
   const types = new Set(pickPageTypes());
   const body = groups.length ? groups.map(([g, list]) => {
-    const rows = list.sort((a, b) => byName(a.path, b.path)).map(f => `<li><button type="button" class="adm-row" data-a="open" data-p="${esc(f.path)}"><span class="r-t">${fileName(f.path) === "_app.md" ? "Settings for this page type" : esc(friendly(f.path).replace(/^[^:]*: /, g ? "" : "$&"))}</span><span class="r-p">${esc(f.path.replace(/^content\//, ""))}</span>${draftTag(f.path)}${stateTag(f.state)}</button></li>`).join("");
+    const rows = list.sort((a, b) => byName(a.path, b.path)).map(f => `<li><button type="button" class="adm-row" data-a="open" data-p="${esc(f.path)}"><span class="r-t">${fileName(f.path) === "_app.md" ? "Settings for this kind of page" : esc(friendly(f.path).replace(/^[^:]*: /, g ? "" : "$&"))}</span><span class="r-p">${esc(f.path.replace(/^content\//, ""))}</span>${draftTag(f.path)}${stateTag(f.state)}</button></li>`).join("");
     return `<details class="adm-grp" open data-f="${esc(g)}"><summary><span>${esc(g ? admNice(g) : "Standalone pages")}</span><small>${list.filter(f => fileName(f.path) !== "_app.md").length}</small>${g && types.has(g) ? `<button type="button" class="adm-mini" data-a="newpage" data-f="${esc(g)}">+ New</button>` : ""}</summary><ul class="adm-rows">${rows}</ul></details>`;
   }).join("") : `<p class="dash-empty">No pages yet. Press “Write a page” to make your first one.</p>`;
   return `<p class="adm-lead">Everything you write, grouped by where it appears on the site. Drafts start with an underscore and stay hidden from visitors.</p><div class="adm-pagebtns tool"><input type="search" id="pg-find" placeholder="Search pages" aria-label="Search pages"><button type="button" class="primary" data-a="newpage">+ Write a page</button></div><div id="pg-list">${body}</div>`;
@@ -4820,15 +4856,15 @@ function settingsView() {
       <div class="ac-btns"><button type="button" data-a="reload">Reload from GitHub</button><button type="button" class="danger" data-a="disconnect">Disconnect</button></div>
       <p class="hint">Reload fetches the latest files. Your waiting changes stay. Disconnect forgets the key on this browser.</p></article>
     <article class="adm-card"><h3>Advanced</h3><p>For when you want to add a whole new kind of page, or see every file.</p>
-      <div class="ac-btns"><button type="button" data-a="newtype">New page type</button><button type="button" data-a="files">All files</button>${noJ ? `<button type="button" data-a="nojekyll">Add .nojekyll</button>` : ""}</div></article>
+      <div class="ac-btns"><button type="button" data-a="newtype">New kind of page</button><button type="button" data-a="files">All files</button>${noJ ? `<button type="button" data-a="nojekyll">Add .nojekyll</button>` : ""}</div></article>
   </div>`;
 }
 function filesView() {
   return `<div class="adm-pagehead"><button type="button" class="ed-back" data-a="nav" data-s="settings">← Settings</button><p class="adm-lead">Every file in the content folder. This is the raw view.</p></div><nav class="adm-tree" id="adm-tree" aria-label="Files"></nav>`;
 }
-const TITLES = { home: "Home", pages: "Pages", layout: "Look & layout", media: "Media", settings: "Settings", files: "All files" };
+const TITLES = { home: "Home", pages: "Pages", layout: "Look & layout", media: "Media", settings: "Settings", help: "Help and guides", files: "All files" };
 function sectionView() {
-  return A.sec === "pages" ? pagesView() : A.sec === "layout" ? layoutView() : A.sec === "media" ? mediaView() : A.sec === "settings" ? settingsView() : A.sec === "files" ? filesView() : homeView();
+  return A.sec === "pages" ? pagesView() : A.sec === "layout" ? layoutView() : A.sec === "media" ? mediaView() : A.sec === "settings" ? settingsView() : A.sec === "help" ? helpView() : A.sec === "files" ? filesView() : homeView();
 }
 
 async function paintMain() {
@@ -4842,31 +4878,31 @@ async function paintMain() {
     host.scrollTop = 0; return;
   }
   $a("#adm-title").textContent = friendly(path); paintNav();
-  const kind = kindOf(path), proj = isProjectFile(path), head = `<div class="ed-head"><button type="button" class="ed-back" data-a="back">← ${esc(TITLES[A.sec])}</button>${SPECIAL(path) ? "" : `<code class="ed-path">${esc(path.replace(/^content\//, ""))}</code>`}<span class="ed-btns">`;
-  const tail = `<button type="button" data-a="rename" title="Change the name, or move it to another folder">Rename</button><button type="button" data-a="delete" class="danger" title="Remove this when I publish">${proj ? "Delete project" : "Delete"}</button></span></div>`;
+  const kind = kindOf(path), proj = isProjectFile(path), head = `<div class="ed-head"><button type="button" class="ed-back" data-a="back">← ${esc(TITLES[A.sec])}</button>${SPECIAL(path) ? "" : `<code class="ed-path">${esc(path.replace(/^content\//, ""))}</code>`}<span class="ed-btns"><button type="button" class="ed-help" data-a="helpat" data-h="${helpTopic(path)}" title="Open the step-by-step guide for this screen">? Help</button>`;
+  const tail = `<button type="button" data-a="rename" title="Change the name, or move it to another folder">Rename or move</button><button type="button" data-a="delete" class="danger" title="Takes it off your site when you publish">${proj ? "Delete project" : "Delete"}</button></span></div>`;
   if (kind === "img") {
-    host.innerHTML = `${head}${tail}<div class="ed-img"><img alt="" id="ed-im"><p class="meta">${esc(sizeText(merged().get(path).size))}. In a page, use <code>::: image</code> with <code>src: ${esc(fileName(path))}</code>.</p></div>`;
+    host.innerHTML = `${head}${tail}<div class="ed-img"><img alt="" id="ed-im"><p class="meta">${esc(sizeText(merged().get(path).size))}. To show it in a page, press <b>+ Add something</b> while writing, then choose <b>Picture</b>.</p></div>`;
     imageUrl(path).then(u => { if (token === A.token && u) $a("#ed-im").src = u; }).catch(e => note(e.message, "err"));
     return;
   }
-  if (kind === "file") { host.innerHTML = `${head}${tail}<div class="ed-img"><p>${esc(sizeText(merged().get(path).size))}. I can't edit this kind of file here, but I can rename or delete it. Use <code>::: file</code> to offer it as a download.</p></div>`; return; }
+  if (kind === "file") { host.innerHTML = `${head}${tail}<div class="ed-img"><p>${esc(sizeText(merged().get(path).size))}. This kind of file can't be edited here, but you can rename or delete it. To let visitors download it, add a <b>Download button</b> to a page.</p></div>`; return; }
   host.innerHTML = `${head}${tail}<p class="meta" role="status">Opening…</p>`;
   let text;
   try { text = await readFile(path); } catch (e) { host.innerHTML = `${head}${tail}<p class="adm-err">${esc(e.message)}</p>`; return; }
   if (token !== A.token) return;
   if (proj) { projectEditor(host, head + tail, path, text); return; }
-  if (path === STRIPS_PATH) { stripEditor(host, head, path, text); return; }
-  if (path === SEC_PATH) { sectionsEditor(host, head, path, text); return; }
+  if (path === STRIPS_PATH) { stripEditor(host, head + "</span></div>", path, text); return; }
+  if (path === SEC_PATH) { sectionsEditor(host, head + "</span></div>", path, text); return; }
   A.fm = null;
   const isMd = kind === "md";
   host.innerHTML = `${head}${tail}
     ${isMd ? `<div class="ed-bar">
       <div class="seg" role="tablist"><button type="button" role="tab" data-a="mode" data-m="edit" aria-selected="true" title="Type and edit the page">Write</button><button type="button" role="tab" data-a="mode" data-m="preview" aria-selected="false" title="See the page as it will look on the site">Preview</button></div>
-      ${toolbar(`<select id="ed-field" aria-label="Add a front matter field" title="Add a detail at the top of the page, like date or tags"><option value="">+ Field</option></select>`)}</div>` : ""}
+      ${toolbar(`<select id="ed-field" aria-label="Add a detail about this page" title="Add a detail about this page, like its date or tags"><option value="">+ Add a detail</option></select>`)}</div>` : ""}
     <div class="ed-pick" id="ed-pick" hidden></div>
     <textarea id="ed-text" class="ed-text" spellcheck="${isMd}" aria-label="${esc(fileName(path))}"></textarea>
     <div class="ed-prev pg" id="ed-prev" hidden></div>
-    ${isMd ? `<details class="ed-files" id="ed-files" open><summary>Files in this folder</summary><p class="hint">Anything here can be used in this page. Insert drops it in where my cursor is.</p><div id="ed-flist"></div></details>` : ""}`;
+    ${isMd ? `<details class="ed-files" id="ed-files" open><summary>Pictures and files for this page</summary><p class="hint">Everything saved next to this page is listed here. Press <b>Insert</b> to drop it in where you were typing.</p><div id="ed-flist"></div></details>` : ""}`;
   const ta = $a("#ed-text"); ta.value = text;
   ta.addEventListener("input", () => { setText(path, ta.value); paintTree(); paintBar(); });
   if (isMd) { paintFields(path); paintFiles(); }
@@ -4877,7 +4913,7 @@ async function paintFields(path) {
   const sel = $a("#ed-field"); if (!sel) return;
   const app = await appFor(path), isApp = fileName(path) === "_app.md";
   const names = isApp ? FIELDS.app : app.layout === "models" ? [...FIELDS.common, ...FIELDS.models] : app.layout === "projects" ? FIELDS.projects : FIELDS.common;
-  sel.innerHTML = `<option value="">+ Field</option>` + names.map(n => `<option value="${esc(n)}">${esc(n)} · ${esc(FIELD_HELP[n] || "")}</option>`).join("");
+  sel.innerHTML = `<option value="">+ Add a detail</option>` + names.map(n => `<option value="${esc(n)}">${esc(FIELD_LABEL[n] || n)} · ${esc(FIELD_HELP[n] || "")}</option>`).join("");
 }
 
 function setFront(text, key, value) {
@@ -4900,16 +4936,16 @@ const opts = (label, o) => `<option value="">${label}</option>` + Object.entries
 const toolbar = (extra = "") => `<div class="ed-tools" id="ed-tools">
         <button type="button" data-a="fmt" data-f="bold" aria-label="Bold" title="Bold. Select words first"><b>B</b></button>
         <button type="button" data-a="fmt" data-f="italic" aria-label="Italic" title="Italic. Select words first"><i>I</i></button>
-        <button type="button" data-a="fmt" data-f="h2" title="Turn the line into a heading">H2</button>
-        <button type="button" data-a="fmt" data-f="link" title="Make a link. Replace the https:// part">Link</button>
-        <button type="button" data-a="fmt" data-f="list" title="Turn the lines into a bullet list">List</button>
-        <button type="button" data-a="fmt" data-f="quote" title="Turn the lines into a quote">Quote</button>
+        <button type="button" data-a="fmt" data-f="h2" title="Make this line a big heading">Heading</button>
+        <button type="button" data-a="fmt" data-f="link" title="Make a link. Then replace the https:// part with the address">Link</button>
+        <button type="button" data-a="fmt" data-f="list" title="Turn these lines into a bullet list">List</button>
+        <button type="button" data-a="fmt" data-f="quote" title="Turn these lines into a quote">Quote</button>
         <select data-st="font" aria-label="Font" title="Change the font of the selected words">${fontOpts("Font")}${BACK}</select>
         <select data-st="size" aria-label="Size" title="Change the size of the selected words">${opts("Size", SIZE_NAMES)}</select>
         <select data-st="color" aria-label="Color" title="Change the color of the selected words">${colorOpts("Color")}${BACK}</select>
-        <label class="ed-swatch" title="Pick any color for the selected words">Custom<input type="color" data-st="hex" value="#ffb26b" aria-label="Custom color"></label>
+        <label class="ed-swatch" title="Pick any color you like for the selected words">Any color<input type="color" data-st="hex" value="#ffb26b" aria-label="Custom color"></label>
         <select data-st="weight" aria-label="Weight" title="Make the selected words lighter or heavier">${opts("Weight", { light: "Light", bold: "Bold", black: "Extra bold" })}</select>
-        <button type="button" data-a="picker" class="primary" title="Add an image, buttons, links, cards and more">+ Block</button>${extra}
+        <button type="button" data-a="picker" class="primary" title="Add a picture, buttons, link cards, a chart and more">+ Add something</button>${extra}
       </div>`;
 
 function styleText(ta, key, value) {
@@ -4929,9 +4965,9 @@ function projectEditor(host, top, path, text) {
   A.fm = fm; A.mode = "card";
   host.innerHTML = `${top}
     <div class="ed-bar"><div class="seg" role="tablist">
-      <button type="button" role="tab" data-a="ptab" data-t="card" aria-selected="true" title="The small card on the Projects list">1 · List card</button>
-      <button type="button" role="tab" data-a="ptab" data-t="page" aria-selected="false" title="What opens when someone clicks the card">2 · Page</button>
-      <button type="button" role="tab" data-a="ptab" data-t="preview" aria-selected="false" title="See both as they will look">Preview</button>
+      <button type="button" role="tab" data-a="ptab" data-t="card" aria-selected="true" title="The small card on the Projects list">1 · The card</button>
+      <button type="button" role="tab" data-a="ptab" data-t="page" aria-selected="false" title="What opens when someone taps the card">2 · The page</button>
+      <button type="button" role="tab" data-a="ptab" data-t="preview" aria-selected="false" title="See both as visitors will">See both</button>
     </div></div>
     <section id="pj-card">
       <p class="hint pj-lead"><b>Step 1, the list card.</b> This is only the small card on the Projects page. It is not the project's page.</p>
@@ -4957,7 +4993,7 @@ function projectEditor(host, top, path, text) {
         <label>Link<input data-m="link" placeholder="https://" spellcheck="false"><small class="hint">Adds an “Open it” button.</small></label>
         <label>Source code<input data-m="repo" placeholder="https://github.com/…" spellcheck="false"><small class="hint">Adds a “Source code” button.</small></label>
       </div>
-      <details class="ed-files" id="ed-files" open><summary>Files in this folder</summary><p class="hint">Anything here can be used on the page. Insert drops it in where my cursor is.</p><div id="ed-flist"></div></details>
+      <details class="ed-files" id="ed-files" open><summary>Pictures and files for this page</summary><p class="hint">Everything saved next to this page is listed here. Press <b>Insert</b> to drop it in where you were typing.</p><div id="ed-flist"></div></details>
     </section>
     <section id="pj-prev" class="ed-prev pg" hidden></section>`;
   const ta = $a("#ed-text"); ta.value = text.slice(fm.length);
@@ -5055,11 +5091,11 @@ async function openPicker() {
   if (!host.hidden) { host.hidden = true; return; }
   const files = siblings(A.open), names = Object.keys(BLOCKS), base = dirOf(A.open) + "/";
   host.hidden = false;
-  host.innerHTML = `<div class="pk-top"><label>Block<select id="pk-name">${names.map(n => `<option>${esc(n)}</option>`).join("")}</select></label><p id="pk-help" class="pk-help"></p></div>
+  host.innerHTML = `<div class="pk-top"><label>What do you want to add?<select id="pk-name">${names.map(n => `<option value="${esc(n)}">${esc(BLOCK_LABEL[n] || n)}</option>`).join("")}</select></label><p id="pk-help" class="pk-help"></p></div>
     <datalist id="pk-files">${files.map(f => `<option value="${esc(f)}">`).join("")}</datalist><datalist id="pk-cols"></datalist>
     <div class="pk-form" id="pk-form"></div>
-    <details class="pk-see" open><summary>What it will look like</summary><div class="pk-prev md pg" id="pk-prev"></div></details>
-    <div class="pk-act"><button type="button" class="primary" data-a="pk-ins">Insert into page</button><button type="button" data-a="pk-close">Close</button></div>`;
+    <details class="pk-see" open><summary>Here's how it will look</summary><div class="pk-prev md pg" id="pk-prev"></div></details>
+    <div class="pk-act"><button type="button" class="primary" data-a="pk-ins">Add to my page</button><button type="button" data-a="pk-close">Cancel</button></div>`;
   const form = $a("#pk-form"), sel = $a("#pk-name");
   const values = () => { const v = {}; form.querySelectorAll("[data-k]").forEach(i => { v[i.dataset.k] = i.value; }); return v; };
   const snippet = () => buildBlock(sel.value, values(), $a("#pk-body")?.value || "");
@@ -5082,7 +5118,7 @@ async function openPicker() {
       if (t === "list") return `<label class="wide">${lab_} <small>one per line</small><textarea data-k="${esc(k)}" rows="3" spellcheck="false"></textarea>${hint}</label>`;
       const list = FILE_KEYS.has(k) ? ' list="pk-files"' : name === "chart" && (k === "x" || k === "y") ? ' list="pk-cols"' : "";
       return `<label>${lab_}<input data-k="${esc(k)}"${list} spellcheck="false" autocomplete="off">${hint}</label>`;
-    }).join("") + (spec.body !== "none" ? `<label class="wide">${spec.body === "req" ? "Text inside the block" : "Text inside the block (optional)"}<textarea id="pk-body" rows="${BLOCK_BODY[name] ? 7 : 4}" spellcheck="true">${esc(BLOCK_BODY[name] || "")}</textarea>${BODY_HINT[name] ? `<small class="hint">${esc(BODY_HINT[name])}</small>` : ""}</label>` : "");
+    }).join("") + (spec.body !== "none" ? `<label class="wide">${spec.body === "req" ? "The words inside it" : "The words inside it (optional)"}<textarea id="pk-body" rows="${BLOCK_BODY[name] ? 7 : 4}" spellcheck="true">${esc(BLOCK_BODY[name] || "")}</textarea>${BODY_HINT[name] ? `<small class="hint">${esc(BODY_HINT[name])}</small>` : ""}</label>` : "");
     refresh();
   };
   sel.onchange = draw; form.addEventListener("input", e => {
@@ -5113,9 +5149,9 @@ async function uploadFiles(files, dir) {
   }
   paintTree(); paintBar(); paintFiles();
   const bits = [];
-  if (added.length) bits.push(`Added ${added.length === 1 ? added[0] : added.length + " files"} to ${dir.replace(/^content\/?/, "") || "content"}. They go live when I publish.`);
+  if (added.length) bits.push(`Added ${added.length === 1 ? added[0] : added.length + " files"} to ${dir.replace(/^content\/?/, "") || "content"}. They go live when you publish.`);
   if (skipped.length) bits.push("Skipped: " + skipped.join("; ") + ".");
-  if (pages.length) bits.push(pages.length === 1 ? "I opened the Markdown page so I can edit it." : "The Markdown pages are in the file list on the left.");
+  if (pages.length) bits.push(pages.length === 1 ? "The page opened so you can start editing it." : "Your pages are listed under Pages.");
   if (bits.length) note(bits.join(" "), skipped.length && !added.length ? "err" : "ok");
   if (pages.length === 1) { A.open = pages[0]; A.cwd = dirOf(pages[0]); A.screen = "edit"; paintTree(); paintMain(); }
 }
@@ -5128,7 +5164,7 @@ const pickPageTypes = () => [...new Set([...topFolders().filter(f => merged().ha
 const STRIPS_PATH = "content/strips.json";
 const stripsDefault = () => JSON.stringify({ strips: { home: STRIP_DEFAULT } }, null, 2);
 function openStrips() {
-  if (!merged().has(STRIPS_PATH)) { stagePut(STRIPS_PATH, { text: stripsDefault(), size: 0 }); note("Made the logo strips file. It goes live when I publish."); }
+  if (!merged().has(STRIPS_PATH)) { stagePut(STRIPS_PATH, { text: stripsDefault(), size: 0 }); note("Set up your logo strips. They go live when you publish."); }
   A.open = STRIPS_PATH; A.cwd = "content"; A.screen = "edit";
   paintTree(); paintMain(); paintBar();
 }
@@ -5146,7 +5182,7 @@ function stripEditor(host, head, path, text) {
   const styleOpts = cur => `<option value="">Design: Auto</option>` + LOGO_ORDER.map(k => `<option value="${k}"${cur === k ? " selected" : ""}>${esc(LOGO_NAMES[k])}</option>`).join("");
   const iconOpts = cur => `<option value="">Icon: Auto (from emoji)</option><option value="none"${cur === "none" ? " selected" : ""}>Icon: None</option>` + Object.keys(ICON_NAMES).map(k => `<option value="${k}"${cur === k ? " selected" : ""}>${esc(ICON_NAMES[k])}</option>`).join("");
   host.innerHTML = `${head}<div class="st-ed">
-    <p class="hint">These are the pixel logos on the home page. Each one is a word, a design and an icon. Leave design and icon on Auto and I choose them. An emoji typed into a word becomes a matching pixel icon.</p>
+    <p class="hint">These are the pixel logos on the home page. Each one is a word, a design and an icon. Leave design and icon on Auto and Admin picks them for you. An emoji typed into a word becomes a matching pixel icon.</p>
     <div class="st-top">
       <label>Strip <select id="sp-pick" aria-label="Which strip"></select></label>
       <button type="button" data-sp="new" title="Make another strip that a page can show">New strip</button>
@@ -5199,7 +5235,7 @@ function stripEditor(host, head, path, text) {
     }
     if (a === "del") {
       if (st.name === "home") return;
-      const fd = await ask({ title: `Remove the “${st.name}” strip?`, html: `<p>Pages that show it will show nothing until I add it back. This waits until I publish.</p>`, ok: "Remove", danger: true });
+      const fd = await ask({ title: `Remove the “${st.name}” strip?`, html: `<p>Pages that show it will show nothing until you add it back. This only happens when you publish.</p>`, ok: "Remove", danger: true });
       if (!fd) return; delete data.strips[st.name]; st.name = "home"; st.sel = 0; save(); paintAll(); return;
     }
     const li = b.closest(".st-row"); if (!li) return; const i = +li.dataset.i;
@@ -5212,10 +5248,10 @@ function stripEditor(host, head, path, text) {
 }
 
 const WHATSUP = "content/whatsup.md";
-const whatsUpTemplate = () => `Write what is going on with me right now. ==Highlight== a few words like this, or add links, lists and **bold**.\n\nThis text sits in a What's Up! box. The box looks after the moving title, so I only write the words.\n`;
+const whatsUpTemplate = () => `Write what's going on with you right now. ==Highlight== a few words like this, or add links, lists and **bold**.\n\nThis text sits in a What's Up! box. The box takes care of the moving title, so you only write the words.\n`;
 function openPanelText(id) {
   const file = panelFile(id);
-  if (!merged().has(file)) { stagePut(file, { text: whatsUpTemplate(), size: 0 }); note("Made the text for this What's Up! box. It goes live when I publish."); }
+  if (!merged().has(file)) { stagePut(file, { text: whatsUpTemplate(), size: 0 }); note("Started the text for this What's Up! box. It goes live when you publish."); }
   A.open = file; A.cwd = dirOf(file); A.screen = "edit";
   paintTree(); paintMain(); paintBar();
 }
@@ -5223,7 +5259,7 @@ const openWhatsUp = () => openPanelText("main");
 
 /* ---- the Page sections screen: which strip / What's Up! box / name box each page shows, and where ---- */
 function openSections() {
-  if (!merged().has(SEC_PATH)) { stagePut(SEC_PATH, { text: JSON.stringify(secDefault(), null, 2), size: 0 }); note("Made the page sections file. It goes live when I publish."); }
+  if (!merged().has(SEC_PATH)) { stagePut(SEC_PATH, { text: JSON.stringify(secDefault(), null, 2), size: 0 }); note("Set up your page sections. They go live when you publish."); }
   A.open = SEC_PATH; A.cwd = "content"; A.screen = "edit";
   paintTree(); paintMain(); paintBar();
 }
@@ -5244,28 +5280,31 @@ function sectionsEditor(host, head, path, text) {
   const label = x => x.type === "strip" ? `Logo strip “${x.ref}”` : x.type === "whatsup" ? (x.ref === "main" ? "What's Up! box" : `What's Up! box “${x.ref}”`) : (x.ref === "main" ? "Name box" : `Name box “${x.ref}”`);
   const sub = x => x.type === "strip" ? "Scrolling pixel logos" : x.type === "whatsup" ? `Your text, the moving title${data.panels[x.ref]?.side && data.panels[x.ref].side !== "none" ? " and the " + SEC_SIDES[data.panels[x.ref].side].toLowerCase() : ""}` : "Your name in three writings, one at a time";
   host.innerHTML = `${head}<div class="sc-ed">
-    <p class="hint">Pick a page, then choose what shows at each position. The home page has Top, Middle and Bottom. Other pages show Top and Bottom around their own content. Nothing here changes the site until I publish.</p>
+    <p class="hint">Pick a page. The sketch below is that page: drag a block to a new spot, or use the little menu on it. The home page has Top, Middle and Bottom. Other pages show Top and Bottom around their own content. Nothing changes on your site until you publish.</p>
     <div class="sc-tabs" role="tablist" aria-label="Page" id="sc-tabs"></div>
     <div id="sc-body"></div>
     <details class="st-box"><summary>What can I add?</summary>
-      <ul class="sc-help"><li><b>Logo strip</b>: a row of pixel logos that slides along. I change the words, designs and icons in the Logo strip editor. I can make more than one strip.</li>
-      <li><b>What's Up! box</b>: my own text with the lit-up title, and a radar and name box beside it if I want them. I write the text in the same editor as my pages.</li>
-      <li><b>Name box</b>: my name in English letters, Katakana and Baybayin, shown one at a time.</li></ul></details>
+      <ul class="sc-help"><li><b>Logo strip</b>: a row of pixel logos that slides along. You change its words, designs and icons in the Logo strip editor, and you can make as many strips as you like.</li>
+      <li><b>What's Up! box</b>: your own text with the lit-up title, and a radar and name box beside it if you like. You write the text in the same editor as your pages.</li>
+      <li><b>Name box</b>: your name in English letters, Katakana and Baybayin, shown one at a time.</li></ul></details>
   </div>`;
   const paintTabs = () => { $a("#sc-tabs").innerHTML = SEC_PAGES.map(([k, n]) => { const c = secPositions(k).reduce((t, [p]) => t + ((data.pages[k] || {})[p] || []).length, 0); return `<button type="button" role="tab" data-sc="page" data-p="${k}" aria-selected="${k === st.page}">${esc(n)}${c ? ` <span class="sc-n">${c}</span>` : ""}</button>`; }).join(""); };
-  const paintBody = () => {
-    const o = pg(), poss = secPositions(st.page);
-    $a("#sc-body").innerHTML = poss.map(([pos, name, desc]) => {
-      const list = o[pos];
-      return `<section class="sc-pos" data-pos="${pos}"><h3>${esc(name)} <small>${esc(desc)}</small></h3>
-        <ol class="sc-list">${list.length ? list.map((x, i) => `<li class="sc-row" data-pos="${pos}" data-i="${i}">
+  const rowHtml = (x, i, pos, poss, list) => `<li class="sc-row" draggable="true" data-pos="${pos}" data-i="${i}">
+          <span class="sc-grip" aria-hidden="true">⋮⋮</span>
           <span class="sc-main"><span class="sc-tag" data-t="${x.type}">${esc(SEC_TYPES[x.type])}</span><b>${esc(label(x))}</b><small>${esc(sub(x))}</small></span>
           <span class="sc-btns">${x.type === "strip" ? `<button type="button" data-sc="edit-strip">Edit logos</button>` : x.type === "whatsup" ? `<button type="button" data-sc="edit-text">Edit text</button><button type="button" data-sc="edit-look">Layout</button>` : `<button type="button" data-sc="edit-name">Edit name</button>`}
             <select class="sc-mv" aria-label="Move to another position">${poss.map(([p, n]) => `<option value="${p}"${p === pos ? " selected" : ""}>${p === pos ? "Position: " : "Move to "}${esc(n)}</option>`).join("")}</select>
             <button type="button" data-sc="up" aria-label="Move up"${i === 0 ? " disabled" : ""}>↑</button><button type="button" data-sc="dn" aria-label="Move down"${i === list.length - 1 ? " disabled" : ""}>↓</button>
-            <button type="button" data-sc="rm" class="danger" title="Take it off this page. The strip, text or name itself is kept.">Remove</button></span></li>`).join("") : `<li class="sc-empty">Nothing here.</li>`}</ol>
-        <button type="button" data-sc="add" data-pos="${pos}">+ Add to ${esc(name.toLowerCase())}</button></section>`;
-    }).join("");
+            <button type="button" data-sc="rm" class="danger" title="Take it off this page. The strip, text or name itself is kept.">Remove</button></span></li>`;
+  const paintBody = () => {
+    const o = pg(), poss = secPositions(st.page), pageName = SEC_PAGES.find(p => p[0] === st.page)[1];
+    const zone = ([pos, name, desc]) => { const list = o[pos]; return `<section class="sc-pos" data-pos="${pos}"><h3>${esc(name)} <small>${esc(desc)}</small></h3>
+        <ol class="sc-list">${list.length ? list.map((x, i) => rowHtml(x, i, pos, poss, list)).join("") : `<li class="sc-empty">Nothing here yet. Drag something in, or add it below.</li>`}</ol>
+        <button type="button" class="sc-addbtn" data-sc="add" data-pos="${pos}">+ Add to ${esc(name.toLowerCase())}</button></section>`; };
+    const own = `<div class="sc-own" aria-hidden="true"><span>${st.page === "home" ? "The rest of your home page" : `Your ${esc(pageName)} page`}</span><i></i><i></i><i></i></div>`;
+    const parts = poss.map(zone);
+    if (st.page !== "home" && parts.length > 1) parts.splice(1, 0, own);
+    $a("#sc-body").innerHTML = `<div class="sc-frame"><div class="sc-bar" aria-hidden="true"><b>S.E.R.</b><i></i><i></i><i></i><i></i></div>${parts.join("")}</div>`;
   };
   const paintAll = () => { paintTabs(); paintBody(); };
   paintAll();
@@ -5275,6 +5314,18 @@ function sectionsEditor(host, head, path, text) {
     if (!e.target.classList.contains("sc-mv")) return;
     const row = e.target.closest(".sc-row"), from = pg()[row.dataset.pos], [x] = from.splice(+row.dataset.i, 1);
     pg()[e.target.value].push(x); save(); paintAll(); note(`Moved to ${secPositions(st.page).find(p => p[0] === e.target.value)[1].toLowerCase()}.`);
+  });
+  let drag = null;
+  ed.addEventListener("dragstart", e => { const r = e.target.closest?.(".sc-row"); if (!r) return; drag = { pos: r.dataset.pos, i: +r.dataset.i }; r.classList.add("dragging"); try { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", "sc"); } catch { /* ignore */ } });
+  ed.addEventListener("dragend", () => { drag = null; ed.querySelectorAll(".dragging,.over").forEach(n => n.classList.remove("dragging", "over")); });
+  ed.addEventListener("dragover", e => { const z = e.target.closest?.(".sc-pos"); if (!drag || !z) return; e.preventDefault(); ed.querySelectorAll(".over").forEach(n => n !== z && n.classList.remove("over")); z.classList.add("over"); });
+  ed.addEventListener("drop", e => {
+    const z = e.target.closest?.(".sc-pos"); if (!drag || !z) return; e.preventDefault();
+    const o = pg(), [x] = o[drag.pos].splice(drag.i, 1), to = o[z.dataset.pos];
+    const rows = [...z.querySelectorAll(".sc-row")]; let at = to.length;
+    for (let k = 0; k < rows.length; k++) { const bb = rows[k].getBoundingClientRect(); if (e.clientY < bb.top + bb.height / 2) { at = k; break; } }
+    if (z.dataset.pos === drag.pos && at > drag.i) at--;
+    to.splice(at, 0, x); drag = null; save(); paintAll();
   });
   ed.addEventListener("click", async e => {
     const b = e.target.closest("[data-sc]"); if (!b) return;
@@ -5313,8 +5364,8 @@ function sectionsEditor(host, head, path, text) {
     }
     if (a === "edit-name") {
       const cur = data.names[x.ref] || {}, v = k => esc(cur[k] || NAME_DEFAULT[k]);
-      const fd = await ask({ title: x.ref === "main" ? "My name" : `Name “${x.ref}”`, ok: "Save", html: `<label>English letters<input name="en" maxlength="60" value="${v("en")}"></label><label>Katakana<input name="jp" maxlength="60" value="${v("jp")}" lang="ja"></label><label>Baybayin<input name="bay" maxlength="60" value="${v("bay")}" lang="tl"></label><small class="hint">Up to four words in each. Every writing has its own movement. Empty fields use the built-in spelling.</small>` });
-      if (!fd) return; data.names[x.ref] = { en: String(fd.get("en")).trim(), jp: String(fd.get("jp")).trim(), bay: String(fd.get("bay")).trim() }; save(); note("Saved. The name changes on the site when I publish."); return;
+      const fd = await ask({ title: x.ref === "main" ? "Your name" : `Name “${x.ref}”`, ok: "Save", html: `<label>English letters<input name="en" maxlength="60" value="${v("en")}"></label><label>Katakana<input name="jp" maxlength="60" value="${v("jp")}" lang="ja"></label><label>Baybayin<input name="bay" maxlength="60" value="${v("bay")}" lang="tl"></label><small class="hint">Up to four words in each. Every writing has its own movement. Empty fields use the built-in spelling.</small>` });
+      if (!fd) return; data.names[x.ref] = { en: String(fd.get("en")).trim(), jp: String(fd.get("jp")).trim(), bay: String(fd.get("bay")).trim() }; save(); note("Saved. The name changes on your site when you publish."); return;
     }
   });
 }
@@ -5323,10 +5374,10 @@ async function newPage(pre) {
   const types = pickPageTypes(), cur = pre || (A.open ? A.open.split("/")[1] : "");
   const fd = await ask({
     title: "New page", ok: "Create page",
-    html: `<label>Where does it go<select name="folder">${types.map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("")}</select><small class="hint">The page type (app) it belongs to.</small></label>
+    html: `<label>Which section is it for?<select name="folder">${types.map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("")}</select><small class="hint">This decides where the page shows up on your site.</small></label>
       <label>Title<input name="title" required><small class="hint">What visitors see at the top of the page.</small></label>
-      <label>File name<input name="slug" spellcheck="false" placeholder="made from the title"><small class="hint">Becomes the page address. Letters, numbers and dashes.</small></label>
-      <label class="chk"><input type="checkbox" name="own"> Give it its own folder <small class="hint">Best when the page has images or charts, so they stay together.</small></label>`,
+      <label>Web address ending<input name="slug" spellcheck="false" placeholder="made from the title"><small class="hint">The last part of the page's web address. Letters, numbers and dashes. Leave it empty and it's made from the title.</small></label>
+      <label class="chk"><input type="checkbox" name="own"> Keep its pictures in its own folder <small class="hint">Handy when a page has pictures or charts, so everything stays together.</small></label>`,
     setup: (f) => {
       const t = f.elements.title, s = f.elements.slug, folder = f.elements.folder, own = f.elements.own; let touched = false;
       s.oninput = () => { touched = true; }; t.oninput = () => { if (!touched) s.value = slugOf(t.value); };
@@ -5334,8 +5385,8 @@ async function newPage(pre) {
     },
     check: async f => {
       const slug = slugOf(f.get("slug") || f.get("title"));
-      if (!f.get("title").trim()) return "Give it a title.";
-      if (!slug) return "The file name needs letters or numbers.";
+      if (!f.get("title").trim()) return "Give it a title first.";
+      if (!slug) return "The web address ending needs letters or numbers.";
       const path = f.get("own") ? `content/${f.get("folder")}/${slug}/index.md` : `content/${f.get("folder")}/${slug}.md`;
       return merged().has(path) ? `${path.replace(/^content\//, "")} already exists.` : "";
     }
@@ -5346,20 +5397,20 @@ async function newPage(pre) {
   stagePut(path, { text: pageTemplate(app.layout, fd.get("title").trim()), size: 0 });
   A.open = path; A.screen = "edit";
   paintTree(); paintMain(); paintBar();
-  note("Page created. It's only on this screen until I publish.");
+  note("Page created. Only you can see it until you publish.");
 }
 
 async function newType() {
   const fd = await ask({
-    title: "New page type", ok: "Create page type",
-    html: `<label>Name shown on the desktop<input name="title" required placeholder="AI Models"></label>
-      <label>Folder name<input name="folder" spellcheck="false" placeholder="made from the name"><small class="hint">Where its files live inside content/.</small></label>
+    title: "New kind of page", ok: "Create it",
+    html: `<label>Name on the desktop<input name="title" required placeholder="AI Models"></label>
+      <label>Folder name<input name="folder" spellcheck="false" placeholder="made from the name"><small class="hint">Where its pages are kept. Made from the name if you leave it empty.</small></label>
       <label>Icon<select name="icon">${Object.keys(ICONSET.i32).map(i => `<option${i === "chip" ? " selected" : ""}>${esc(i)}</option>`).join("")}</select></label>
-      <label>Layout<select name="layout">${LAYOUTS.map(l => `<option>${l}</option>`).join("")}</select></label>
+      <label>How its pages are shown<select name="layout">${LAYOUTS.map(l => `<option>${l}</option>`).join("")}</select></label>
       <p class="dlg-hint" id="lay-hint"></p>
       <label>Order on the desktop<input name="order" inputmode="numeric" placeholder="1"><small class="hint">Smaller numbers come first. Optional.</small></label>`,
     setup: f => {
-      const hints = { list: "A list of pages with a small picture, like my Blog.", grid: "A grid of picture tiles.", cards: "Text cards with a title and summary.", single: "One page only, shown right away.", models: "A Hugging Face style model page, with charts." };
+      const hints = { list: "A simple list of pages with a small picture, like a blog.", grid: "A grid of picture tiles, like a gallery.", cards: "Cards with a title and a short description.", single: "Just one page, shown straight away, like an About page.", models: "A model page in the style of Hugging Face, with charts." };
       const t = f.elements.title, s = f.elements.folder, l = f.elements.layout; let touched = false;
       s.oninput = () => { touched = true; }; t.oninput = () => { if (!touched) s.value = slugOf(t.value); };
       const h = () => { $a("#lay-hint", f).textContent = hints[l.value]; }; l.onchange = h; h();
@@ -5369,7 +5420,7 @@ async function newType() {
       if (!f.get("title").trim()) return "Give it a name.";
       if (!folder) return "The folder name needs letters or numbers.";
       if (APP_RESERVED.has(folder)) return `“${folder}” is already used by the site. Pick another folder name.`;
-      if (merged().has(`content/${folder}/_app.md`)) return `content/${folder}/ is already a page type.`;
+      if (merged().has(`content/${folder}/_app.md`)) return `content/${folder}/ is already a kind of page.`;
       return "";
     }
   });
@@ -5380,18 +5431,18 @@ async function newType() {
   stagePut(path, { text, size: new Blob([text]).size });
   A.open = path; A.screen = "edit";
   paintTree(); paintMain(); paintBar();
-  note(`Page type created. Next, press “New page” and pick ${fd.get("title").trim()}.${merged().has(".nojekyll") ? "" : " Also add .nojekyll from the welcome screen, or GitHub will hide _app.md."}`);
+  note(`Kind of page created. Next, press “Write a page” and pick ${fd.get("title").trim()}.${merged().has(".nojekyll") ? "" : " Also add the .nojekyll file from the Home screen, or GitHub will hide it."}`);
 }
 
 async function uploadDialog() {
   const dirs = [...new Set(["content", ...folders()])], def = A.open ? dirOf(A.open) : A.cwd;
   const fd = await ask({
-    title: "Upload files", ok: "Add files",
-    html: `<label>Folder<small class="hint">Where the files go. Type a new folder inside content/ to make one.</small><input name="dir" list="up-dirs" value="${esc(def)}" spellcheck="false"></label><datalist id="up-dirs">${dirs.map(d => `<option value="${esc(d)}">`).join("")}</datalist>
-      <label>Files (up to ${sizeText(MAX_UPLOAD)} each)<input name="files" type="file" multiple accept="${UPLOAD_ACCEPT}"><small class="hint">Pictures, Markdown pages (.md), CSVs, videos, PDFs and more.</small></label>`,
+    title: "Upload pictures or files", ok: "Add them",
+    html: `<label>Folder<small class="hint">Where they're saved. Not sure? Leave it as it is. To make a new folder, type its name after content/.</small><input name="dir" list="up-dirs" value="${esc(def)}" spellcheck="false"></label><datalist id="up-dirs">${dirs.map(d => `<option value="${esc(d)}">`).join("")}</datalist>
+      <label>Files (up to ${sizeText(MAX_UPLOAD)} each)<input name="files" type="file" multiple accept="${UPLOAD_ACCEPT}"><small class="hint">Pictures, written pages (.md), spreadsheets (.csv), videos, PDFs and more.</small></label>`,
     check: f => {
       const dir = String(f.get("dir")).trim().replace(/\/+$/, "");
-      if (!/^content(\/[\w.\- ]+)*$/.test(dir)) return "The folder has to be content, or a folder inside it.";
+      if (!/^content(\/[\w.\- ]+)*$/.test(dir)) return "The folder has to be “content”, or a folder inside it.";
       if (!f.getAll("files").some(x => x.size)) return "Choose at least one file.";
       return "";
     }
@@ -5404,8 +5455,8 @@ async function uploadDialog() {
 async function renameFile() {
   const from = A.open, fd = await ask({
     title: "Rename or move", ok: "Rename",
-    html: `<label>New path<input name="to" value="${esc(from.replace(/^content\//, ""))}" spellcheck="false"></label><p class="dlg-hint">Start with a folder to move it. Anything pointing at the old name will break.</p>`,
-    check: f => { const to = "content/" + String(f.get("to")).trim().replace(/^\/+/, ""); return !allowed(to) ? "That path isn't allowed." : merged().has(to) && to !== from ? "Something is already there." : ""; }
+    html: `<label>New name or place<input name="to" value="${esc(from.replace(/^content\//, ""))}" spellcheck="false"></label><p class="dlg-hint">To move it, start with the folder, like blog/new-name.md. Links that point to the old name will stop working.</p>`,
+    check: f => { const to = "content/" + String(f.get("to")).trim().replace(/^\/+/, ""); return !allowed(to) ? "That name isn't allowed here." : merged().has(to) && to !== from ? "Something already has that name." : ""; }
   });
   if (!fd) return;
   const to = "content/" + String(fd.get("to")).trim().replace(/^\/+/, "");
@@ -5418,20 +5469,20 @@ async function deleteFile(path, dir) {
   let project = false;
   if (!dir && isProjectFile(path) && fileName(path) === "index.md" && dirOf(path) !== "content/projects") { dir = project = true; path = dirOf(path); }
   const count = dir ? [...merged().keys()].filter(p => p.startsWith(path + "/")).length : 1;
-  const fd = await ask({ title: project ? "Delete project" : dir ? "Delete folder" : "Delete file", ok: "Delete", danger: true, html: `<p>${project ? `Delete the whole project <b>${esc(fileName(path))}</b>? That removes its card, its page and the ${count} file${count === 1 ? "" : "s"} in its folder.` : dir ? `Delete <b>${esc(path.replace(/^content\//, ""))}</b> and the ${count} file${count === 1 ? "" : "s"} in it?` : `Delete <b>${esc(path.replace(/^content\//, ""))}</b>?`} It's removed when I publish, and GitHub keeps the history.</p>` });
+  const fd = await ask({ title: project ? "Delete project" : dir ? "Delete folder" : "Delete file", ok: "Delete", danger: true, html: `<p>${project ? `Delete the whole project <b>${esc(fileName(path))}</b>? That removes its card, its page and the ${count} file${count === 1 ? "" : "s"} in its folder.` : dir ? `Delete <b>${esc(path.replace(/^content\//, ""))}</b> and the ${count} file${count === 1 ? "" : "s"} in it?` : `Delete <b>${esc(path.replace(/^content\//, ""))}</b>?`} It's taken off your site when you publish. GitHub keeps the history, so it can be brought back.</p>` });
   if (!fd) return;
   dir ? stageDelDir(path) : stageDel(path);
   paintTree(); paintMain(); paintBar();
-  note("Marked for deletion. It stays on the live site until I press Publish.", "ok");
+  note("Marked to delete. It stays on your live site until you publish.", "ok");
 }
 
 async function publishDialog() {
   const rows = [...A.pend].filter(([p]) => allowed(p)).map(([p, c]) => [c.op === "del" ? "Delete" : A.tree.has(p) && !c.sha ? "Change" : "Add", p]).sort((a, b) => byName(a[1], b[1]));
   if (!rows.length) return;
   const fd = await ask({
-    title: `Publish ${rows.length} change${rows.length === 1 ? "" : "s"}`, ok: "Publish",
+    title: `Publish ${rows.length} change${rows.length === 1 ? "" : "s"}?`, ok: "Publish now",
     html: `<ul class="pub-list">${rows.map(([k, p]) => `<li><b class="k-${k.toLowerCase()}">${k}</b> ${esc(p.replace(/^content\//, ""))}</li>`).join("")}</ul>
-      <label>Note for the history<input name="msg" value="Update content from admin" spellcheck="true"><small class="hint">A short reminder of what changed. Shows on GitHub.</small></label><p class="dlg-hint" id="pub-step"></p>`,
+      <label>Short note about this update<input name="msg" value="Update content from admin" spellcheck="true"><small class="hint">Just a reminder of what you changed. Only shows on GitHub.</small></label><p class="dlg-hint" id="pub-step"></p>`,
     check: async f => {
       try {
         const sha = await publish(String(f.get("msg")).trim() || "Update content from admin", t => { const s = $a("#pub-step"); if (s) s.textContent = t; });
@@ -5442,7 +5493,7 @@ async function publishDialog() {
   if (!fd) return;
   paintTree(); paintMain(); paintBar();
   const { owner, repo } = A.repo;
-  note(`Published. <a href="https://github.com/${esc(owner)}/${esc(repo)}/commit/${esc(A.done)}" target="_blank" rel="noopener noreferrer">See the commit ↗</a>. The live site updates in about a minute.`, "ok", true);
+  note(`Published! <a href="https://github.com/${esc(owner)}/${esc(repo)}/commit/${esc(A.done)}" target="_blank" rel="noopener noreferrer">See the commit ↗</a>. Your live site updates in about a minute.`, "ok", true);
 }
 
 async function discardAll() {
@@ -5470,7 +5521,7 @@ async function guardLeave(href) {
 }
 
 async function reload() {
-  try { await loadTree(); A.blobs.clear(); for (const [p, c] of [...A.pend]) if (c.op === "del" && !A.tree.has(p)) A.pend.delete(p); paintTree(); paintMain(); paintBar(); note("Reloaded from GitHub. My unpublished edits are still here."); }
+  try { await loadTree(); A.blobs.clear(); for (const [p, c] of [...A.pend]) if (c.op === "del" && !A.tree.has(p)) A.pend.delete(p); paintTree(); paintMain(); paintBar(); note("Reloaded from GitHub. Your unpublished edits are still here."); }
   catch (e) { note(e.message, "err"); }
 }
 
@@ -5484,6 +5535,7 @@ function onClick(e) {
   else if (a === "deldir") deleteFile(p, true);
   else if (a === "undel") { A.pend.delete(p); persist(); paintTree(); paintBar(); note("Kept. It won't be deleted.", "ok"); }
   else if (a === "welcome-ok") { lsSet("admin.welcomed." + A.repo.owner + "/" + A.repo.repo, 1); paintMain(); }
+  else if (a === "helpat") { A.open = ""; A.sec = "help"; A.helpOpen = b.dataset.h; paintMain(); setTimeout(() => document.getElementById("hp-" + b.dataset.h)?.scrollIntoView({ block: "start" }), 30); }
   else if (a === "discard") discardAll();
   else if (a === "undo") undoOne(p);
   else if (a === "back") { A.open = ""; A.screen = "list"; paintMain(); }
@@ -5500,7 +5552,7 @@ function onClick(e) {
   else if (a === "publish") publishDialog();
   else if (a === "rename") renameFile();
   else if (a === "delete") deleteFile(A.open, false);
-  else if (a === "nojekyll") { stagePut(".nojekyll", { text: "", size: 0 }); paintMain(); paintBar(); note("Added .nojekyll. It's saved when I publish."); }
+  else if (a === "nojekyll") { stagePut(".nojekyll", { text: "", size: 0 }); paintMain(); paintBar(); note("Added the .nojekyll file. It's saved when you publish."); }
   else if (a === "fmt") format($a("#ed-text"), b.dataset.f);
   else if (a === "picker") openPicker();
   else if (a === "pk-close") $a("#ed-pick").hidden = true;
@@ -5530,6 +5582,7 @@ function wire() {
   if (wired) return; wired = true;
   addEventListener("beforeunload", e => { if (A.pend.size) { e.preventDefault(); e.returnValue = ""; } });
   document.addEventListener("input", e => {
+    if (e.target.id === "help-find") { helpFilter(e.target.value); return; }
     if (e.target.id === "pg-find") { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#pg-list .adm-grp").forEach(g => { let any = false; g.querySelectorAll("li").forEach(li => { const hit = !q || li.textContent.toLowerCase().includes(q); li.hidden = !hit; any ||= hit; }); g.hidden = !any; if (q && any) g.open = true; }); return; }
     const el = e.target.closest?.(".ed-metaf [data-m]"); if (!el || A.fm == null) return;
     const k = el.dataset.m, items = toList(el.value.trim());
@@ -5571,6 +5624,201 @@ views.admin = () => ({
     catch (e) { if (!st()) connectScreen(e.message); }
   }
 });
+
+
+/* ---------- Admin Help: plain, step-by-step guides. Each guide can take you straight to the screen it talks about. ---------- */
+const GO = {
+  page: ["Write a page", "newpage"], whatsup: ["Open the What's Up! text", "whatsup"], sections: ["Open Page sections", "sections"], strips: ["Open Logo strips", "strips"],
+  upload: ["Upload something", "upload"], pages: ["Go to Pages", "nav", "pages"], layout: ["Go to Look & layout", "nav", "layout"], media: ["Go to Media", "nav", "media"],
+  settings: ["Go to Settings", "nav", "settings"], home: ["Go to Home", "nav", "home"], kind: ["Make a new kind of page", "newtype"],
+};
+const HELP_GUIDES = [
+  { id: "how", group: "Start here", title: "How Admin works (the big idea)", blurb: "Three minutes. Read this one first.",
+    intro: "Admin is your backstage. You change things here, and your visitors don't see any of it until you say so. That's what makes it safe to experiment.",
+    steps: [
+      "<b>You change something.</b> Write a page, swap a picture, move a section. Each change is saved in this browser and waits.",
+      "<b>Watch the top right.</b> It says how many changes are waiting, like “3 changes waiting”. Nothing is live yet.",
+      "<b>Press Review &amp; publish.</b> You see a short list of what's about to change. Press <b>Publish now</b> and Admin sends it all to your site in one go.",
+      "<b>Wait about a minute.</b> Your site rebuilds, then the changes are live. Refresh your site to see them.",
+    ],
+    tip: "Changed your mind? Before you publish you can <b>Undo</b> any single change or <b>Discard all</b> from Home. Your live site is never touched until you publish.",
+    go: ["home"] },
+  { id: "connect", group: "Start here", title: "Connect Admin to your site", blurb: "One time only. About two minutes.",
+    intro: "Admin saves your changes to the GitHub repo that holds your site. To do that it needs a key, which is a long password you make on GitHub that only works for that one repo.",
+    steps: [
+      "On the connect screen, type your repo name in step 1. It looks like <b>owner/name</b>. You can also paste your repo's whole GitHub address.",
+      "Press <b>Open GitHub's key page</b> in step 2. Sign in to GitHub if it asks.",
+      "Name the key anything, like <b>S.E.R. Admin</b>. Set <b>Expiry</b> to 90 days.",
+      "Under <b>Repository access</b> choose <b>Only select repositories</b> and pick your site's repo.",
+      "Under <b>Permissions</b>, open <b>Repository</b> and set <b>Contents</b> to <b>Read and write</b>. Leave everything else alone.",
+      "Press <b>Generate token</b> and copy the key right away. GitHub only shows it once.",
+      "Come back here, paste it in step 3 and press <b>Connect</b>.",
+    ],
+    tip: "The key is kept in this browser only. When it runs out, Admin will tell you it wasn't accepted. Just make a new one the same way. On a shared computer, press <b>Disconnect</b> in Settings when you're done.",
+    go: ["settings"] },
+  { id: "write-page", group: "Writing", title: "Write a new page", blurb: "A blog post, a project, an About page, anything.",
+    steps: [
+      "Press <b>Write a page</b> (on Home, or at the top of Pages).",
+      "Pick <b>Which section is it for?</b> This decides where it shows up on your site, like Blog or Projects.",
+      "Type a <b>Title</b>. Visitors see this at the top of the page.",
+      "Leave <b>Web address ending</b> empty and it's made from your title. Or type your own, using letters, numbers and dashes.",
+      "Tick <b>Keep its pictures in its own folder</b> if the page will have pictures or charts. It keeps everything together.",
+      "Press <b>Create page</b>. The editor opens. Just start typing where it says to write.",
+      "When you're happy, press <b>Review &amp; publish</b> at the top right.",
+    ],
+    tip: "New pages are only visible to you until you publish. Want to keep one hidden even after publishing? Add the detail <b>Hide it (draft)</b>.",
+    go: ["page"] },
+  { id: "edit-page", group: "Writing", title: "Edit a page you already have", blurb: "Fix a typo, change a picture, rewrite a bit.",
+    steps: [
+      "Go to <b>Pages</b>. Everything you've written is listed, grouped by section. Use the search box if you have lots.",
+      "Press the page you want. It opens in the editor.",
+      "Type your changes. Select some words first to use <b>B</b> (bold), <b>I</b> (italic), <b>Heading</b>, <b>Link</b>, <b>List</b> or <b>Quote</b>. The Font, Size, Color and Weight menus work on selected words too.",
+      "Press <b>Preview</b> to see how it will look. Press <b>Write</b> to go back to typing.",
+      "Your edits are saved here as you type. The page gets an <b>Edited</b> tag in the list. Nothing is live until you publish.",
+    ],
+    tip: "Press <b>Rename or move</b> to change a page's name or put it in another folder. Links pointing at the old name will stop working, so check those.",
+    go: ["pages"] },
+  { id: "add-something", group: "Writing", title: "Add a picture, button, chart or video to a page", blurb: "Everything fancy lives behind “+ Add something”.",
+    steps: [
+      "While writing a page, put your cursor where you want it to go.",
+      "Press <b>+ Add something</b> in the toolbar.",
+      "Under <b>What do you want to add?</b> choose what you want: Picture, Two pictures, Picture grid, Video, Chart, Download button, Link cards, Highlighted note and more. A one-line explanation appears under the menu.",
+      "Fill in the boxes that appear. Each one has a small hint. For pictures, pick one from the list. It shows pictures saved next to this page. You can paste a web link instead.",
+      "Check <b>Here's how it will look</b>. It updates as you type.",
+      "Press <b>Add to my page</b>. It's dropped in where your cursor was. Press <b>Cancel</b> to close without adding.",
+    ],
+    tip: "Need a picture that isn't in the list yet? Press <b>Upload</b> in the <b>Pictures and files for this page</b> panel under the writing area, then try again.",
+    go: ["pages"] },
+  { id: "details", group: "Writing", title: "Add a date, tags or a short description", blurb: "The small details that sit at the top of a page.",
+    steps: [
+      "While editing a page, open the <b>+ Add a detail</b> menu in the toolbar.",
+      "Pick one. Each has a short note, like <b>Date · used to sort</b> or <b>Tags · short labels</b>.",
+      "It's added at the very top of the page. Type your value after the colon.",
+      "To remove one, just delete its line.",
+    ],
+    tip: "<b>Hide it (draft)</b> keeps a page off your live site even after you publish. Delete the line, or change it to false, when you're ready to show it.",
+    go: ["pages"] },
+  { id: "projects", group: "Writing", title: "Make a project card", blurb: "A card on the Projects list that opens its own page.",
+    steps: [
+      "Press <b>Write a page</b> and choose <b>Projects</b> as the section. Give it a title and press <b>Create page</b>.",
+      "In <b>1 · The card</b>, fill in the title, status, a short description, the tools used and the date. Pick a cover picture, or upload one.",
+      "Press <b>Next: write the page</b>. This is the page that opens when someone taps the card. Add a link to the live project and a source code link at the bottom if you have them.",
+      "Press <b>Preview</b> to see both the card and the page as visitors will.",
+      "Press <b>Review &amp; publish</b> when you're happy.",
+    ],
+    tip: "Giving the project its own folder (it's ticked for you) keeps its pictures with it.",
+    go: ["page"] },
+  { id: "upload", group: "Pictures and files", title: "Upload pictures or files", blurb: "Add them once, use them anywhere.",
+    steps: [
+      "Go to <b>Media</b> and press <b>Upload</b>. You can also drag files onto the page.",
+      "Leave <b>Folder</b> as it is, or pick another one. To make a new folder, type its name after <b>content/</b>.",
+      "Choose your files and press <b>Add them</b>. Pictures, written pages, spreadsheets, videos and PDFs all work.",
+      "They show up in Media straight away, with a <b>new</b> tag. They go live when you publish.",
+      "To use one in a page, press <b>+ Add something</b> while writing and pick it from the list.",
+    ],
+    tip: "Very big files are skipped, and Admin tells you which. Keeping pictures under a few megabytes makes your site faster for everyone.",
+    go: ["upload", "media"] },
+  { id: "whatsup", group: "Look and layout", title: "Change your What's Up! box", blurb: "The box with the lit-up title on your home page.",
+    steps: [
+      "Go to <b>Look &amp; layout</b> and press <b>Edit text</b> on the What's Up! card.",
+      "Write what's going on with you right now. You can use bold, links, lists and ==highlighted words==.",
+      "The moving title, radar and name box are looked after for you. You only write the words.",
+      "Press <b>Review &amp; publish</b> when you're done.",
+    ],
+    tip: "Want radar and name shown differently, or a second What's Up! box on another page? See <b>Choose what each page shows</b>.",
+    go: ["whatsup"] },
+  { id: "sections", group: "Look and layout", title: "Choose what each page shows (Page sections)", blurb: "Put strips, What's Up! and your name on any page.",
+    intro: "A section is a ready-made piece you can place on a page: a Logo strip, a What's Up! box, or a Name box. Every page has places to put them. Home has Top, Middle and Bottom. Other pages have Top and Bottom, around their own content.",
+    steps: [
+      "Go to <b>Look &amp; layout</b> and press <b>Open</b> on Page sections.",
+      "Pick a page from the row at the top. A small number shows how many sections it already has.",
+      "Under the position you want, press <b>+ Add to top</b> (or middle, or bottom).",
+      "Choose what to add. Pick one you already made, or choose a <b>New…</b> one to start fresh.",
+      "On each section you can press <b>Edit logos</b>, <b>Edit text</b>, <b>Layout</b> or <b>Edit name</b> to change it. The menu on the right moves it to another position. <b>↑</b> and <b>↓</b> change the order. <b>Remove</b> only takes it off this page. The strip, text or name itself is kept.",
+      "Press <b>Review &amp; publish</b> to make it live.",
+    ],
+    tip: "Sections only show on a page's main screen, not on single posts. You can show the same strip on several pages.",
+    go: ["sections"] },
+  { id: "strips", group: "Look and layout", title: "Change the logo strip", blurb: "Words, designs and pixel icons.",
+    steps: [
+      "Go to <b>Look &amp; layout</b> and press <b>Open</b> on Logo strips.",
+      "Pick which strip to edit at the top. Press <b>New strip</b> to make another one.",
+      "Each row is one logo. Type a word, then choose a <b>Design</b> and an <b>Icon</b>, or leave both on Auto and Admin picks for you.",
+      "Typing an emoji into a word turns it into a matching pixel icon. Press one in <b>Emoji that turn into pixel icons</b> to add it.",
+      "Press <b>+ Add a logo</b> for more. Press <b>▶ Play animations</b> to watch them move.",
+      "To see every design, open <b>All designs</b> and press one to give it to the selected logo.",
+    ],
+    tip: "Animations stay paused in the editor so it's calm. Press Play, or hover a logo, to see it move. On your real site they always move.",
+    go: ["strips"] },
+  { id: "publish", group: "Keeping safe", title: "Publish your changes", blurb: "What happens when you press the big button.",
+    steps: [
+      "Press <b>Review &amp; publish</b> at the top right, or on Home.",
+      "You see a list of what will change: <b>Add</b>, <b>Change</b> or <b>Delete</b>, with the page names.",
+      "Optionally write a <b>Short note about this update</b>. It only shows on GitHub.",
+      "Press <b>Publish now</b>. Everything goes up together.",
+      "Wait about a minute, then refresh your site.",
+    ],
+    tip: "If publishing fails, nothing is lost. Your changes stay right here and you can try again. The message says what went wrong.",
+    go: ["home"] },
+  { id: "undo", group: "Keeping safe", title: "Undo, discard or delete", blurb: "Three different ways to take something back.",
+    steps: [
+      "<b>Undo one change:</b> on <b>Home</b>, find it under <b>Waiting to publish</b> and press <b>Undo</b>. It goes back to how it is on your live site.",
+      "<b>Throw away everything you changed:</b> press <b>Discard all</b> on the same card. Your live site isn't affected.",
+      "<b>Delete a published page:</b> open it and press <b>Delete</b>. It's only taken off your site when you publish, and GitHub keeps the history so it can come back.",
+    ],
+    tip: "Leaving Admin with changes waiting? It asks first, and your changes stay saved in this browser either way.",
+    go: ["home"] },
+  { id: "kind", group: "Keeping safe", title: "Make a whole new kind of page", blurb: "Like adding a “Recipes” or “Travel” section.",
+    steps: [
+      "Go to <b>Settings</b> and press <b>New kind of page</b>.",
+      "Give it a name, like <b>Recipes</b>. The folder name is made from it.",
+      "Pick an icon and <b>How its pages are shown</b>: a list, a grid, cards, one single page, or a model page.",
+      "Press <b>Create it</b>. Then press <b>Write a page</b> and pick your new section.",
+    ],
+    tip: "If GitHub hides it, Home will show a “Needs attention” note with a button to add the <b>.nojekyll</b> file. One press fixes it.",
+    go: ["kind"] },
+  { id: "trouble", group: "If something's off", title: "Something went wrong", blurb: "The common messages and what to do.",
+    steps: [
+      "<b>“GitHub didn't accept your key”:</b> the key is wrong, expired or turned off. Make a new one (see <b>Connect Admin to your site</b>) and paste it in again.",
+      "<b>“GitHub can't find that repo”:</b> check the repo name for typos, and that the key was made for that exact repo.",
+      "<b>“GitHub said no”:</b> the key is missing a permission. Make a new one with <b>Contents: Read and write</b>.",
+      "<b>“GitHub has newer changes”:</b> something changed on GitHub since you opened Admin. Press <b>Reload from GitHub</b> in Settings, then publish again. Your edits are safe.",
+      "<b>“Couldn't reach GitHub”:</b> it's your internet. Check your connection and try again.",
+      "<b>Published but nothing changed:</b> give it a minute, then refresh. Still the same? Try a hard refresh, or open the site in a private window.",
+    ],
+    tip: "Still stuck? Press <b>Reload from GitHub</b> in Settings. It re-reads your site and keeps your waiting changes.",
+    go: ["settings"] },
+  { id: "words", group: "If something's off", title: "Words used in Admin", blurb: "A quick glossary, in plain English.",
+    steps: [
+      "<b>Publish:</b> send your waiting changes to your live site.",
+      "<b>Draft:</b> a page you've hidden from visitors on purpose.",
+      "<b>Section:</b> a part of your site, like Blog or Projects. Also called a <b>kind of page</b> when you're making a new one.",
+      "<b>Page sections:</b> ready-made pieces (logo strip, What's Up! box, name box) you can place on pages.",
+      "<b>Repo:</b> the GitHub folder where your site lives.",
+      "<b>Key:</b> the password that lets Admin save to your repo. GitHub calls it a token.",
+      "<b>Folder:</b> a place files are kept together, like blog or media.",
+      "<b>Web address ending:</b> the last part of a page's link. <b>my-first-post</b> becomes <b>yoursite/…/my-first-post</b>.",
+    ],
+    tip: "", go: [] },
+];
+
+function helpView() {
+  const groups = [...new Set(HELP_GUIDES.map(g => g.group))];
+  const open = A.helpOpen || "";
+  const goBtns = g => g.go.map(k => { const [label, a, s] = GO[k]; return `<button type="button" class="${k === g.go[0] ? "primary" : ""}" data-a="${a}"${s ? ` data-s="${s}"` : ""}>${esc(label)}</button>`; }).join("");
+  return `<p class="adm-lead">Step-by-step guides in plain words. Pick one, follow the numbers, and use the buttons to jump straight to the right screen.</p>
+    <div class="adm-pagebtns tool"><input type="search" id="help-find" placeholder="Search the guides, like “picture” or “publish”" aria-label="Search the guides"></div>
+    <div id="help-list">${groups.map(gr => `<h2 class="hp-gr" data-gr>${esc(gr)}</h2>` + HELP_GUIDES.filter(g => g.group === gr).map(g => `<details class="hp" id="hp-${g.id}"${open === g.id ? " open" : ""}>
+      <summary><span class="hp-t">${esc(g.title)}</span><small>${esc(g.blurb)}</small></summary>
+      <div class="hp-b">${g.intro ? `<p>${g.intro}</p>` : ""}<ol class="hp-steps">${g.steps.map(x => `<li>${x}</li>`).join("")}</ol>${g.tip ? `<p class="hp-tip"><b>Good to know.</b> ${g.tip}</p>` : ""}${g.go.length ? `<div class="hp-go">${goBtns(g)}</div>` : ""}</div></details>`).join("")).join("")}
+      <p class="dash-empty" id="help-none" hidden>No guide matches that. Try a simpler word, like “page” or “picture”.</p></div>`;
+}
+function helpFilter(q) {
+  q = q.trim().toLowerCase();
+  document.querySelectorAll("#help-list .hp").forEach(d => { const hit = !q || d.textContent.toLowerCase().includes(q); d.hidden = !hit; if (q && hit) d.open = true; });
+  document.querySelectorAll("#help-list [data-gr]").forEach(h => { let n = h.nextElementSibling, any = false; while (n && !n.hasAttribute("data-gr") && n.id !== "help-none") { if (n.classList.contains("hp") && !n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
+  const none = document.getElementById("help-none"); if (none) none.hidden = [...document.querySelectorAll("#help-list .hp")].some(d => !d.hidden);
+}
 
 
 /* ---------- zen corner ---------- */
