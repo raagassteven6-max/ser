@@ -9,14 +9,6 @@
       "top": [],
       "bottom": []
     },
-    "about": {
-      "top": [],
-      "bottom": []
-    },
-    "chill-zone": {
-      "top": [],
-      "bottom": []
-    },
     "gallery": {
       "top": [
         {
@@ -24,6 +16,14 @@
           "ref": "gallery"
         }
       ],
+      "bottom": []
+    },
+    "about": {
+      "top": [],
+      "bottom": []
+    },
+    "chill-zone": {
+      "top": [],
       "bottom": []
     }
   },
