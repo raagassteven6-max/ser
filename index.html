@@ -1978,6 +1978,218 @@
   .st-gal button:hover .mk *, .st-emo button:hover .mk * { animation-play-state: running !important; }
 }
 
+
+/* ===== Admin shell: its own calm, light workspace (not part of the site's look) ===== */
+.adm-shell, .adm-dlg {
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --head: var(--sans);
+  --mono: ui-monospace, "IBM Plex Mono", SFMono-Regular, Menlo, monospace;
+  --a-bg: #f5f4f0; --a-surface: #ffffff; --bg: #ffffff;
+  --text: #1d2129; --text-2: #555d68; --text-3: #7d858f;
+  --hair: #e4e1da; --hair-2: #cbc7be;
+  --fill: #f3f1ec; --fill-2: #ece9e2; --fill-3: #e1ded5;
+  --accent: #3a56c4; --accent-hi: #2b449e; --accent-ink: #ffffff; --accent-bg: #e8edfb;
+  --rose: #b3261e; --mint: #1d7a55; --sky: #2b5fa8;
+  --r-s: .55rem; --r-m: .8rem; --r-l: 1rem;
+  color: var(--text); font: 400 .95rem/1.55 var(--sans); color-scheme: light;
+}
+html.adm-on, html.adm-on body { overflow: hidden; }
+.adm-shell { position: fixed; inset: 0; z-index: 9000; background: var(--a-bg); overflow: auto; -webkit-overflow-scrolling: touch; }
+.adm-shell :not(.st-prev, .st-prev *), .adm-shell :not(.st-prev, .st-prev *)::before, .adm-shell :not(.st-prev, .st-prev *)::after { animation: none !important; transition: none !important; }
+.adm-shell h1, .adm-shell h2, .adm-shell h3 { font-family: var(--sans); letter-spacing: 0; text-wrap: balance; margin: 0; }
+.adm-shell a { color: var(--accent-hi); }
+.adm-shell p { margin: 0; }
+.adm-shell > .meta { padding: 2rem; }
+
+/* controls on the light surface */
+.adm-shell :is(button, .adm-btn), .adm-dlg button { color: var(--text); background: var(--a-surface); border: 1px solid var(--hair-2); border-radius: var(--r-s); box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+.adm-shell :is(button, .adm-btn):hover, .adm-dlg button:hover { background: var(--fill); border-color: #b8b3a8; }
+.adm-shell .primary, .adm-dlg .primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.adm-shell .primary:hover, .adm-dlg .primary:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
+.adm-shell .danger, .adm-dlg .danger { color: var(--rose); background: #fff; border-color: #e8b9b5; }
+.adm-shell .danger:hover, .adm-dlg .danger:hover { background: #fdeeed; }
+.adm-dlg .danger { background: #fdeeed; }
+.adm-shell :is(input, select, textarea), .adm-dlg :is(input:not([type=checkbox]), select, textarea) { color: var(--text); background: #fff; border: 1px solid var(--hair-2); border-radius: var(--r-s); }
+.adm-shell :is(input, select, textarea):focus, .adm-dlg :is(input, select, textarea):focus { border-color: var(--accent); }
+.adm-shell :is(button, input, select, textarea, summary, a):focus-visible, .adm-dlg :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.adm-shell .adm-btn { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 2.4rem; padding: .35rem .9rem; font: 600 .84rem var(--sans); text-decoration: none; }
+.adm-shell .adm-err, .adm-dlg .dlg-err { color: #8f1d17; background: #fdeeed; border-color: #efc1bd; }
+.adm-shell .adm-note { color: #14533a; background: #e6f4ee; border-color: #b7dcca; }
+.adm-shell .adm-note.err { color: #8f1d17; background: #fdeeed; border-color: #efc1bd; }
+.adm-shell .adm-warn, .adm-shell .attn { color: #6b4a00; background: #fdf4dd; border-color: #ecd9a3; }
+.adm-dlg { background: #fff; border-color: var(--hair-2); box-shadow: 0 20px 60px rgba(20, 24, 40, .25); }
+.adm-dlg::backdrop { background: rgba(30, 34, 48, .45); backdrop-filter: none; }
+.adm-shell .t-file.on { background: var(--accent-bg) !important; border-color: #c3cdf2 !important; }
+.adm-shell .t-k { color: var(--sky); background: #e8eff9; }
+.adm-shell .t-tag { color: var(--accent-hi); border-color: #c3cdf2; }
+.adm-shell .t-st { background: var(--accent); }
+.adm-shell .ed-pick { background: var(--fill); }
+.adm-shell .adm-chip { display: inline-block; flex: none; font: 600 .68rem/1.5 var(--sans); font-style: normal; padding: 0 .5rem; border-radius: 1rem; background: var(--fill-2); color: var(--text-2); }
+.adm-shell .adm-chip.new, .adm-shell .adm-chip.added { background: #e1f3ea; color: #14633f; }
+.adm-shell .adm-chip.edit, .adm-shell .adm-chip.changed { background: #e8edfb; color: #2b449e; }
+.adm-shell .adm-chip.removed { background: #fdeeed; color: #8f1d17; }
+
+/* the frame: sidebar + working column */
+.adm-shell .adm { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-block-size: 100%; }
+.adm-side { position: sticky; inset-block-start: 0; block-size: 100dvh; display: flex; flex-direction: column; gap: 1.2rem; padding: 1.1rem .8rem; background: var(--a-surface); border-inline-end: 1px solid var(--hair); }
+.adm-brand { display: flex; align-items: baseline; gap: .5rem; padding: .2rem .6rem; }
+.adm-brand b { font: 800 1.1rem var(--sans); letter-spacing: .02em; }
+.adm-brand span { font: 500 .85rem var(--sans); color: var(--text-3); }
+.adm-nav { display: grid; gap: .15rem; }
+.adm-shell .adm-nv { display: flex; align-items: center; gap: .7rem; inline-size: 100%; padding: .55rem .7rem; min-block-size: 2.6rem; font: 500 .92rem var(--sans); text-align: start; background: transparent; border-color: transparent; box-shadow: none; color: var(--text-2); }
+.adm-shell .adm-nv:hover { background: var(--fill); border-color: transparent; color: var(--text); }
+.adm-shell .adm-nv.on, .adm-shell .adm-tb.on { background: var(--accent-bg); color: var(--accent-hi); border-color: transparent; font-weight: 700; }
+.adm-ico { inline-size: 1.25rem; block-size: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.adm-sfoot { margin-block-start: auto; display: grid; gap: .5rem; padding: .3rem .4rem; }
+.adm-view { display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border-radius: var(--r-s); color: var(--text-2) !important; text-decoration: none; font-weight: 500; }
+.adm-view:hover { background: var(--fill); }
+.adm-repo { font: 500 .72rem var(--mono); color: var(--text-3); overflow-wrap: anywhere; padding-inline: .5rem; margin: 0 !important; }
+.adm-col { min-inline-size: 0; display: flex; flex-direction: column; }
+.adm-top { position: sticky; inset-block-start: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem clamp(1rem, 3vw, 2rem); background: rgba(245, 244, 240, .94); backdrop-filter: blur(6px); border-block-end: 1px solid var(--hair); }
+.adm-top h1 { font: 700 1.3rem var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-pubbox { display: flex; align-items: center; gap: .8rem; flex: none; }
+.adm-pendtxt { font: 500 .85rem var(--sans); color: var(--text-3); }
+.adm-pendtxt[data-n="1"] { color: #8a5a00; font-weight: 600; }
+.adm-pendtxt[data-n="1"]::before { content: ""; display: inline-block; inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: #e0a100; margin-inline-end: .45rem; }
+.adm-pendtxt[data-n="0"]::before { content: "✓ "; color: var(--mint); font-weight: 700; }
+.adm-shell .adm-note { margin: .9rem clamp(1rem, 3vw, 2rem) 0; }
+.adm-shell .adm-main { padding: 1.2rem clamp(1rem, 3vw, 2rem) 3rem; max-inline-size: 72rem; inline-size: 100%; }
+.adm-lead { color: var(--text-2); max-inline-size: 42rem; margin-block-end: 1rem !important; }
+.adm-tabs { display: none; }
+
+/* home dashboard */
+.dash { display: grid; gap: 1.2rem; }
+.dash-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 1.4rem; border-radius: var(--r-l); background: var(--a-surface); border: 1px solid var(--hair); }
+.dash-hero.wait { background: #fdf6e3; border-color: #ecd9a3; }
+.dash-hero h2 { font: 700 1.4rem var(--sans); margin-block-end: .25rem; }
+.dash-hero p { color: var(--text-2); max-inline-size: 34rem; }
+.adm-shell .big { min-block-size: 3rem; padding-inline: 1.4rem; font-size: .95rem; }
+.dash-sec h3, .dash-card h3 { font: 700 .95rem var(--sans); margin-block-end: .7rem; }
+.dash-card h3 small { font-weight: 500; color: var(--text-3); margin-inline-start: .4rem; }
+.qa { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .8rem; }
+.adm-shell .qa button { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-items: center; justify-items: start; text-align: start; padding: .9rem 1rem; block-size: auto; border-radius: var(--r-m); }
+.qa .adm-ico { grid-row: span 2; inline-size: 1.7rem; block-size: 1.7rem; color: var(--accent); }
+.qa b { font: 700 .95rem var(--sans); }
+.qa small { color: var(--text-2); font: 400 .8rem/1.4 var(--sans); }
+.dash-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.2rem; }
+.dash-card, .adm-card { padding: 1.1rem 1.2rem; border-radius: var(--r-m); background: var(--a-surface); border: 1px solid var(--hair); }
+.dash-card.attn { background: #fdf4dd; }
+.dash-card p { margin-block: .4rem; }
+.dash-list, .dash-stats, .dash-todo { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.dash-list li { display: flex; gap: .6rem; align-items: center; min-inline-size: 0; }
+.dash-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-stats { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+.dash-stats li { display: grid; padding: .6rem .8rem; border-radius: var(--r-s); background: var(--fill); }
+.dash-stats b { font: 800 1.4rem var(--sans); }
+.dash-stats span { font-size: .8rem; color: var(--text-2); }
+.dash-empty { color: var(--text-3); font-style: italic; }
+.dash-todo li { display: flex; align-items: center; gap: .7rem; }
+.dash-todo li > span:nth-child(2) { flex: 1; }
+.dash-todo .tick { flex: none; display: grid; place-items: center; inline-size: 1.4rem; block-size: 1.4rem; border-radius: 50%; border: 1.5px solid var(--hair-2); color: #fff; }
+.dash-todo .done .tick { background: var(--mint); border-color: var(--mint); }
+.dash-todo .done > span:nth-child(2) { color: var(--text-3); text-decoration: line-through; }
+.dash-todo .tick .adm-ico { inline-size: .9rem; block-size: .9rem; stroke-width: 2.4; }
+
+/* pages, media, layout, settings */
+.adm-pagehead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .6rem 1rem; }
+.adm-pagebtns { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.adm-pagebtns input[type=search] { inline-size: min(16rem, 100%); }
+.adm-grp { margin-block-end: .9rem; border: 1px solid var(--hair); border-radius: var(--r-m); background: var(--a-surface); overflow: hidden; }
+.adm-grp > summary { display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; cursor: pointer; font: 700 .95rem var(--sans); list-style-position: inside; }
+.adm-grp > summary small { color: var(--text-3); font-weight: 500; margin-inline-end: auto; }
+.adm-grp > summary span { overflow-wrap: anywhere; }
+.adm-shell .adm-mini { min-block-size: 2rem; padding: .15rem .7rem; font-size: .8rem; margin-inline-start: auto; }
+.adm-rows { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--hair); }
+.adm-rows li + li { border-block-start: 1px solid var(--hair); }
+.adm-shell .adm-row { display: flex; align-items: center; gap: .8rem; inline-size: 100%; padding: .65rem 1rem; text-align: start; border: 0; border-radius: 0; background: transparent; box-shadow: none; min-block-size: 2.8rem; }
+.adm-shell .adm-row:hover { background: var(--fill); }
+.r-t { font-weight: 600; flex: 0 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r-p { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font: 400 .75rem var(--mono); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+.cards.one { grid-template-columns: minmax(0, 1fr); max-inline-size: 36rem; }
+.adm-card { display: grid; gap: .5rem; align-content: start; }
+.adm-card h3 { font: 700 1rem var(--sans); }
+.adm-card p { color: var(--text-2); font-size: .9rem; }
+.adm-card > button { justify-self: start; margin-block-start: .4rem; }
+.ac-i { inline-size: 2.4rem; block-size: 2.4rem; display: grid; place-items: center; border-radius: var(--r-s); background: var(--accent-bg); color: var(--accent); }
+.ac-btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.media { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .8rem; }
+.adm-shell .m-tile { display: grid; gap: .3rem; align-content: start; padding: .5rem; block-size: auto; text-align: start; border-radius: var(--r-m); }
+.m-img { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--r-s); background: var(--fill); overflow: hidden; }
+.m-img img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.m-img i { font: 700 .85rem var(--mono); font-style: normal; color: var(--text-3); }
+.m-n { font: 600 .8rem var(--sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-f { font: 400 .7rem var(--sans); color: var(--text-3); }
+.adm-shell .adm-tree { max-block-size: none; background: var(--a-surface); border-color: var(--hair); }
+
+/* editors live inside the frame */
+.adm-shell .ed-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-block-end: 1rem; }
+.adm-shell .ed-path { color: var(--text-3); font: 400 .75rem var(--mono); overflow-wrap: anywhere; }
+.adm-shell .ed-back { display: inline-flex; }
+.adm-shell .ed-text { background: #fff; color: var(--text); }
+.adm-shell .ed-prev { background: #fff; color: var(--text); border: 1px solid var(--hair); border-radius: var(--r-m); padding: 1rem; }
+.adm-shell .hint, .adm-dlg .hint { color: var(--text-3); }
+
+/* connect screen */
+.adm-cwrap { min-block-size: 100%; display: grid; align-content: start; justify-items: center; gap: 1rem; padding: 1.2rem 1rem 3rem; }
+.adm-exit { justify-self: start; font-weight: 500; text-decoration: none; }
+.adm-shell .adm-connect { inline-size: min(34rem, 100%); max-inline-size: none; padding: 1.6rem; background: #fff; border: 1px solid var(--hair); border-radius: var(--r-l); display: grid; gap: 1rem; }
+.adm-eyebrow { font: 700 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.adm-connect h1 { font: 700 1.6rem var(--sans); }
+.adm-steps { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .6rem; color: var(--text-2); font-size: .9rem; }
+.adm-steps b { color: var(--text); }
+
+/* phone: tabs at the bottom */
+@media (max-width: 48rem) {
+  .adm-shell .adm { grid-template-columns: minmax(0, 1fr); padding-block-end: 4.4rem; }
+  .adm-side { display: none; }
+  .adm-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; inset: auto 0 0 0; z-index: 10; padding: .3rem .3rem calc(.3rem + env(safe-area-inset-bottom)); background: #fff; border-block-start: 1px solid var(--hair); }
+  .adm-shell .adm-tb { display: grid; justify-items: center; gap: .1rem; padding: .35rem .1rem; min-block-size: 3.3rem; border: 0; box-shadow: none; background: transparent; font: 600 .68rem var(--sans); color: var(--text-2); }
+  .adm-top { padding-block: .6rem; }
+  .adm-top h1 { font-size: 1.1rem; }
+  .adm-pendtxt { display: none; }
+  .adm-shell .adm-main { padding-block-start: 1rem; }
+  .adm-shell .qa { grid-template-columns: minmax(0, 1fr); }
+}
+.adm-pagebtns.tool { margin-block-end: 1rem; }
+.adm-pagebtns.tool input { flex: 1 1 14rem; max-inline-size: 22rem; }
+.dash-todo li { flex-wrap: wrap; }
+.dash-todo li > span:nth-child(2) { flex: 1 1 10rem; min-inline-size: 0; }
+.dash, .dash-cols > *, .dash-card { min-inline-size: 0; }
+.dash-list, .dash-todo { grid-template-columns: minmax(0, 1fr); }
+.dash-todo li { min-inline-size: 0; }
+.adm-shell .ed-fl { grid-template-columns: minmax(0, 1fr); }
+.adm-shell .ed-fl li { flex-wrap: wrap; min-inline-size: 0; }
+.adm-shell .ed-fl li > * { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+.adm-shell .ed-fl button { white-space: normal; text-align: start; }
+
+/* guided connect */
+.adm-wiz { gap: 0; }
+.wz { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .9rem; padding-block: 1.1rem; border-block-start: 1px solid var(--hair); }
+.wz:first-child { border-block-start: 0; padding-block-start: .2rem; }
+.wz-n { inline-size: 2rem; block-size: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent-bg); color: var(--accent-hi); font: 700 .9rem var(--sans); }
+.wz-b { display: grid; gap: .6rem; min-inline-size: 0; }
+.wz-b h2 { font: 700 1.05rem var(--sans); }
+.wz-b p { color: var(--text-2); font-size: .9rem; }
+.wz-list { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .35rem; color: var(--text-2); font-size: .88rem; }
+.wz-list b { color: var(--text); }
+.wz-ck { min-block-size: 1.2rem; font-size: .82rem !important; color: var(--text-3) !important; }
+.wz-ck[data-ok="1"] { color: var(--mint) !important; }
+.wz-ck[data-ok="0"] { color: #8a5a00 !important; }
+.wz-pw { display: flex; gap: .4rem; }
+.wz-pw input { flex: 1; min-inline-size: 0; }
+.adm-shell .adm-connect { inline-size: min(38rem, 100%); }
+.dash-welcome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem; border-radius: var(--r-l); background: var(--accent-bg); border: 1px solid #c3cdf2; }
+.dash-welcome h2 { font: 700 1.2rem var(--sans); margin-block-end: .25rem; }
+.dash-welcome p { color: var(--text-2); max-inline-size: 40rem; }
+.wz-list, .adm-steps, .sc-help { list-style: revert; } .wz-list li { padding-inline-start: .2rem; }
+
+.dash-card h3 { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.dash-list li > .adm-mini { margin-inline-start: auto; flex: none; }
+.dash-list li > span { flex: 1; min-inline-size: 0; }
+.adm-shell .adm-mini.danger { margin-inline-start: auto; }
+.adm-topview { display: none !important; padding-inline: .6rem !important; }
+@media (max-width: 48rem) { .adm-topview { display: inline-flex !important; } }
+
 </style>
 </head>
 <body>
@@ -4104,7 +4316,7 @@ async function gh(path, { method = "GET", body } = {}) {
 }
 
 /* ---- state ---- */
-const A = { repo: null, head: "", tree: new Map(), pend: new Map(), blobs: new Map(), urls: new Map(), open: "", cwd: "content", mode: "edit", collapsed: new Set(), screen: "list", note: null, csvKeys: new Set() };
+const A = { repo: null, head: "", tree: new Map(), pend: new Map(), blobs: new Map(), urls: new Map(), open: "", cwd: "content", mode: "edit", collapsed: new Set(), screen: "list", sec: "home", note: null, csvKeys: new Set() };
 const rp = () => `/repos/${A.repo.owner}/${A.repo.repo}`;
 const draftKey = () => "admin.drafts." + A.repo.owner + "/" + A.repo.repo;
 const allowed = p => /^content\/[^/].*[^/]$/.test(p) && !p.includes("..") && !p.includes("//") || p === ".nojekyll";
@@ -4385,70 +4597,115 @@ function paintNote() {
 let mount = null, stale = () => false;
 const root = () => $a("#adm");
 
+const AICO = {
+  home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', pages: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+  layout: '<rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="11" width="11" height="9" rx="1"/><rect x="16" y="11" width="5" height="9" rx="1"/>',
+  media: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 4"/>',
+  settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  write: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>', note: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  strip: '<rect x="2" y="8" width="5" height="8" rx="1"/><rect x="9" y="8" width="6" height="8" rx="1"/><rect x="17" y="8" width="5" height="8" rx="1"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/>', check: '<path d="M5 12l4 4 10-10"/>', out: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+};
+const ico = n => `<svg class="adm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${AICO[n]}</svg>`;
+const NAV = [["home", "Home"], ["pages", "Pages"], ["layout", "Look & layout"], ["media", "Media"], ["settings", "Settings"]];
+const admNice = s => { const t = String(s).replace(/\.(md|markdown)$/i, "").replace(/[-_]+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+const SPECIAL = p => p === STRIPS_PATH || p === SEC_PATH || p === WHATSUP || p.startsWith("content/panels/");
+const secOf = p => SPECIAL(p) ? "layout" : ["img", "file"].includes(kindOf(p)) || /\.csv$/i.test(p) ? "media" : "pages";
+const pendCount = () => [...A.pend.keys()].filter(allowed).length;
+/* what a visitor would call a file: "blog/my-post.md" becomes "Blog: My post" */
+function friendly(p) {
+  const parts = p.replace(/^content\//, "").split("/"), f = parts.pop(), base = f.replace(/\.[^.]+$/, "");
+  if (SPECIAL(p)) return p === STRIPS_PATH ? "Logo strips" : p === SEC_PATH ? "Page sections" : p === WHATSUP ? "What's Up! text" : "What's Up! box text";
+  if (f === "_app.md") return (parts[0] ? admNice(parts[0]) + ": " : "") + "page type settings";
+  const name = (/^index$/i.test(base) && parts.length ? parts.pop() : base).replace(/^\d{4}-\d{2}-\d{2}[-_]?/, "");
+  return (parts[0] ? admNice(parts[0]) + ": " : "") + admNice(name || base);
+}
+
 function connectScreen(err = "") {
   const known = lsGet(REPO_KEY) || (repoInfo() ? `${repoInfo().owner}/${repoInfo().repo}` : "");
-  root().innerHTML = `<div class="adm-connect">
-    ${pgHead(lab("Admin"), "Connect to GitHub", `<p>I paste a token once, and this browser remembers it. After that, this window opens straight to my files.</p>`)}
-    <form id="adm-conn" class="adm-form" autocomplete="off">
-      <label>Repo<small class="hint">My GitHub repo, like owner/name.</small><input name="repo" value="${esc(known)}" placeholder="owner/name" spellcheck="false" required></label>
-      <label>Token<small class="hint">The key from GitHub. It stays in this browser only.</small><input name="token" type="password" placeholder="github_pat_…" spellcheck="false" autocomplete="off" required></label>
-      <p class="adm-err" id="adm-cerr" role="alert" ${err ? "" : "hidden"}>${esc(err)}</p>
-      <button class="primary" type="submit">Connect</button>
+  root().innerHTML = `<div class="adm-cwrap"><a class="adm-exit" href="#/">← Back to the site</a>
+  <div class="adm-connect">
+    <p class="adm-eyebrow">S.E.R. Admin</p>
+    <h1>Connect your site</h1>
+    <p class="adm-lead">Admin edits the files in your GitHub repo. You only do this once. This browser remembers it, so next time Admin opens straight to your site. It takes about two minutes.</p>
+    <form id="adm-conn" class="adm-form adm-wiz" autocomplete="off">
+      <section class="wz" data-st="1"><span class="wz-n">1</span><div class="wz-b">
+        <h2>Say where your site lives</h2>
+        <label>Repo name<small class="hint">It's in your site's GitHub address: github.com/<b>owner/name</b>.</small><input name="repo" value="${esc(known)}" placeholder="owner/name" spellcheck="false" required></label>
+        <p class="wz-ck" id="wz-repo" aria-live="polite"></p>
+      </div></section>
+      <section class="wz" data-st="2"><span class="wz-n">2</span><div class="wz-b">
+        <h2>Make a key on GitHub</h2>
+        <p>A key lets Admin save changes to your repo, and nothing else. Open GitHub and set it up like this:</p>
+        <p><a class="adm-btn" href="${TOKEN_URL}" target="_blank" rel="noopener noreferrer">${ico("out")}<span>Open GitHub's key page</span></a></p>
+        <ul class="wz-list">
+          <li>Name it anything, like <b>S.E.R. Admin</b>.</li>
+          <li>Expiry: <b>90 days</b> is fine.</li>
+          <li>Repository access: <b>Only select repositories</b>, then pick this site's repo.</li>
+          <li>Permissions → Repository → <b>Contents</b>: <b>Read and write</b>. Leave everything else alone.</li>
+          <li>Press <b>Generate token</b> and copy it. GitHub shows it only once.</li>
+        </ul>
+      </div></section>
+      <section class="wz" data-st="3"><span class="wz-n">3</span><div class="wz-b">
+        <h2>Paste the key here</h2>
+        <label>Key<small class="hint">It stays in this browser only and can only touch this one repo.</small>
+          <span class="wz-pw"><input name="token" type="password" placeholder="github_pat_…" spellcheck="false" autocomplete="off" required><button type="button" id="wz-show" aria-pressed="false">Show</button></span></label>
+        <p class="wz-ck" id="wz-tok" aria-live="polite"></p>
+        <p class="adm-err" id="adm-cerr" role="alert" ${err ? "" : "hidden"}>${esc(err)}</p>
+        <button class="primary big" type="submit">Connect</button>
+      </div></section>
     </form>
-    <details class="adm-help"><summary>How do I get a token?</summary>
-      <ol>
-        <li>Open <a href="${TOKEN_URL}" target="_blank" rel="noopener noreferrer">GitHub → New fine-grained token</a>.</li>
-        <li>Under “Repository access”, choose <b>Only select repositories</b> and pick this site's repo.</li>
-        <li>Under “Permissions → Repository”, set <b>Contents</b> to <b>Read and write</b>. Nothing else.</li>
-        <li>Set an expiry (90 days is fine), create it, and paste it above.</li>
-      </ol>
-      <p>The token stays in this browser only and can only touch this one repo. If this is a shared computer, press Disconnect when I'm done.</p>
-    </details>
-  </div>`;
-  $a("#adm-conn").onsubmit = async e => {
+    <p class="hint">On a shared computer, press Disconnect in Settings when you're done.</p>
+  </div></div>`;
+  const f = $a("#adm-conn"), say = (id, ok, msg) => { const e = $a(id); e.textContent = msg ? (ok ? "✓ " : "") + msg : ""; e.dataset.ok = msg ? (ok ? "1" : "0") : ""; };
+  const chkRepo = () => { const v = f.repo.value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/, "").replace(/\/$/, ""); if (!v) return say("#wz-repo", 0, ""); /^[\w.-]+\/[\w.-]+$/.test(v) ? say("#wz-repo", 1, "Looks right: " + v) : say("#wz-repo", 0, "That should look like owner/name, with one slash."); };
+  const chkTok = () => { const v = f.token.value.trim(); if (!v) return say("#wz-tok", 0, ""); /^(github_pat_|ghp_|gho_|ghu_|ghs_)/.test(v) ? say("#wz-tok", 1, "That looks like a GitHub key.") : say("#wz-tok", 0, "This doesn't look like a GitHub key. It usually starts with github_pat_. You can still try it."); };
+  f.repo.addEventListener("input", chkRepo); f.token.addEventListener("input", chkTok); chkRepo();
+  $a("#wz-show").onclick = e => { const on = f.token.type === "password"; f.token.type = on ? "text" : "password"; e.target.textContent = on ? "Hide" : "Show"; e.target.setAttribute("aria-pressed", String(on)); };
+  f.onsubmit = async e => {
     e.preventDefault();
-    const f = new FormData(e.target), b = $a("button", e.target), out = $a("#adm-cerr");
+    const fd = new FormData(f), b = $a('button[type="submit"]', f), out = $a("#adm-cerr");
     b.disabled = true; b.textContent = "Connecting…"; out.hidden = true;
-    try { await connect(f.get("repo"), f.get("token")); if (!stale()) mainScreen(); }
+    try { await connect(fd.get("repo"), fd.get("token")); if (!stale()) mainScreen(); }
     catch (x) { b.disabled = false; b.textContent = "Connect"; out.textContent = x.message; out.hidden = false; }
   };
 }
 
 function mainScreen() {
-  root().innerHTML = `<div class="adm" data-screen="${A.screen}" id="adm-in">
-    <header class="adm-bar">
-      <b class="adm-repo">${esc(A.repo.owner)}/${esc(A.repo.repo)}</b>
-      <div class="adm-acts">
-        <button type="button" data-a="sections" title="Choose which strips, What's Up! boxes and name boxes each page shows, and where">Page sections</button>
-        <button type="button" data-a="whatsup" title="Write the What's Up! box on the home page">What's Up!</button>
-        <button type="button" data-a="strips" title="Change the pixel logos on the home page">Logo strip</button>
-        <button type="button" data-a="newpage" title="Add a page to one of my page types, like a new blog post or model">New page</button>
-        <button type="button" data-a="newtype" title="Make a brand new app on the desktop, like AI Models">New page type</button>
-        <button type="button" data-a="upload" title="Add images, CSVs or other files to a folder">Upload</button>
-        <button type="button" data-a="reload" title="Fetch the latest files from GitHub. My unpublished edits stay">Reload</button>
-        <button type="button" data-a="disconnect" title="Forget the token on this browser">Disconnect</button>
-        <span class="adm-pendtxt" id="adm-pendtxt" hidden>Changes wait here. Nothing is live until I publish.</span>
-        <button type="button" data-a="publish" class="primary" id="adm-pub" title="Save every waiting change to GitHub in one go">Publish</button>
-      </div>
-    </header>
-    <div class="adm-note" id="adm-note" role="status" hidden></div>
-    <div class="adm-body">
-      <nav class="adm-tree" id="adm-tree" aria-label="Files"></nav>
+  const nav = cls => NAV.map(([k, n]) => `<button type="button" class="${cls}" data-a="nav" data-s="${k}">${ico(k)}<span>${esc(n)}</span></button>`).join("");
+  root().innerHTML = `<div class="adm" id="adm-in" data-sec="${A.sec}">
+    <aside class="adm-side" aria-label="Admin sections">
+      <div class="adm-brand"><b>S.E.R.</b><span>Admin</span></div>
+      <nav class="adm-nav">${nav("adm-nv")}</nav>
+      <div class="adm-sfoot"><a href="#/" class="adm-view">${ico("out")}<span>View the site</span></a><small class="adm-repo" title="Connected repo">${esc(A.repo.owner)}/${esc(A.repo.repo)}</small></div>
+    </aside>
+    <div class="adm-col">
+      <header class="adm-top">
+        <h1 id="adm-title">Home</h1>
+        <div class="adm-pubbox"><a class="adm-btn adm-topview" href="#/" aria-label="View the site">${ico("out")}</a><span class="adm-pendtxt" id="adm-pendtxt"></span><button type="button" data-a="publish" class="primary" id="adm-pub" title="Save every waiting change to GitHub in one go">Publish</button></div>
+      </header>
+      <div class="adm-note" id="adm-note" role="status" hidden></div>
       <section class="adm-main" id="adm-main"></section>
     </div>
+    <nav class="adm-tabs" aria-label="Admin sections">${nav("adm-tb")}</nav>
   </div>`;
-  paintTree(); paintMain(); paintBar(); paintNote();
+  paintMain(); paintBar(); paintNote();
 }
 
 function paintBar() {
   const b = $a("#adm-pub"); if (!b) return;
-  const n = [...A.pend.keys()].filter(allowed).length;
-  b.textContent = n ? `Publish (${n})` : "Publish"; b.disabled = !n;
-  const t = $a("#adm-pendtxt"); if (t) t.hidden = !n;
+  const n = pendCount();
+  b.textContent = n ? `Review & publish` : "Publish"; b.disabled = !n;
+  const t = $a("#adm-pendtxt"); if (t) { t.textContent = n ? `${n} change${n === 1 ? "" : "s"} waiting` : "Everything is published"; t.dataset.n = n ? "1" : "0"; }
+}
+function paintNav() {
+  const cur = A.sec === "files" ? "settings" : A.sec;
+  document.querySelectorAll("#adm [data-a=nav]").forEach(x => { const on = x.dataset.s === cur; x.classList.toggle("on", on); on ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current"); });
+  $a("#adm-in")?.setAttribute("data-sec", A.sec);
 }
 
 function paintTree() {
-  const host = $a("#adm-tree"); if (!host) return;
+  const host = $a("#adm-tree"); if (!host) { if (!A.open && A.sec !== "files" && $a("#adm-main") && !A.busy) { A.busy = 1; try { paintMain(); } finally { A.busy = 0; } } return; }
   const m = merged(), top = { dirs: new Map(), files: [] };
   for (const p of [...m.keys()].filter(p => p.startsWith("content/")).sort(byName)) {
     let node = top; const parts = p.slice(8).split("/");
@@ -4470,32 +4727,122 @@ function paintTree() {
   host.innerHTML = m.size ? walk(top, 0) : `<p class="adm-empty">There are no files in content/ yet. Add a page type or upload a file to start.</p>`;
 }
 
-function welcome() {
-  const noJ = !merged().has(".nojekyll");
-  return `<div class="adm-welcome">
-    <h2>Pick a file, or add something</h2>
-    <p>Pick a file on the left to edit it. Everything I change waits here until I press <b>Publish</b>, which saves it all to GitHub in one go.</p>
-    <details class="adm-quick" open><summary>The quick way</summary><ol>
-      <li><b>Page sections</b> chooses what each page shows (logo strips, What's Up! boxes, name boxes) and whether it sits at the top, middle or bottom.</li>
-      <li><b>What's Up!</b> opens the box on the home page, where I can write whatever is going on right now.</li>
-      <li><b>Logo strip</b> is where I choose the pixel logos on the home page: the words, the design and the icon for each.</li>
-      <li><b>New page type</b> makes a new app on the desktop (once per kind of content).</li>
-      <li><b>New page</b> adds a page inside one. Fill in the top, then write.</li>
-      <li><b>+ Block</b> adds pictures, charts, videos and more. <b>Upload</b> brings in the files they use.</li>
-      <li><b>Preview</b> shows how it will look.</li>
-      <li><b>Publish</b> saves everything. The site updates in about a minute.</li>
-    </ol></details>
-    ${noJ ? `<div class="adm-warn"><b>One thing is missing.</b> GitHub hides files that start with “_” (like <code>_app.md</code>) unless the repo has a <code>.nojekyll</code> file. <button type="button" data-a="nojekyll">Add .nojekyll</button></div>` : ""}
-    ${A.truncated ? `<div class="adm-warn">GitHub cut the file list short, so some files may be missing here.</div>` : ""}
+/* ---- the five sections ---- */
+const pageGroups = () => {
+  const m = merged(), groups = new Map();
+  for (const p of m.keys()) {
+    if (!p.startsWith("content/") || !/\.(md|markdown)$/i.test(p) || SPECIAL(p)) continue;
+    const parts = p.slice(8).split("/"), top = parts.length > 1 ? parts[0] : "";
+    if (top.startsWith("_") && fileName(p) !== "_app.md") continue;
+    if (!groups.has(top)) groups.set(top, []);
+    groups.get(top).push(m.get(p));
+  }
+  return [...groups].sort((a, b) => (a[0] === "") - (b[0] === "") || byName(a[0], b[0]));
+};
+const draftTag = p => /\/_[^/]+\//.test(p) || /\/_[^/]*\.md$/.test(p) && fileName(p) !== "_app.md" ? `<i class="adm-chip">Draft</i>` : "";
+const stateTag = st => st === "new" ? `<i class="adm-chip new">New</i>` : st === "edit" ? `<i class="adm-chip edit">Edited</i>` : "";
+
+function homeView() {
+  const n = pendCount(), m = merged(), groups = pageGroups();
+  const count = g => (groups.find(x => x[0] === g)?.[1] || []).filter(f => fileName(f.path) !== "_app.md" && !draftTag(f.path)).length;
+  const waiting = [...A.pend].filter(([p]) => allowed(p)).map(([p, c]) => [c.op === "del" ? "Removed" : A.tree.has(p) && !c.sha ? "Changed" : "Added", p]).sort((a, b) => byName(a[1], b[1]));
+  const noJ = !m.has(".nojekyll");
+  const media = [...m.keys()].filter(p => p.startsWith("content/") && secOf(p) === "media").length;
+  const todo = [
+    ["Write your first page", groups.some(([g, l]) => g && l.some(f => fileName(f.path) !== "_app.md")), "newpage", "Write a page"],
+    ["Say what's going on in your What's Up! box", m.has(WHATSUP), "whatsup", "Open the box"],
+    ["Choose what each page shows", m.has(SEC_PATH), "sections", "Page sections"],
+    ["Add your own pictures", media > 0, "upload", "Upload"],
+  ];
+  const left = todo.filter(t => !t[1]);
+  const typeCards = groups.filter(([g]) => g).map(([g]) => `<li><b>${count(g)}</b><span>${esc(admNice(g))}</span></li>`).join("");
+  const fresh = !lsGet("admin.welcomed." + A.repo.owner + "/" + A.repo.repo);
+  return `<div class="dash">
+    ${fresh ? `<section class="dash-welcome"><div><h2>You're connected 🎉</h2><p>Admin is linked to <b>${esc(A.repo.owner)}/${esc(A.repo.repo)}</b>. Here's how it works: you change things here, they wait in this browser, and nothing reaches your visitors until you press <b>Publish</b>. Start with the checklist below.</p></div><button type="button" class="primary" data-a="welcome-ok">Got it</button></section>` : ""}
+    <section class="dash-hero${n ? " wait" : ""}">
+      <div><h2>${n ? `${n} change${n === 1 ? " is" : "s are"} waiting` : "Everything is live"}</h2>
+      <p>${n ? "Your edits are saved here in this browser. Visitors won't see them until you publish." : "Nothing is waiting. Anything you change will show up here first, and go live when you publish."}</p></div>
+      ${n ? `<button type="button" class="primary big" data-a="publish">Review & publish</button>` : `<a class="adm-btn" href="#/">${ico("out")}<span>View the site</span></a>`}
+    </section>
+    ${A.truncated || noJ ? `<section class="dash-card attn"><h3>Needs attention</h3>
+      ${noJ ? `<p>GitHub hides files that start with “_” (like <code>_app.md</code>) unless the repo has a <code>.nojekyll</code> file. <button type="button" data-a="nojekyll">Add it</button></p>` : ""}
+      ${A.truncated ? `<p>GitHub cut the file list short, so some files may be missing here.</p>` : ""}</section>` : ""}
+    <section class="dash-sec"><h3>Do something</h3>
+      <div class="qa">
+        <button type="button" data-a="newpage">${ico("write")}<b>Write a page</b><small>A blog post, project or any page.</small></button>
+        <button type="button" data-a="whatsup">${ico("note")}<b>Edit What's Up!</b><small>Say what's going on right now.</small></button>
+        <button type="button" data-a="sections">${ico("layout")}<b>Arrange page sections</b><small>Pick what shows at the top, middle and bottom.</small></button>
+        <button type="button" data-a="strips">${ico("strip")}<b>Change the logo strip</b><small>Words, designs and icons.</small></button>
+        <button type="button" data-a="upload">${ico("upload")}<b>Upload pictures or files</b><small>Add them, then use them in a page.</small></button>
+      </div></section>
+    <div class="dash-cols">
+      <section class="dash-card"><h3>Waiting to publish${waiting.length ? `<button type="button" class="adm-mini danger" data-a="discard">Discard all</button>` : ""}</h3>${waiting.length ? `<ul class="dash-list">${waiting.slice(0, 20).map(([k, p]) => `<li><i class="adm-chip ${k.toLowerCase()}">${k}</i><span>${esc(friendly(p))}</span><button type="button" class="adm-mini" data-a="undo" data-p="${esc(p)}" title="Put this back the way it is on the live site">Undo</button></li>`).join("")}</ul>${waiting.length > 20 ? `<p class="hint">and ${waiting.length - 20} more</p>` : ""}` : `<p class="dash-empty">Nothing yet.</p>`}</section>
+      <section class="dash-card"><h3>Your site</h3>${typeCards ? `<ul class="dash-stats">${typeCards}</ul>` : `<p class="dash-empty">No pages yet.</p>`}<p class="hint">${media} picture${media === 1 ? "" : "s"} and file${media === 1 ? "" : "s"} in Media.</p></section>
+    </div>
+    ${left.length ? `<section class="dash-card"><h3>Getting started <small>${todo.length - left.length} of ${todo.length} done</small></h3>
+      <ul class="dash-todo">${todo.map(([t, done, a, b]) => `<li class="${done ? "done" : ""}"><span class="tick">${done ? ico("check") : ""}</span><span>${esc(t)}</span>${done ? "" : `<button type="button" data-a="${a}">${esc(b)}</button>`}</li>`).join("")}</ul></section>` : ""}
   </div>`;
+}
+
+function pagesView() {
+  const groups = pageGroups();
+  const types = new Set(pickPageTypes());
+  const body = groups.length ? groups.map(([g, list]) => {
+    const rows = list.sort((a, b) => byName(a.path, b.path)).map(f => `<li><button type="button" class="adm-row" data-a="open" data-p="${esc(f.path)}"><span class="r-t">${fileName(f.path) === "_app.md" ? "Settings for this page type" : esc(friendly(f.path).replace(/^[^:]*: /, g ? "" : "$&"))}</span><span class="r-p">${esc(f.path.replace(/^content\//, ""))}</span>${draftTag(f.path)}${stateTag(f.state)}</button></li>`).join("");
+    return `<details class="adm-grp" open data-f="${esc(g)}"><summary><span>${esc(g ? admNice(g) : "Standalone pages")}</span><small>${list.filter(f => fileName(f.path) !== "_app.md").length}</small>${g && types.has(g) ? `<button type="button" class="adm-mini" data-a="newpage" data-f="${esc(g)}">+ New</button>` : ""}</summary><ul class="adm-rows">${rows}</ul></details>`;
+  }).join("") : `<p class="dash-empty">No pages yet. Press “Write a page” to make your first one.</p>`;
+  return `<p class="adm-lead">Everything you write, grouped by where it appears on the site. Drafts start with an underscore and stay hidden from visitors.</p><div class="adm-pagebtns tool"><input type="search" id="pg-find" placeholder="Search pages" aria-label="Search pages"><button type="button" class="primary" data-a="newpage">+ Write a page</button></div><div id="pg-list">${body}</div>`;
+}
+
+function layoutView() {
+  return `<p class="adm-lead">How the site looks and what each page shows. Changes wait here until you publish.</p>
+    <div class="cards">
+      <article class="adm-card"><div class="ac-i">${ico("layout")}</div><h3>Page sections</h3><p>Choose which strips, What's Up! boxes and name boxes each page shows, and where they sit.</p><button type="button" class="primary" data-a="sections">Open</button></article>
+      <article class="adm-card"><div class="ac-i">${ico("strip")}</div><h3>Logo strips</h3><p>The rows of pixel logos. Change the words, designs and icons, or make new strips.</p><button type="button" data-a="strips">Open</button></article>
+      <article class="adm-card"><div class="ac-i">${ico("note")}</div><h3>What's Up! text</h3><p>The words in the What's Up! box on your home page.</p><button type="button" data-a="whatsup">Edit text</button></article>
+    </div>`;
+}
+
+function mediaView() {
+  const files = [...merged().values()].filter(f => f.path.startsWith("content/") && secOf(f.path) === "media").sort((a, b) => byName(a.path, b.path));
+  return `<div class="adm-pagehead"><p class="adm-lead">Pictures and files you can use inside your pages. Drag files anywhere here to upload.</p><div class="adm-pagebtns"><button type="button" class="primary" data-a="upload">${ico("upload")}<span>Upload</span></button></div></div>
+    ${files.length ? `<div class="media">${files.map(f => `<button type="button" class="m-tile" data-a="open" data-p="${esc(f.path)}" title="${esc(f.path.replace(/^content\//, ""))}"><span class="m-img">${kindOf(f.path) === "img" ? `<img alt="" data-thumb="${esc(f.path)}">` : `<i>${esc((f.path.split(".").pop() || "file").toUpperCase().slice(0, 4))}</i>`}</span><span class="m-n">${esc(fileName(f.path))}</span><span class="m-f">${esc(dirOf(f.path).replace(/^content\/?/, "") || "content")}${f.state ? " · " + (f.state === "new" ? "new" : "edited") : ""}</span></button>`).join("")}</div>` : `<p class="dash-empty">No pictures or files yet. Press Upload.</p>`}`;
+}
+function fillThumbs() {
+  const imgs = [...document.querySelectorAll("#adm-main img[data-thumb]")].slice(0, 120), t = A.token;
+  imgs.forEach(im => imageUrl(im.dataset.thumb).then(u => { if (u && t === A.token) im.src = u; }).catch(() => {}));
+}
+
+function settingsView() {
+  const { owner, repo } = A.repo, noJ = !merged().has(".nojekyll");
+  return `<div class="cards one">
+    <article class="adm-card"><h3>Connection</h3><p>Connected to <b>${esc(owner)}/${esc(repo)}</b>. The key is saved in this browser only.</p>
+      <div class="ac-btns"><button type="button" data-a="reload">Reload from GitHub</button><button type="button" class="danger" data-a="disconnect">Disconnect</button></div>
+      <p class="hint">Reload fetches the latest files. Your waiting changes stay. Disconnect forgets the key on this browser.</p></article>
+    <article class="adm-card"><h3>Advanced</h3><p>For when you want to add a whole new kind of page, or see every file.</p>
+      <div class="ac-btns"><button type="button" data-a="newtype">New page type</button><button type="button" data-a="files">All files</button>${noJ ? `<button type="button" data-a="nojekyll">Add .nojekyll</button>` : ""}</div></article>
+  </div>`;
+}
+function filesView() {
+  return `<div class="adm-pagehead"><button type="button" class="ed-back" data-a="nav" data-s="settings">← Settings</button><p class="adm-lead">Every file in the content folder. This is the raw view.</p></div><nav class="adm-tree" id="adm-tree" aria-label="Files"></nav>`;
+}
+const TITLES = { home: "Home", pages: "Pages", layout: "Look & layout", media: "Media", settings: "Settings", files: "All files" };
+function sectionView() {
+  return A.sec === "pages" ? pagesView() : A.sec === "layout" ? layoutView() : A.sec === "media" ? mediaView() : A.sec === "settings" ? settingsView() : A.sec === "files" ? filesView() : homeView();
 }
 
 async function paintMain() {
   const host = $a("#adm-main"); if (!host) return;
   const path = A.open, token = A.token = (A.token || 0) + 1;
-  $a("#adm-in")?.setAttribute("data-screen", path ? "edit" : "list");
-  if (!path || !merged().has(path)) { A.open = ""; host.innerHTML = welcome(); $a("#adm-in")?.setAttribute("data-screen", "list"); return; }
-  const kind = kindOf(path), proj = isProjectFile(path), head = `<div class="ed-head"><button type="button" class="ed-back" data-a="back">← Files</button><code class="ed-path">${esc(path.replace(/^content\//, ""))}</code><span class="ed-btns">`;
+  if (path && merged().has(path)) A.sec = secOf(path);
+  if (!path || !merged().has(path)) {
+    A.open = ""; host.innerHTML = sectionView();
+    $a("#adm-title").textContent = TITLES[A.sec] || "Home"; paintNav();
+    if (A.sec === "files") paintTree(); if (A.sec === "media") fillThumbs();
+    host.scrollTop = 0; return;
+  }
+  $a("#adm-title").textContent = friendly(path); paintNav();
+  const kind = kindOf(path), proj = isProjectFile(path), head = `<div class="ed-head"><button type="button" class="ed-back" data-a="back">← ${esc(TITLES[A.sec])}</button>${SPECIAL(path) ? "" : `<code class="ed-path">${esc(path.replace(/^content\//, ""))}</code>`}<span class="ed-btns">`;
   const tail = `<button type="button" data-a="rename" title="Change the name, or move it to another folder">Rename</button><button type="button" data-a="delete" class="danger" title="Remove this when I publish">${proj ? "Delete project" : "Delete"}</button></span></div>`;
   if (kind === "img") {
     host.innerHTML = `${head}${tail}<div class="ed-img"><img alt="" id="ed-im"><p class="meta">${esc(sizeText(merged().get(path).size))}. In a page, use <code>::: image</code> with <code>src: ${esc(fileName(path))}</code>.</p></div>`;
@@ -4972,8 +5319,8 @@ function sectionsEditor(host, head, path, text) {
   });
 }
 
-async function newPage() {
-  const types = pickPageTypes(), cur = A.open ? A.open.split("/")[1] : "";
+async function newPage(pre) {
+  const types = pickPageTypes(), cur = pre || (A.open ? A.open.split("/")[1] : "");
   const fd = await ask({
     title: "New page", ok: "Create page",
     html: `<label>Where does it go<select name="folder">${types.map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("")}</select><small class="hint">The page type (app) it belongs to.</small></label>
@@ -5098,27 +5445,58 @@ async function publishDialog() {
   note(`Published. <a href="https://github.com/${esc(owner)}/${esc(repo)}/commit/${esc(A.done)}" target="_blank" rel="noopener noreferrer">See the commit ↗</a>. The live site updates in about a minute.`, "ok", true);
 }
 
+async function discardAll() {
+  const n = pendCount(); if (!n) return;
+  const fd = await ask({ title: `Discard ${n} change${n === 1 ? "" : "s"}?`, ok: "Discard", danger: true, html: `<p>Everything you changed since the last publish is thrown away, including pages and files you added. Your live site is not affected, and this can't be undone.</p>` });
+  if (!fd) return;
+  A.pend.clear(); persist(); A.open = "";
+  paintMain(); paintBar(); note("Discarded. Your files are back to what's on the live site.");
+}
+function undoOne(p) {
+  if (!A.pend.has(p)) return;
+  const wasNew = !A.tree.has(p);
+  A.pend.delete(p); persist();
+  if (A.open === p) A.open = "";
+  paintMain(); paintBar(); note(wasNew ? `Removed “${friendly(p)}”. It was never published.` : `Undone. “${friendly(p)}” is back to the live version.`);
+}
+/* leaving Admin with waiting changes asks first */
+async function guardLeave(href) {
+  const n = pendCount();
+  if (n) {
+    const fd = await ask({ title: "Leave without publishing?", ok: "Leave anyway", html: `<p>You have ${n} change${n === 1 ? "" : "s"} waiting. They stay saved in this browser, but visitors won't see them until you publish.</p>` });
+    if (!fd) return;
+  }
+  location.hash = href.replace(/^.*#/, "#");
+}
+
 async function reload() {
   try { await loadTree(); A.blobs.clear(); for (const [p, c] of [...A.pend]) if (c.op === "del" && !A.tree.has(p)) A.pend.delete(p); paintTree(); paintMain(); paintBar(); note("Reloaded from GitHub. My unpublished edits are still here."); }
   catch (e) { note(e.message, "err"); }
 }
 
 function onClick(e) {
+  const lk = e.target.closest("a.adm-view, a.adm-exit, a.adm-btn[href]");
+  if (lk && root().contains(lk) && /^#\//.test(lk.getAttribute("href") || "") && pendCount()) { e.preventDefault(); guardLeave(lk.getAttribute("href")); return; }
   const b = e.target.closest("[data-a]"); if (!b || !root().contains(b)) return;
   const a = b.dataset.a, p = b.dataset.p;
   if (a === "open") { A.open = p; A.cwd = dirOf(p); A.screen = "edit"; paintTree(); paintMain(); }
   else if (a === "tog") { A.cwd = p; A.collapsed.has(p) ? A.collapsed.delete(p) : A.collapsed.add(p); paintTree(); }
   else if (a === "deldir") deleteFile(p, true);
   else if (a === "undel") { A.pend.delete(p); persist(); paintTree(); paintBar(); note("Kept. It won't be deleted.", "ok"); }
-  else if (a === "back") { A.open = ""; A.screen = "list"; paintTree(); paintMain(); }
+  else if (a === "welcome-ok") { lsSet("admin.welcomed." + A.repo.owner + "/" + A.repo.repo, 1); paintMain(); }
+  else if (a === "discard") discardAll();
+  else if (a === "undo") undoOne(p);
+  else if (a === "back") { A.open = ""; A.screen = "list"; paintMain(); }
+  else if (a === "nav") { A.open = ""; A.sec = b.dataset.s; paintMain(); }
+  else if (a === "files") { A.open = ""; A.sec = "files"; paintMain(); }
   else if (a === "whatsup") openWhatsUp();
   else if (a === "sections") openSections();
   else if (a === "strips") openStrips();
-  else if (a === "newpage") newPage();
+  else if (a === "newpage") newPage(b.dataset.f);
   else if (a === "newtype") newType();
   else if (a === "upload") uploadDialog();
   else if (a === "reload") reload();
-  else if (a === "disconnect") { disconnect(); connectScreen(); }
+  else if (a === "disconnect") { disconnect(); A.sec = "home"; connectScreen(); }
   else if (a === "publish") publishDialog();
   else if (a === "rename") renameFile();
   else if (a === "delete") deleteFile(A.open, false);
@@ -5152,6 +5530,7 @@ function wire() {
   if (wired) return; wired = true;
   addEventListener("beforeunload", e => { if (A.pend.size) { e.preventDefault(); e.returnValue = ""; } });
   document.addEventListener("input", e => {
+    if (e.target.id === "pg-find") { const q = e.target.value.trim().toLowerCase(); document.querySelectorAll("#pg-list .adm-grp").forEach(g => { let any = false; g.querySelectorAll("li").forEach(li => { const hit = !q || li.textContent.toLowerCase().includes(q); li.hidden = !hit; any ||= hit; }); g.hidden = !any; if (q && any) g.open = true; }); return; }
     const el = e.target.closest?.(".ed-metaf [data-m]"); if (!el || A.fm == null) return;
     const k = el.dataset.m, items = toList(el.value.trim());
     A.fm = setFront(A.fm, k, k === "tech" ? (items.length ? `[${items.join(", ")}]` : "") : el.value.trim());
@@ -5177,11 +5556,14 @@ function wire() {
 
 views.admin = () => ({
   title: "Admin", desc: "", path: "admin", up: "#/", max: true,
-  html: `<div class="pg adm-pg"><div id="adm">${loadingHtml("Opening admin…")}</div></div>`,
+  html: `<div class="pg"><p class="meta">Opening admin…</p></div>`,
   after: async st => {
     stale = st; wire();
-    const r = root(); if (!r) return;
-    r.onclick = onClick;
+    let r = $a("#adm");
+    if (!r) { r = document.createElement("div"); r.id = "adm"; r.className = "adm-shell"; document.body.append(r); }
+    document.documentElement.classList.add("adm-on");
+    if (!r._obs) { let raf = 0; r._obs = new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => hydrateBlocks(r)); }); r._obs.observe(r, { childList: true, subtree: true }); }
+    r.onclick = onClick; r.innerHTML = loadingHtml("Opening admin…");
     if (A.repo) { mainScreen(); return; }
     if (!tokGet()) { connectScreen(); return; }
     const repoStr = lsGet(REPO_KEY) || (repoInfo() ? `${repoInfo().owner}/${repoInfo().repo}` : "");
@@ -6259,6 +6641,7 @@ function route() {
   const [a, b, c] = parts, rest = parts.slice(1).join("/");
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   zenLeave();
+  document.getElementById("adm")?.remove(); document.documentElement.classList.remove("adm-on");
   const rid = ++RID, stale = () => rid !== RID;
 
   if (a === "journal") { location.replace("#/blog" + (rest ? "/" + slugHref(rest) : "")); return; }
