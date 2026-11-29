@@ -13,6 +13,15 @@
         }
       ],
       "bottom": []
+    },
+    "chill-zone": {
+      "top": [
+        {
+          "type": "strip",
+          "ref": "chill-zone"
+        }
+      ],
+      "bottom": []
     }
   },
   "panels": {
