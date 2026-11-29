@@ -795,6 +795,9 @@
   .desk:focus { outline: none; }
 }
 
+/* visually hidden, still read by screen readers */
+@layer utilities { .vh { position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; } }
+
 /* glass: frosted material over a dusk wallpaper.
    The recipe for "real" frost, in order of importance:
    1. blur + saturation lift on what's behind
@@ -1644,6 +1647,50 @@
   @media (max-width: 40rem) { html.os .task::before { display: none; } }
 }
 
+/* ---- app pages, round 2: Projects, About, Blog, Gallery ---- */
+@layer os {
+  html.os .pg { counter-reset: tc cr pj po; }
+
+  /* Projects: each story is a numbered panel; covers stay in proportion */
+  html.os .story { counter-increment: pj; position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.2rem); align-items: center; padding: 1rem; margin-block-end: 1.1rem; background: var(--fill); border: 1.5px solid var(--line); border-radius: var(--rad-s); box-shadow: none; }
+  html.os .story::before { content: counter(pj, decimal-leading-zero) " / PROJECT"; position: absolute; inset-block-start: .8rem; inset-inline-end: 1rem; z-index: 2; font: 400 .64rem/1 var(--os-mono); letter-spacing: .12em; color: var(--text-3); }
+  html.os .story .art { aspect-ratio: 16 / 9; max-block-size: 20rem; inline-size: 100%; border: 1.5px solid var(--line); }
+  html.os .story h2 { font: 700 clamp(1.4rem, 1rem + 1.6vw, 2.1rem)/1.15 var(--os-sans); color: var(--cream); text-wrap: balance; }
+  html.os .story a.plain:hover h2 { color: var(--ac); }
+  html.os .story p { color: var(--cream-2); max-inline-size: 36rem; }
+  html.os .story .more { display: inline-block; margin-block-start: .4rem; padding: .55rem .8rem; border: 1.5px solid var(--ac); border-radius: var(--rad-s); color: var(--ac); font: 400 .72rem/1 var(--os-mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+  html.os .story .more:hover, html.os .story .more:focus-visible { background: var(--ac); color: #121316; outline: 0; }
+  @media (max-width: 48rem) { html.os .story { grid-template-columns: minmax(0, 1fr); padding: .8rem; } html.os .story::before { position: static; margin-block-end: -.2rem; } html.os .story .art { max-block-size: 14rem; } }
+
+  /* Blog: numbered entries, covers capped, title lights up on hover */
+  html.os a.post { counter-increment: po; position: relative; }
+  html.os a.post::after { content: counter(po, decimal-leading-zero); position: absolute; inset-block-start: .8rem; inset-inline-end: 1rem; z-index: 2; padding: .2rem .4rem; border-radius: var(--rad-s); background: rgba(21, 22, 24, .78); font: 400 .64rem/1 var(--os-mono); letter-spacing: .1em; color: var(--cream-2); }
+  html.os a.post:hover h3, html.os a.post:focus-visible h3 { color: var(--ac); }
+  html.os .post .art { aspect-ratio: 21 / 8; max-block-size: 17rem; inline-size: 100%; }
+  html.os .post .meta { font: 400 .7rem/1 var(--os-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cream-2); }
+  html.os .post p { max-inline-size: 52rem; overflow-wrap: anywhere; }
+
+  /* Gallery: tiles fill the frame */
+  html.os .tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); }
+  @media (max-width: 30rem) { html.os .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } }
+
+  /* About: the photo floats left and the text wraps around it, then fills the same fixed-width container underneath */
+  html.os .about { display: flow-root; max-inline-size: 64rem; }
+  html.os .about.has-photo > img { float: left; inline-size: clamp(8.5rem, 36vw, 14rem); margin: .25rem clamp(.9rem, 3vw, 1.6rem) .75rem 0; }
+  html.os .about .md > :is(p, ul, ol, h1, h2, h3, blockquote) { max-inline-size: none; }
+}
+
+/* ---- content blocks (link buttons, cards) in the new look ---- */
+@layer os {
+  html.os .blk-btn { background: var(--ac); border: 1.5px solid var(--ac); color: #121316; border-radius: var(--rad-s); font: 700 .8rem/1 var(--os-mono); text-transform: uppercase; letter-spacing: .08em; transform: none; box-shadow: none; }
+  html.os .blk-btn:hover, html.os .blk-btn:focus-visible { background: var(--cream); border-color: var(--cream); color: #121316; transform: none; }
+  html.os .blk-btn.outline { background: none; border-color: var(--line); color: var(--cream); }
+  html.os .blk-btn.outline:hover, html.os .blk-btn.outline:focus-visible { background: var(--cream); border-color: var(--cream); color: var(--graph); }
+  html.os .blk-textlink { color: var(--ac); }
+  html.os .blk-link { background: var(--fill); border: 1.5px solid var(--line); border-radius: var(--rad-s); box-shadow: none; color: var(--cream); }
+  html.os .blk-link:hover { border-color: var(--ac); transform: none; }
+}
+
 /* blocks, charts and the model page, in the frosted glass look */
 @layer glass {
   :root {
@@ -2272,6 +2319,10 @@ html.adm-on, html.adm-on body { overflow: hidden; }
 .sc-grip { color: var(--text-2); letter-spacing: -.15em; user-select: none; font-weight: 700; }
 .adm-shell .sc-addbtn { border-style: dashed; background: transparent; }
 @media (max-width: 48rem) { .sc-grip { display: none; } .sc-row { cursor: default; } }
+
+/* Preview: headings stay readable on the light card (site headings are light-on-dark) */
+.adm-shell .ed-prev :is(.md-h, h1, h2, h3, h4, h5, h6) { color: var(--text); -webkit-text-stroke: 0; text-shadow: none; }
+.adm-shell .ed-tools #ed-field { inline-size: 10.5rem; }
 
 </style>
 </head>
@@ -3907,7 +3958,7 @@ async function setupPost(slug, stale) {
   slot.innerHTML = `<article>
     <header class="article-head">
       <a class="back" href="#/blog">← Blog</a>
-      <h1>${esc(p.title)}</h1>
+      <h1 class="vh">${esc(p.title)}</h1>
       <p class="meta">${dayOf(p.date) || "No date"}${p.folder ? " · " + esc(p.folder) : ""}</p>
       ${p.tags.length ? `<div class="chips" style="margin-block-start:.6rem">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
     </header>
@@ -4630,8 +4681,10 @@ async function previewHtml(path, text) {
     return pgHead(lab(meta.title || app.name), esc(meta.title || app.name), body.trim() ? `<div class="md">${mdx(body, app.base)}</div>` : "") + `<p class="meta">This is the intro that shows above the list of pages. Layout: ${esc(meta.layout || "list")}.</p>`;
   }
   const e = makeEntry(app, path, text);
-  if (app.isApp) return entryHtml(app, e).replace(/<a class="back"[^>]*>.*?<\/a>/, "");
-  return `<article><header class="article-head"><h1>${esc(e.title)}</h1>${e.date ? `<p class="meta">${dayOf(e.date)}</p>` : ""}</header><div class="md">${md(e.body, e.base)}</div></article>`;
+  // blog posts: the title belongs to the title card only, so the page itself doesn't repeat it
+  const hideT = h => /^content\/blog\//.test(path) ? h.replace("<h1>", '<h1 class="vh">') : h;
+  if (app.isApp) return hideT(entryHtml(app, e).replace(/<a class="back"[^>]*>.*?<\/a>/, ""));
+  return hideT(`<article><header class="article-head"><h1>${esc(e.title)}</h1>${e.date ? `<p class="meta">${dayOf(e.date)}</p>` : ""}</header><div class="md">${md(e.body, e.base)}</div></article>`);
 }
 
 function useUnpublished(root) {
