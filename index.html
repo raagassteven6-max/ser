@@ -1592,6 +1592,58 @@
   }
 }
 
+/* ---- app pages, round 1: the shared page frame, Stuff and Tools ---- */
+@layer os {
+  /* near-square corners inside app pages; the home page keeps its own radii */
+  html.os .win-body { --rad: .3rem; --rad-s: .2rem; --r-s: .2rem; --r-m: .3rem; --r-l: .3rem; }
+
+  /* page frame: header is a labelled block with a rule under it; content uses the width of the frame */
+  html.os .pg { max-inline-size: 84rem; margin-inline: 0; padding: clamp(1.1rem, 3vw, 2.2rem) clamp(1rem, 3vw, 2.4rem) clamp(2rem, 5vw, 3.5rem); counter-reset: tc cr; }
+  html.os .pg-head { display: grid; gap: .55rem; padding-block-end: 1.1rem; margin-block-end: 1.4rem; border-block-end: 1.5px solid var(--line); position: relative; }
+  html.os .pg-head::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-end: -4px; inline-size: 3.2rem; block-size: 1.5px; background: var(--ac); }
+  html.os .pg-head .label { justify-self: start; }
+  html.os .pg-head p { max-inline-size: 46rem; }
+  html.os .pg .md > p, html.os .pg .md > ul, html.os .pg .md > ol { max-inline-size: 48rem; }
+  html.os .pg .sub { font: 400 .7rem/1 var(--os-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cream-2); margin-block: 1.6rem .8rem; display: flex; align-items: center; gap: .8rem; }
+  html.os .pg .sub::after { content: ""; flex: 1; block-size: 1.5px; background: var(--line); }
+
+  /* Tools: "What's new" is a plain bulletin, not a glass card */
+  html.os #upd .glass, html.os #upd aside.glass { padding: 1rem 1.1rem; border-inline-start: 3px solid var(--ac); border-radius: var(--rad-s); overflow: hidden; }
+  html.os .upd time { border: 0; padding: 0; background: none; color: var(--ac); font: 400 .7rem/1 var(--os-mono); letter-spacing: .1em; text-transform: uppercase; }
+  html.os .upd h3 { font: 700 1.05rem/1.3 var(--os-sans); }
+  html.os #upd .glass-head .bulb { border-radius: var(--rad-s); }
+  html.os .glass-stage { border-radius: var(--rad-s); }
+
+  /* Tools: spec-sheet cards */
+  html.os .tool-grid { counter-reset: tc; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); }
+  html.os a.toolc { counter-increment: tc; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tag idx" "name name" "blurb blurb" "meta meta"; align-content: start; gap: .8rem .6rem; padding: 1rem 1.1rem 1.1rem; position: relative; text-align: start; }
+  html.os a.toolc::after { content: counter(tc, decimal-leading-zero); grid-area: idx; font: 400 .66rem/1 var(--os-mono); letter-spacing: .1em; color: var(--text-3); align-self: center; }
+  html.os a.toolc .tag-t { grid-area: tag; justify-self: start; }
+  html.os a.toolc h3 { grid-area: name; margin: 0; font: 700 1.05rem/1.3 var(--os-sans); text-align: start; text-wrap: balance; }
+  html.os a.toolc p { grid-area: blurb; margin: 0; color: var(--cream-2); font-size: .9rem; line-height: 1.5; }
+  html.os a.toolc .meta { grid-area: meta; font: 400 .68rem/1 var(--os-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ac); padding-block-start: .7rem; border-block-start: 1px dashed var(--line); }
+  html.os a.toolc:hover h3 { color: var(--ac); }
+  html.os a.toolc:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  html.os .tool-switch { gap: .4rem; margin-block-end: 1rem; }
+  html.os .tool-switch .chip[aria-current="page"] { background: var(--ac); border-color: var(--ac); color: var(--graph); }
+  html.os .tool-frame iframe { border: 1.5px solid var(--line); border-radius: var(--rad-s); box-shadow: none; }
+  html.os .tool-frame figcaption { color: var(--cream-2); font-size: .72rem; }
+
+  /* Stuff: numbered credit cards with a boxed licence code */
+  html.os .cred-list { counter-reset: cr; gap: .8rem; }
+  html.os .cred { counter-increment: cr; position: relative; padding: 1.1rem 1.2rem 1.2rem; }
+  html.os .cred::before { content: counter(cr, decimal-leading-zero); position: absolute; inset-block-start: .8rem; inset-inline-end: .9rem; font: 400 .64rem/1 var(--os-mono); letter-spacing: .1em; color: var(--text-3); }
+  html.os .cred h3 { font: 700 1.1rem/1.25 var(--os-sans); padding-inline-end: 2rem; }
+  html.os .cred .who .meta { font: 400 .7rem/1.3 var(--os-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cream-2); }
+  html.os .cred .code { display: inline-block; justify-self: start; margin: .3rem 0; padding: .4rem .6rem; border: 1.5px dashed var(--line); border-radius: var(--rad-s); font: 400 .72rem/1.3 var(--os-mono); letter-spacing: .06em; color: var(--ac); overflow-wrap: anywhere; }
+  html.os .plat { border-radius: var(--rad-s); }
+
+  /* bottom status bar: never wraps; the long label gives way on small screens */
+  html.os .task, html.os .task * { white-space: nowrap; }
+  html.os .task::before { color: var(--text-3); overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 40rem) { html.os .task::before { display: none; } }
+}
+
 /* blocks, charts and the model page, in the frosted glass look */
 @layer glass {
   :root {
