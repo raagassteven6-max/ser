@@ -1,8 +1,7 @@
-:::center
+
 # Oh, Hello There! 👋
 
 *The human behind this little corner of the internet.*
-:::
 
 ---
 
