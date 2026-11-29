@@ -1,36 +1,17 @@
-"home": {
-  "top": [],
-  "mid": [
-    {
-      "type": "strip",
-      "ref": "home"
-    },
-    {
-      "type": "whatsup",
-      "ref": "main"
-    }
-  ],
-  "bottom": []
-}
-    "blog": {
+{
+  "pages": {
+    "home": {
       "top": [],
-      "bottom": []
-    },
-    "gallery": {
-      "top": [
+      "mid": [
         {
           "type": "strip",
-          "ref": "gallery"
+          "ref": "home"
+        },
+        {
+          "type": "whatsup",
+          "ref": "main"
         }
       ],
-      "bottom": []
-    },
-    "about": {
-      "top": [],
-      "bottom": []
-    },
-    "chill-zone": {
-      "top": [],
       "bottom": []
     }
   },
