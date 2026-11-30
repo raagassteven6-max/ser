@@ -51,13 +51,14 @@
     ],
     "chill-zone": [
       {
-        "t": "Keep Calm👑",
+        "t": "Chill Out👑",
         "s": "bulbs"
       }
     ]
   },
   "modes": {
     "about": "hold",
-    "gallery": "hold"
+    "gallery": "hold",
+    "chill-zone": "hold"
   }
 }
