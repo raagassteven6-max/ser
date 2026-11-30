@@ -37,8 +37,9 @@
     ],
     "about": [
       {
-        "t": "Stay Tuned ",
-        "s": "ticket"
+        "t": "Welcome!❤",
+        "s": "bulbs",
+        "i": "heart"
       }
     ],
     "gallery": [
@@ -54,5 +55,8 @@
         "s": "bulbs"
       }
     ]
+  },
+  "modes": {
+    "about": "hold"
   }
 }
