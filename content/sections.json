@@ -14,11 +14,28 @@
       ],
       "bottom": []
     },
+    "blog": {
+      "top": [],
+      "bottom": []
+    },
     "chill-zone": {
       "top": [
         {
           "type": "strip",
           "ref": "chill-zone"
+        }
+      ],
+      "bottom": []
+    },
+    "gallery": {
+      "top": [],
+      "bottom": []
+    },
+    "about": {
+      "top": [
+        {
+          "type": "strip",
+          "ref": "about"
         }
       ],
       "bottom": []
