@@ -57,6 +57,7 @@
     ]
   },
   "modes": {
-    "about": "hold"
+    "about": "hold",
+    "gallery": "hold"
   }
 }
