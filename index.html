@@ -1407,6 +1407,12 @@
   html.os .os-marks { grid-column: 1 / -1; overflow: hidden; white-space: nowrap; padding: 1.3rem 0; border: 1.5px solid var(--line); border-radius: var(--rad); background: var(--panel); }
   html.os .os-marks > div { display: inline-flex; align-items: center; animation: os-run 70s linear infinite; }
   html.os .mk-i, html.os .mk-sep { flex: none; }
+  /* "Stays in place": the logos sit in a centred, wrapping row and keep animating where they are */
+  html.os .os-marks.hold { white-space: normal; padding: 1.7rem 1.2rem; }
+  html.os .os-marks.hold > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 2.4rem; animation: none; transform: none; }
+  html.os .os-marks.hold .mk-sep { display: none; }
+  html.os .os-marks.hold .mk-i { padding-inline: 0; max-inline-size: 100%; }
+
   html.os .mk-i { display: inline-flex; padding-inline: 1.6rem; }
   html.os .mk-sep svg { display: block; inline-size: 1.3rem; block-size: 1.3rem; fill: var(--cream-2); }
   /* ---- logo designs (shared by the home strip and the Admin preview, so no html.os in front) ---- */
@@ -1484,6 +1490,57 @@
   @keyframes mk-press { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(.9); } }
   @keyframes mk-blink { 50% { opacity: .25; } }
   @keyframes mk-shine { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  /* ---- designs 16-26: every moving part has class .mv; with no animation the logo is its clean final self ---- */
+  .mk .mv { transform-box: fill-box; transform-origin: center; }
+  .mk .tile { fill: #2b2c30; } .mk .sl { fill: none; stroke: var(--graph); stroke-width: .35; }
+  .mk .tw { animation: mk-tw 6s linear infinite backwards; animation-delay: calc(var(--i) * .2s + var(--o)); }
+  .mk .twg { animation: mk-twg 6s linear infinite; animation-delay: var(--o); }
+  .mk .tcur { animation: mk-cur 1s steps(1) infinite; }
+  .mk .sf { animation: mk-sf 5s ease-in-out infinite; animation-delay: calc(var(--i) * -.83s - var(--o)); }
+  .mk .sfa { animation: mk-sfa 5s linear infinite; animation-delay: calc(var(--i) * -.83s - var(--o)); }
+  .mk .sfb { opacity: 0; animation: mk-sfb 5s linear infinite; animation-delay: calc(var(--i) * -.83s - var(--o)); }
+  .mk .st { stroke: var(--cream); stroke-width: .4; animation: mk-st 6s linear infinite backwards; animation-delay: calc(var(--i) * .24s + var(--o)); }
+  .mk .sp { opacity: 0; animation: mk-sp 6s linear infinite backwards; animation-delay: calc(var(--i) * .24s + var(--o)); }
+  .mk .od { animation: mk-od 6s linear infinite; animation-delay: calc(var(--i) * -.55s - var(--o)); } .mk .odx { animation-name: mk-odx; }
+  .mk .osb { stroke-width: .38; }
+  .mk .bm { fill: none; stroke: var(--ac); stroke-width: .7; stroke-linecap: round; stroke-dasharray: .045 .955; opacity: 0; animation: mk-bm 2.2s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .osg { animation: mk-osg 6s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .lp { animation: mk-lp 6s linear infinite backwards; animation-delay: calc(var(--i) * .14s + var(--o)); } .mk .lps { animation-name: mk-lps; }
+  .mk .fr { animation: mk-fr 3s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.5s); }
+  .mk .rg { fill: none; stroke: var(--ac); stroke-width: .45; }
+  .mk .rt { opacity: 0; animation: mk-rt 6.5s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .lkb { opacity: .5; animation: mk-lkb 6.5s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .pa, .mk .pb { opacity: 0; }
+  .mk .pa { animation: mk-pa 6s linear infinite; animation-delay: calc(var(--o) * -1); } .mk .pb { animation: mk-pb 6s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .pm { animation: mk-pm 6s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .tkr { animation: mk-tk 6s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .cut { opacity: 0; animation: mk-cut 6s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .pe { animation: mk-pe 6s ease-in-out infinite; animation-delay: calc(var(--i) * .13s - var(--o)); }
+  .mk .ash { opacity: 0; animation: mk-ash 6s linear infinite; animation-delay: calc(var(--i) * .13s - var(--o)); }
+  @keyframes mk-tw { 0% { opacity: 0; transform: translateY(-1.2px); } 1.2% { opacity: 1; transform: translateY(.7px); } 2.6% { transform: translateY(0); } 80% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; } }
+  @keyframes mk-twg { 0%, 50% { transform: none; } 52% { transform: translateX(-1.6px); } 55% { transform: translateX(.3px); } 57%, 100% { transform: none; } }
+  @keyframes mk-cur { 50% { opacity: 0; } }
+  @keyframes mk-sf { 0%, 56% { transform: scaleY(1); } 61% { transform: scaleY(.04); } 66% { transform: scaleY(1); } 69% { transform: scaleY(.04); } 75%, 100% { transform: scaleY(1); } }
+  @keyframes mk-sfa { 0%, 60.9% { opacity: 1; } 61%, 69% { opacity: 0; } 69.1%, 100% { opacity: 1; } }
+  @keyframes mk-sfb { 0%, 60.9% { opacity: 0; } 61%, 69% { opacity: 1; } 69.1%, 100% { opacity: 0; } }
+  @keyframes mk-st { 0% { clip-path: inset(-1px 101% -1px -1px); } 12%, 82% { clip-path: inset(-1px -1px -1px -1px); } 90% { clip-path: inset(-1px -1px -1px 101%); } 100% { clip-path: inset(-1px 101% -1px -1px); } }
+  @keyframes mk-sp { 0%, 3% { opacity: 0; transform: none; } 6% { opacity: .95; transform: translate(.8px, -.5px); } 14% { opacity: .5; transform: translate(1.6px, -1px); } 18%, 100% { opacity: 0; } }
+  @keyframes mk-od { 0%, 48% { transform: translateY(0); animation-timing-function: cubic-bezier(.45, 0, .25, 1); } 62% { transform: translateY(-27.6px); } 65% { transform: translateY(-26.8px); } 68%, 100% { transform: translateY(-27px); } }
+  @keyframes mk-odx { 0%, 48% { transform: translateY(0); animation-timing-function: cubic-bezier(.45, 0, .25, 1); } 60% { transform: translateY(-36px); } 66% { transform: translateY(-26.4px); } 70% { transform: translateY(-27.3px); } 73%, 100% { transform: translateY(-27px); } }
+  @keyframes mk-bm { from { stroke-dashoffset: 0; opacity: 1; } to { stroke-dashoffset: -1; opacity: 1; } }
+  @keyframes mk-osg { 0% { transform: scale(1.1, 1.4); opacity: .8; } 6% { transform: scale(.95, .65); } 12% { transform: scale(1.04, 1.22); } 18% { transform: scale(.99, .88); opacity: 1; } 26%, 100% { transform: none; opacity: 1; } 40% { opacity: .82; } 41% { opacity: 1; } 72% { opacity: .88; } 73% { opacity: 1; } }
+  @keyframes mk-lp { 0% { transform: translate(var(--fx), var(--fy)); opacity: 0; } 4% { opacity: 1; } 14% { transform: translate(0, 0); } 15.5% { transform: translate(.4px, .3px); } 17%, 82% { transform: translate(0, 0); opacity: 1; } 88% { opacity: 0; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--fx), var(--fy)); } }
+  @keyframes mk-lps { 0% { transform: translate(var(--fx), var(--fy)); opacity: 0; } 4% { opacity: 1; } 14% { transform: translate(0, 0); } 15.5% { transform: translate(.4px, .3px); } 17%, 50% { transform: translate(0, 0); opacity: 1; } 53% { transform: translate(2.2px, -1.4px); } 55% { transform: translate(-.4px, .3px); } 57%, 82% { transform: translate(0, 0); opacity: 1; } 88% { opacity: 0; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(var(--fx), var(--fy)); } }
+  @keyframes mk-fr { to { opacity: .3; } }
+  @keyframes mk-rt { 0% { transform: translateX(calc(var(--W) * -.62px)) scale(1); opacity: 0; } 5% { opacity: 1; } 26% { transform: translateX(calc(var(--W) * .34px)) scale(1); } 40% { transform: translateX(0) scale(1); } 46% { transform: translateX(0) scale(.72); } 50%, 72% { transform: translateX(0) scale(.78); opacity: 1; } 80%, 100% { transform: translateX(0) scale(1.5); opacity: 0; } }
+  @keyframes mk-lkb { 0%, 44% { opacity: .35; transform: scale(1.12); } 47%, 74% { opacity: 1; transform: scale(1); } 82%, 100% { opacity: .5; transform: scale(1); } }
+  @keyframes mk-pa { 0%, 6% { opacity: 0; transform: none; } 8%, 30% { opacity: .5; transform: translate(1.6px, -.6px); } 34%, 100% { opacity: 0; } }
+  @keyframes mk-pb { 0%, 16% { opacity: 0; transform: none; } 18%, 40% { opacity: .65; transform: translate(-1.1px, .5px); } 44%, 100% { opacity: 0; } }
+  @keyframes mk-pm { 0% { opacity: .35; transform: translate(.8px, .3px); stroke-width: .05; } 8% { opacity: .55; transform: translate(-.7px, .2px); } 18% { opacity: .8; transform: translate(.5px, -.3px); stroke-width: .45; } 30% { opacity: 1; transform: none; stroke-width: .22; } 70% { transform: none; } 72% { transform: translate(.3px, 0); } 74% { transform: translate(-.25px, .2px); } 76%, 100% { transform: none; opacity: 1; stroke-width: .22; } }
+  @keyframes mk-tk { 0% { transform: translateX(-4px); opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); } 30%, 42% { transform: translateX(1.4px); } 50%, 90% { transform: translateX(.5px); opacity: 1; } 94% { transform: translateX(.5px); opacity: 0; } 96% { transform: translateX(-4px); opacity: 0; } 100% { transform: translateX(-4px); opacity: 1; } }
+  @keyframes mk-cut { 0%, 79% { opacity: 0; transform: none; } 80% { opacity: 1; transform: translate(.5px, 0); } 92% { opacity: 1; transform: translate(3px, 5px) rotate(18deg); } 96%, 100% { opacity: 0; transform: translate(3.4px, 6px) rotate(22deg); } }
+  @keyframes mk-pe { 0%, 20% { opacity: 1; transform: none; } 40%, 52% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.5); } 76%, 100% { opacity: 1; transform: none; } }
+  @keyframes mk-ash { 0%, 22% { opacity: 0; transform: none; } 28% { opacity: .95; } 44%, 50% { opacity: 0; transform: translate(var(--dx), var(--dy)); } 56% { opacity: .9; transform: translate(var(--dx), var(--dy)); } 74%, 100% { opacity: 0; transform: none; } }
   /* paused or reduced motion: everything holds a good-looking still frame */
   html.os.still .mk:not(.st-prev .mk), html.os.still .mk *:not(.st-prev *) { animation: none !important; }
   html.os.still .mk .sw, html.os.still .mk .dr { opacity: 1; } html.os.still .mk .bub { opacity: .8; } html.os.still .mk .g1 { transform: translate(-.5px, 0); } html.os.still .mk .g2 { transform: translate(.5px, 0); }
@@ -2057,6 +2114,11 @@
   .st-prev .mk-i { display: inline-flex; padding: .4rem .9rem; }
   .st-prev:not(.play) .mk, .st-prev:not(.play) .mk * { animation-play-state: paused !important; }
   .st-prev:not(.play) .mk:hover, .st-prev:not(.play) .mk:hover * { animation-play-state: running !important; }
+  .st-prev:not(.play) .mk:not(:hover) .mv { animation: none !important; }
+  .st-mode { margin: 0; padding: .6rem .85rem .7rem; border: 1px solid var(--hair); border-radius: var(--r-s); display: grid; gap: .35rem; }
+  .st-mode legend { padding: 0 .35rem; font: 600 .78rem var(--sans); color: var(--text-2); }
+  .st-mode label { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55rem; font-weight: 600; color: var(--text); cursor: pointer; }
+  .st-mode small { font-weight: 400; color: var(--text-2); }
   .st-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
   .st-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .5rem; border: 1px solid var(--hair); border-radius: var(--r-s); background: var(--fill); }
   .st-row.sel { border-color: var(--accent); }
@@ -5294,6 +5356,10 @@ function stripEditor(host, head, path, text) {
       <button type="button" data-sp="del" class="danger" id="sp-del" title="Remove this strip">Remove strip</button>
       <button type="button" data-sp="play" id="sp-play" aria-pressed="false" title="Preview the animations. They stay paused here so the editor is calm. Hovering a logo also plays it.">▶ Play animations</button>
     </div>
+    <fieldset class="st-mode" id="sp-mode"><legend>How this strip shows on the page</legend>
+      <label><input type="radio" name="sp-mode" value="scroll"> Slides across <small>the logos move from right to left, over and over</small></label>
+      <label><input type="radio" name="sp-mode" value="hold"> Stays in place <small>the logos sit in a neat row and still play their animations</small></label>
+    </fieldset>
     <div class="st-prev" id="sp-prev" role="group" aria-label="Preview"></div>
     <ol class="st-list" id="sp-list"></ol>
     <button type="button" class="primary" data-sp="add">+ Add a logo</button>
@@ -5306,7 +5372,9 @@ function stripEditor(host, head, path, text) {
   const paintList = () => {
     $a("#sp-list").innerHTML = items().map((it, i) => `<li class="st-row${i === st.sel ? " sel" : ""}" data-i="${i}"><span class="st-n">${i + 1}</span><input class="st-t" maxlength="24" value="${esc(it.t || "")}" placeholder="A word or name" aria-label="Word ${i + 1}"><select class="st-s" aria-label="Design ${i + 1}">${styleOpts(it.s)}</select><select class="st-i" aria-label="Icon ${i + 1}">${iconOpts(it.i)}</select><span class="st-mv"><button type="button" data-sp="up" aria-label="Move up">↑</button><button type="button" data-sp="dn" aria-label="Move down">↓</button><button type="button" data-sp="rm" class="danger" aria-label="Remove logo ${i + 1}">✕</button></span></li>`).join("");
   };
-  const paintAll = () => { paintPick(); paintList(); paintPrev(); };
+  const paintMode = () => { const m = data.modes && data.modes[st.name] === "hold" ? "hold" : "scroll"; ed0().querySelectorAll('input[name="sp-mode"]').forEach(r => { r.checked = r.value === m; }); };
+  const ed0 = () => $a(".st-ed", host);
+  const paintAll = () => { paintPick(); paintMode(); paintList(); paintPrev(); };
   $a("#sp-emo").innerHTML = Object.keys(ICON_NAMES).map(n => { const e = [...EMOJI_OF[n].matchAll(/\p{Extended_Pictographic}|[©★✳]/gu)].map(m => m[0]), c = icon(n); return `<button type="button" data-emo="${esc(e[0])}" title="${esc(ICON_NAMES[n])}: ${esc(e.join(" "))}"><span class="st-ei">${e[0]}</span><svg viewBox="0 0 ${c.w + 1} ${c.h + 1}" class="mk" style="--w:${c.w + 1};--h:${c.h + 1};--u:.17rem" aria-hidden="true"><path class="c" d="${fillPath(c.main)}"/><path class="a" d="${fillPath(c.acc)}"/></svg></button>`; }).join("");
   $a("#sp-gal").innerHTML = LOGO_ORDER.map(k => `<button type="button" data-design="${k}" title="${esc(LOGO_NAMES[k])}"><span class="st-gp">${markSvg({ t: "Demo Mix", s: k, i: "none" }, 0).replace('class="mk', 'class="mk')}</span><small>${esc(LOGO_NAMES[k])}</small></button>`).join("");
   paintAll();
@@ -5317,6 +5385,7 @@ function stripEditor(host, head, path, text) {
   ed.addEventListener("change", e => {
     const t = e.target;
     if (t.id === "sp-pick") { st.name = t.value; st.sel = 0; paintAll(); return; }
+    if (t.name === "sp-mode") { data.modes = data.modes && typeof data.modes === "object" ? data.modes : {}; if (t.value === "hold") data.modes[st.name] = "hold"; else delete data.modes[st.name]; if (!Object.keys(data.modes).length) delete data.modes; save(); return; }
     if (!rowOf(t)) return;
     const it = items()[idx(t)];
     if (t.classList.contains("st-s")) { if (t.value) it.s = t.value; else delete it.s; }
@@ -5341,7 +5410,7 @@ function stripEditor(host, head, path, text) {
     if (a === "del") {
       if (st.name === "home") return;
       const fd = await ask({ title: `Remove the “${st.name}” strip?`, html: `<p>Pages that show it will show nothing until you add it back. This only happens when you publish.</p>`, ok: "Remove", danger: true });
-      if (!fd) return; delete data.strips[st.name]; st.name = "home"; st.sel = 0; save(); paintAll(); return;
+      if (!fd) return; delete data.strips[st.name]; if (data.modes) delete data.modes[st.name]; st.name = "home"; st.sel = 0; save(); paintAll(); return;
     }
     const li = b.closest(".st-row"); if (!li) return; const i = +li.dataset.i;
     if (a === "rm") { list.splice(i, 1); st.sel = Math.max(0, Math.min(st.sel, list.length - 1)); }
@@ -5851,7 +5920,8 @@ const HELP_GUIDES = [
       "Each row is one logo. Type a word, then choose a <b>Design</b> and an <b>Icon</b>, or leave both on Auto and Admin picks for you.",
       "Typing an emoji into a word turns it into a matching pixel icon. Press one in <b>Emoji that turn into pixel icons</b> to add it.",
       "Press <b>+ Add a logo</b> for more. Press <b>▶ Play animations</b> to watch them move.",
-      "To see every design, open <b>All designs</b> and press one to give it to the selected logo.",
+      "To see every design, open <b>All designs</b> and press one to give it to the selected logo. There are 25 to choose from.",
+      "Under <b>How this strip shows on the page</b> choose <b>Slides across</b> (the logos travel from right to left) or <b>Stays in place</b> (they sit in a neat centred row and keep playing their animations). Each strip has its own choice, and it works on every page where you place the strip.",
     ],
     tip: "Animations stay paused in the editor so it's calm. Press Play, or hover a logo, to see it move. On your real site they always move.",
     go: ["strips"] },
@@ -6515,7 +6585,7 @@ function splitEmoji(raw) {
   return { text: text.replace(/\s+/g, " ").trim(), icon: ic };
 }
 
-/* ---- the 15 designs. Each returns { w, h, body, u } where u = rem per drawing unit ---- */
+/* ---- the 25 designs. Each returns { w, h, body, u } where u = rem per drawing unit ---- */
 const camelSplit = w => { const p = w.split(/(?=[A-Z])/); return p.length > 1 ? [p[0], p.slice(1).join("")] : [w, ""]; };
 const twoParts = w => { const s = w.trim().split(/\s+/); return s.length > 1 ? [s[0], s.slice(1).join(" ")] : camelSplit(w.trim()); };
 const squash = l => pixText(l);
@@ -6615,9 +6685,99 @@ const LOGO = {
     const T = squash(label), ev = T.cells.filter(c => c[1] % 2 === 0), od = T.cells.filter(c => c[1] % 2);
     return { w: T.w + 6, h: 9, u: .4, body: `<path class="c" d="${fillPath(ev, 1, 1)}"/><path class="c vo" d="${fillPath(od, 1, 1)}"/><svg x="0" y="1" width="${T.w + 2}" height="7" viewBox="0 0 ${T.w + 2} 7"><rect class="d trk" x="0" y="-1.4" width="${T.w + 2}" height="1.4"/></svg><circle class="a rec" cx="${T.w + 4}" cy="2.2" r="1"/>` };
   },
+  /* ---- designs 16-26 (25 was skipped on purpose). Every moving part has class "mv"; with no animation the logo is the clean final one. ---- */
+  /* typewriter: letters hit the page one by one, a little off the line; the carriage snaps back and a cursor blinks */
+  typewriter(label) {
+    const T = squash(label), n = T.letters.length, r = mkRand(seedOf(label)); let body = "";
+    T.letters.forEach((L, i) => { body += `<path class="c tw mv" style="--i:${i}" d="${fillPath(L.cells, 0, 1.4 + (Math.floor(r() * 3) - 1) * .3)}"/>`; });
+    let keys = ""; for (let x = 0; x < T.w; x += 6) keys += `M${x} 10.6h5v.9h-5z`;
+    return { w: T.w + 4, h: 12.6, u: .36, body: `<g class="twg mv">${body}</g><path class="d" style="opacity:.55" d="${keys}"/><rect class="a tcur mv" x="${T.w + 1.2}" y="1" width="1.1" height="8.4"/>` };
+  },
+  /* split-flap: one dark tile per letter, flipping at its own time and showing a wrong letter on the way */
+  splitflap(label) {
+    const T = squash(label), r = mkRand(seedOf(label)), pool = "AEKRSTXZ7"; let body = "", W = 0;
+    T.letters.forEach((L, i) => {
+      const x = L.x * 8 / 6, mine = L.cells.map(([cx, cy]) => [cx - L.x + 1, cy + 2]), dc = pool[Math.floor(r() * pool.length)], D = pixText(dc).cells.map(([cx, cy]) => [cx + 1, cy + 2]);
+      W = x + 7;
+      body += `<g transform="translate(${x} 0)"><rect class="tile" width="7" height="11" rx=".8"/><g class="sf mv" style="--i:${i}"><path class="c sfa mv" style="--i:${i}" d="${fillPath(mine)}"/><path class="c sfb mv" style="--i:${i}" d="${fillPath(D)}"/></g><path class="sl" d="M0 5.5h7"/></g>`;
+    });
+    return { w: W + 1, h: 11, u: .3, body };
+  },
+  /* stencil cut: heavy letters with bridges cut through the strokes; a spray mask reveals them with a puff of orange paint */
+  stencil(label) {
+    const T = squash(label), r = mkRand(seedOf(label)); let body = "", spray = "";
+    T.letters.forEach((L, i) => {
+      const cut = new Set([`${L.x + (i % 2 ? 0 : 4)},${2 + (i % 3)}`, `${L.x + (i % 2 ? 4 : 0)},${4 + (i % 2)}`]);
+      const cells = L.cells.filter(([x, y]) => !cut.has(x + "," + y));
+      body += `<path class="c st mv" style="--i:${i}" d="${fillPath(cells, 0, 1.5)}"/>`;
+      for (let k = 0; k < 4; k++) spray += `<rect class="a sp mv" style="--i:${i}" x="${(L.x + 4.2 + r() * 3.2).toFixed(2)}" y="${(1 + r() * 8).toFixed(2)}" width=".55" height=".55"/>`;
+    });
+    return { w: T.w + 3, h: 10.5, u: .36, body: `<g class="stg">${body}</g>${spray}` };
+  },
+  /* odometer: every letter sits in a little window and rolls through other letters before it locks; a few roll too far and come back */
+  odometer(label) {
+    const T = squash(label), r = mkRand(seedOf(label)), pool = "ARTXKSEZ49"; let body = "", W = 0;
+    T.letters.forEach((L, i) => {
+      const x = L.x * 8 / 6, g = cells => fillPath(cells.map(([cx, cy]) => [cx - L.x + 1, cy + 1]));
+      const pick = () => pixText(pool[Math.floor(r() * pool.length)]).cells.map(([cx, cy]) => [cx + L.x + 0, cy]);
+      const a = pick(), b = pick(), col = [[L.cells, 0], [a, 9], [b, 18], [L.cells, 27], [a, 36]].map(([c, y]) => `<path class="c" d="${g(c)}" transform="translate(0 ${y})"/>`).join("");
+      W = x + 7;
+      body += `<g transform="translate(${x} 0)"><svg width="7" height="9" viewBox="0 0 7 9"><g class="od${i % 3 === 0 ? " odx" : ""} mv" style="--i:${i}">${col}</g></svg><rect class="s" x=".15" y=".15" width="6.7" height="8.7" rx=".7"/></g>`;
+    });
+    return { w: W + 1, h: 9, u: .36, body };
+  },
+  /* oscilloscope: letters drawn as thin angular traces; a bright beam runs along them while they wobble, then steady */
+  scope(label) {
+    const T = squash(label), d = edgePath(T.cells, 1, 1.5);
+    return { w: T.w + 2, h: 10, u: .36, body: `<path class="d" style="opacity:.28;stroke:var(--cream-2);stroke-width:.2;stroke-dasharray:.8 1.2" d="M0 5h${T.w + 2}"/><g class="osg mv"><path class="s osb" d="${d}"/><path class="a bm mv" pathLength="1" d="${d}"/></g>` };
+  },
+  /* loose parts: letters that never quite line up, with little shapes around; they slide in and snap, one slips and corrects */
+  loose(label) {
+    const T = squash(label), r = mkRand(seedOf(label)), dirs = [[-9, 0], [9, 0], [0, -8], [0, 8]]; let body = "", frag = "";
+    const slip = Math.floor(T.letters.length / 2);
+    T.letters.forEach((L, i) => {
+      const dx = ((r() - .5) * 1.1).toFixed(2), dy = ((r() - .5) * 1.5 + 2).toFixed(2), rot = ((r() - .5) * 8).toFixed(1), v = dirs[i % 4];
+      body += `<g transform="translate(${dx} ${dy}) rotate(${rot} ${L.x + 2.5} 3.5)"><path class="c lp${i === slip ? " lps" : ""} mv" style="--i:${i};--fx:${v[0]}px;--fy:${v[1]}px" d="${fillPath(L.cells, 0, 0)}"/></g>`;
+    });
+    const shapes = [`M0 0h1.4v1.4h-1.4z`, `M0 1.5l.9-1.5.9 1.5z`, `M0 0h1.8v.6h-1.8z`];
+    for (let k = 0; k < 6; k++) { const x = r() * T.w, y = k % 2 ? 11.2 + r() * 1.2 : .2 + r() * 1; frag += `<path class="a fr mv" style="--i:${k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.round(r() * 90)})" d="${shapes[k % 3]}"/>`; }
+    return { w: T.w + 2, h: 14, u: .34, body: `<g transform="translate(1 2.2)">${body}</g>${frag}` };
+  },
+  /* target lock: plain solid word, sparse brackets and ticks; a reticle sweeps in, scans, locks on and lets go */
+  lock(label) {
+    const T = squash(label), W = T.w + 8, H = 15, y0 = 1, y1 = H - 1, x1 = W - 1, cy = 7.5;
+    const br = `M0 ${y0 + 3}V${y0}H3M${x1 - 3} ${y0}H${x1}V${y0 + 3}M0 ${y1 - 3}V${y1}H3M${x1 - 3} ${y1}H${x1}V${y1 - 3}`;
+    const ticks = `M${W / 2} 0v1.6M${W / 2} ${H - 1.6}v1.6M-1 ${cy}h1.6M${W - .6} ${cy}h1.6`;
+    return { w: W + 1, h: H, u: .34, body: `<path class="c" d="${fillPath(T.cells, 4, 4)}"/><path class="s lkb mv" d="${br}"/><path class="s" style="opacity:.55" d="${ticks}"/><g transform="translate(${W / 2} ${cy})" style="--W:${W}"><g class="rt mv"><circle class="a rg" r="5.6"/><path class="a rg" d="M-8 0h4M4 0h4M0 -8v4M0 4v4"/></g></g>` };
+  },
+  /* photocopy: rough, grainy, over-inked letters; two or three passes land a few pixels apart before the last one settles */
+  photocopy(label) {
+    const T = squash(label), r = mkRand(seedOf(label));
+    const keep = p => T.cells.filter(() => r() < p), main = keep(.93), A = keep(.8), B = keep(.86);
+    let spk = ""; for (let k = 0; k < 9; k++) spk += `M${(r() * (T.w + 2)).toFixed(1)} ${(r() * 10).toFixed(1)}h.55v.55h-.55z`;
+    return { w: T.w + 3, h: 10, u: .38, body: `<g class="pcg mv"><path class="d pa mv" d="${fillPath(A, 1.6, 1.4)}"/><path class="c pb mv" d="${fillPath(B, 1, 1)}"/><path class="c pm mv" stroke="var(--cream)" stroke-width=".22" d="${fillPath(main, 1, 1.4)}"/></g><path class="d" style="opacity:.6" d="${spk}"/>` };
+  },
+  /* ticker tape: the word printed on a paper ribbon with marks along the edges; the ribbon feeds, pauses, backs up and is cut */
+  ticker(label) {
+    const T = squash(label), W = T.w + 8, H = 12; let marks = "";
+    for (let x = 1.5; x < W - 2; x += 3) marks += `M${x} .6h.7v.8h-.7zM${x} ${H - 1.4}h.7v.8h-.7z`;
+    const zig = `M${W} 0l-1.4 1.5 1.4 1.5-1.4 1.5 1.4 1.5-1.4 1.5 1.4 1.5-1.4 1.5 1.4 1.5-1.4 1.5z`;
+    return { w: W + 4, h: H, u: .34, body: `<g class="tkr mv"><rect class="c" x="0" y="0" width="${W - 1.4}" height="${H}"/><path class="d" d="${marks}"/><path class="g" d="${fillPath(T.cells, 4, 2.5)}"/><path class="a" d="M1.3 4.4v3.2M0 6h2.6"/><path class="c" d="${zig}" transform="translate(-1.4 0)"/></g><rect class="c cut mv" x="${W}" y="0" width="2.6" height="${H}"/>` };
+  },
+  /* pixel evaporation: the word breaks into squares that drift up like digital ash, then rebuilds itself */
+  evaporate(label) {
+    const T = squash(label), r = mkRand(seedOf(label)); let body = "", ash = "", scat = "";
+    T.letters.forEach((L, i) => {
+      const ch = [[], [], []]; L.cells.forEach(([x, y]) => ch[(x + 2 * y) % 3].push([x, y]));
+      ch.forEach((c, k) => { body += `<path class="c pe mv" style="--i:${i};--dx:${((k - 1) * 3 + (r() - .5) * 3).toFixed(1)}px;--dy:${(-4 - r() * 5).toFixed(1)}px" d="${fillPath(c, 0, 1)}"/>`; });
+      for (let k = 0; k < 3; k++) ash += `<rect class="${k % 2 ? "a" : "d"} ash mv" style="--i:${i};--dx:${((r() - .3) * 7).toFixed(1)}px;--dy:${(-5 - r() * 6).toFixed(1)}px" x="${(L.x + r() * 4).toFixed(1)}" y="${(1 + r() * 6).toFixed(1)}" width=".7" height=".7"/>`;
+    });
+    for (let k = 0; k < 5; k++) scat += `M${(r() * T.w).toFixed(1)} ${(8.6 + r() * 1.6).toFixed(1)}h.6v.6h-.6z`;
+    return { w: T.w + 2, h: 11, u: .36, body: `<path class="d" style="opacity:.7" d="${scat}"/>${body}${ash}` };
+  },
 };
 const LOGO_ORDER = Object.keys(LOGO);
-const LOGO_NAMES = { plate: "Name plate", block: "3D block", bubble: "LED bounce", skid: "Skid", corner: "Corner tag", sweep: "Light sweep", neon: "Neon tube", glitch: "Glitch", wave: "Wave", stamp: "Rubber stamp", ticket: "Barcode scan", bulbs: "Marquee bulbs", tape: "Caution tape", drip: "Drip", vhs: "VHS tape" };
+const LOGO_NAMES = { plate: "Name plate", block: "3D block", bubble: "LED bounce", skid: "Skid", corner: "Corner tag", sweep: "Light sweep", neon: "Neon tube", glitch: "Glitch", wave: "Wave", stamp: "Rubber stamp", ticket: "Barcode scan", bulbs: "Marquee bulbs", tape: "Caution tape", drip: "Drip", vhs: "VHS tape", typewriter: "Typewriter", splitflap: "Split-flap board", stencil: "Stencil spray", odometer: "Odometer", scope: "Oscilloscope", loose: "Loose parts", lock: "Target lock", photocopy: "Photocopy", ticker: "Ticker tape", evaporate: "Pixel evaporation" };
 
 /* one item is { t: "Tinker Click🤖", s: "plate" (optional design), i: "robot" | "none" (optional icon) } */
 function logoOf(it, i) {
@@ -6637,12 +6797,16 @@ const STRIP_DEFAULT = [{ t: "Tinker Click", s: "plate", i: "robot" }, { t: "Pixe
 const sepSvg = () => { const c = icon("spark"); return `<svg viewBox="0 0 ${c.w} ${c.h}" aria-hidden="true" focusable="false"><path d="${fillPath(c.cells)}"/></svg>`; };
 const plainLabel = it => (typeof it === "string" ? it : it?.t || "").replace(/[^\p{L}\p{N} ]/gu, "").trim();
 
-/* fills one strip on the page. It repeats the set until it is wider than its frame, so the loop never shows a gap. */
-function renderStrip(host, items) {
-  const list = (items && items.length ? items : []).slice(0, 40);
+/* fills one strip on the page. mode "hold" keeps the logos in place (they still animate); anything else scrolls.
+   Scrolling repeats the set until it is wider than its frame, so the loop never shows a gap. */
+const stripMode = v => (v === "hold" ? "hold" : "scroll");
+function renderStrip(host, items, mode) {
+  const list = (items && items.length ? items : []).slice(0, 40), hold = stripMode(mode) === "hold";
   host.hidden = !list.length; if (!list.length) return;
-  const set = list.map((it, i) => `<span class="mk-i">${markSvg(it, i)}</span><span class="mk-sep">${sepSvg()}</span>`).join("");
+  host.classList.toggle("hold", hold);
   host.setAttribute("aria-label", "Collected marks: " + list.map(plainLabel).filter(Boolean).join(", "));
+  if (hold) { host.innerHTML = `<div aria-hidden="true">${list.map((it, i) => `<span class="mk-i">${markSvg(it, i)}</span>`).join("")}</div>`; return; }
+  const set = list.map((it, i) => `<span class="mk-i">${markSvg(it, i)}</span><span class="mk-sep">${sepSvg()}</span>`).join("");
   host.innerHTML = `<div aria-hidden="true">${set}${set}</div>`;
   const inner = host.firstChild, one = inner.scrollWidth / 2, need = one ? Math.ceil(host.clientWidth / one) : 1;
   if (need > 1) inner.innerHTML = set.repeat(need * 2);
@@ -6653,13 +6817,14 @@ async function loadStrips(paths) {
   if (STRIPS) return STRIPS;
   let data = null;
   try { if (!paths || paths.includes("content/strips.json")) data = JSON.parse(await getText("content/strips.json")); } catch { /* no file yet: built-in strip */ }
-  return STRIPS = { strips: { home: STRIP_DEFAULT, ...(data && data.strips && typeof data.strips === "object" ? data.strips : {}) } };
+  const ok = o => (o && typeof o === "object" && !Array.isArray(o) ? o : {});
+  return STRIPS = { strips: { home: STRIP_DEFAULT, ...ok(data && data.strips) }, modes: ok(data && data.modes) };
 }
-/* any element with data-strip="name" gets that strip. Today only the home page has one; new pages can add more. */
+/* any element with data-strip="name" gets that strip, in the way chosen for it in strips.json ("modes": { name: "hold" }) */
 async function hydrateStrips(paths, root = document) {
   const hosts = [...root.querySelectorAll("[data-strip]")]; if (!hosts.length) return;
   const d = await loadStrips(paths);
-  hosts.forEach(h => renderStrip(h, d.strips[h.dataset.strip]));
+  hosts.forEach(h => renderStrip(h, d.strips[h.dataset.strip], d.modes[h.dataset.strip]));
 }
 
 
