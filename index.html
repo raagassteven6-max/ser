@@ -1541,6 +1541,59 @@
   @keyframes mk-cut { 0%, 79% { opacity: 0; transform: none; } 80% { opacity: 1; transform: translate(.5px, 0); } 92% { opacity: 1; transform: translate(3px, 5px) rotate(18deg); } 96%, 100% { opacity: 0; transform: translate(3.4px, 6px) rotate(22deg); } }
   @keyframes mk-pe { 0%, 20% { opacity: 1; transform: none; } 40%, 52% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.5); } 76%, 100% { opacity: 1; transform: none; } }
   @keyframes mk-ash { 0%, 22% { opacity: 0; transform: none; } 28% { opacity: .95; } 44%, 50% { opacity: 0; transform: translate(var(--dx), var(--dy)); } 56% { opacity: .9; transform: translate(var(--dx), var(--dy)); } 74%, 100% { opacity: 0; transform: none; } }
+  /* ---- designs 27-32 ---- */
+  .mk .as { fill: none; stroke: var(--ac); stroke-width: .3; stroke-linecap: square; }
+  .mk .rcT { animation: mk-rct 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .rcX { transform-box: fill-box; transform-origin: 50% 0; animation: mk-rcx 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .rcY { opacity: 0; animation: mk-rcy 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .rcH { animation: mk-rch .7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .rtr { animation: mk-rtr 7s linear infinite; }
+  .mk .rtrR, .mk .rtrS, .mk .rtrK { fill: none; stroke: var(--ac); stroke-width: .35; stroke-dasharray: 2.6 1.5; }
+  .mk .rtrS { stroke: var(--cream-2); stroke-width: .25; stroke-dasharray: 1 1.2; }
+  .mk .rtrK { stroke-width: .5; stroke-dasharray: 9 6; animation: mk-spin 3.2s linear infinite; }
+  .mk .tn { transform-box: view-box; transform: scale(calc(1 - var(--k) * .03)); animation: mk-tn 6s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .tnF { stroke: var(--graph); stroke-width: .12; paint-order: stroke; }
+  .mk .bpg { fill: none; stroke: var(--cream-2); stroke-width: .15; opacity: .25; stroke-dasharray: 1 1; }
+  .mk .bpg { animation: mk-bpg 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpO { stroke-dasharray: 1 1; animation: mk-bpo 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpF { opacity: .18; animation: mk-bpf 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpt { transform-box: fill-box; transform-origin: 50% 0; }
+  .mk .bpt0 { animation: mk-bpt0 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpt1 { animation: mk-bpt1 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpt2 { animation: mk-bpt2 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpt3 { animation: mk-bpt3 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpt4 { animation: mk-bpt4 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpt5 { animation: mk-bpt5 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .bpD { transform-origin: 0 50%; animation: mk-bpd 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .mltB { transform-origin: 50% 0; animation: mk-mltb 6.5s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .mltD { opacity: 0; animation: mk-mltd 6.5s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .rpA { opacity: .7; animation: mk-rpa 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .rpS { opacity: 0; animation: mk-rps 7s linear infinite; animation-delay: calc(var(--o) * -1); }
+  .mk .rpP { opacity: 0; animation: mk-rpp 7s linear infinite; }
+  .mk .rpO { offset-distance: 0%; animation: mk-rpo 3.5s linear infinite; animation-delay: calc(var(--o) * -1); }
+  @keyframes mk-rct { 0% { clip-path: inset(-1px -1px 100% -1px); opacity: 1; animation-timing-function: steps(4, end); } 40%, 94% { clip-path: inset(-1px -1px -1px -1px); opacity: 1; } 98%, 100% { clip-path: inset(-1px -1px -1px -1px); opacity: 0; } }
+  @keyframes mk-rcx { 0%, 40% { transform: scaleY(0); } 48%, 78% { transform: scaleY(1); } 88%, 100% { transform: scaleY(0); } }
+  @keyframes mk-rcy { 0% { opacity: 1; transform: translateY(0); animation-timing-function: steps(4, end); } 40% { opacity: 1; transform: translateY(7px); } 40.1%, 100% { opacity: 0; transform: translateY(7px); } }
+  @keyframes mk-rch { from { transform: translateX(0); } to { transform: translateX(calc(var(--W) * 1px + 2px)); } }
+  @keyframes mk-rtr { 0% { transform: rotate(var(--a)); animation-timing-function: cubic-bezier(.3, 0, .2, 1); } 55%, 84% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, 1, 1); } 100% { transform: rotate(var(--a)); } }
+  @keyframes mk-spin { to { transform: rotate(360deg); } }
+  @keyframes mk-tn { 0%, 10% { transform: scale(calc(1 - var(--k) * .03)); } 35% { transform: scale(calc(1 - var(--k) * .012)); } 60% { transform: scale(calc(1 - var(--k) * .04)); } 78% { transform: scale(calc(1 - var(--k) * .012)); } 88%, 92% { transform: scale(1); } 100% { transform: scale(calc(1 - var(--k) * .03)); } }
+  @keyframes mk-bpg { 0% { stroke-dashoffset: 1; opacity: .9; } 18%, 72% { stroke-dashoffset: 0; opacity: .9; } 88%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes mk-bpo { 0%, 12% { stroke-dashoffset: 1; opacity: 1; } 40%, 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes mk-bpf { 0%, 38% { opacity: 0; } 46%, 92% { opacity: .22; } 98%, 100% { opacity: 0; } }
+  @keyframes mk-bpt0 { 0%, 34% { opacity: 0; transform: scaleY(0); } 36% { opacity: 1; transform: scaleY(1); } 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes mk-bpt1 { 0%, 36% { opacity: 0; transform: scaleY(0); } 38% { opacity: 1; transform: scaleY(1); } 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes mk-bpt2 { 0%, 38% { opacity: 0; transform: scaleY(0); } 40% { opacity: 1; transform: scaleY(1); } 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes mk-bpt3 { 0%, 40% { opacity: 0; transform: scaleY(0); } 42% { opacity: 1; transform: scaleY(1); } 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes mk-bpt4 { 0%, 42% { opacity: 0; transform: scaleY(0); } 44% { opacity: 1; transform: scaleY(1); } 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes mk-bpt5 { 0%, 44% { opacity: 0; transform: scaleY(0); } 46% { opacity: 1; transform: scaleY(1); } 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+  @keyframes mk-bpd { 0%, 46% { transform: scaleX(0); opacity: 1; } 58%, 88% { transform: scaleX(1); opacity: 1; } 94%, 100% { transform: scaleX(1); opacity: 0; } }
+  @keyframes mk-mltb { 0%, 6% { transform: scale(1, 1); animation-timing-function: ease-in-out; } 36%, 70% { transform: scale(1.07, var(--sg)); } 76%, 100% { transform: scale(1, 1); } }
+  @keyframes mk-mltd { 0%, 30% { opacity: 0; transform: translateY(0) scale(.2); } 40% { opacity: 1; transform: translateY(0) scale(1); } 46% { opacity: 1; transform: translateY(0) scale(1, 1.15); } 66% { opacity: 1; transform: translateY(9px) scale(.9, 1.5); } 69%, 100% { opacity: 0; transform: translateY(9.5px) scale(.5); } }
+  @keyframes mk-rpa { 0%, 24% { opacity: .7; } 34%, 62% { opacity: 1; } 80%, 100% { opacity: .7; } }
+  @keyframes mk-rps { 0%, 26% { opacity: 0; transform: translateX(0); } 30% { opacity: 1; transform: translateX(0); } 60% { opacity: 1; transform: translateX(calc(var(--T) * 1px)); } 64%, 100% { opacity: 0; transform: translateX(calc(var(--T) * 1px)); } }
+  @keyframes mk-rpp { 0% { opacity: 0; transform: scale(1); } 2% { opacity: 1; transform: scale(1.18); } 9%, 100% { opacity: 0; transform: scale(1); } }
+  @keyframes mk-rpo { from { offset-distance: 0%; } to { offset-distance: 100%; } }
   /* paused or reduced motion: everything holds a good-looking still frame */
   html.os.still .mk:not(.st-prev .mk), html.os.still .mk *:not(.st-prev *) { animation: none !important; }
   html.os.still .mk .sw, html.os.still .mk .dr { opacity: 1; } html.os.still .mk .bub { opacity: .8; } html.os.still .mk .g1 { transform: translate(-.5px, 0); } html.os.still .mk .g2 { transform: translate(.5px, 0); }
@@ -5920,8 +5973,8 @@ const HELP_GUIDES = [
       "Each row is one logo. Type a word, then choose a <b>Design</b> and an <b>Icon</b>, or leave both on Auto and Admin picks for you.",
       "Typing an emoji into a word turns it into a matching pixel icon. Press one in <b>Emoji that turn into pixel icons</b> to add it.",
       "Press <b>+ Add a logo</b> for more. Press <b>▶ Play animations</b> to watch them move.",
-      "To see every design, open <b>All designs</b> and press one to give it to the selected logo. There are 25 to choose from.",
-      "Under <b>How this strip shows on the page</b> choose <b>Slides across</b> (the logos travel from right to left) or <b>Stays in place</b> (they sit in a neat centred row and keep playing their animations). Each strip has its own choice, and it works on every page where you place the strip.",
+      "To see every design, open <b>All designs</b> and press one to give it to the selected logo. There are 31 to choose from.",
+      "Under <b>How this strip shows on the page</b> choose <b>Slides across</b> (the logos travel from right to left) or <b>Stays in place</b> (they sit in a neat centred row and keep playing their animations). Each strip has its own choice, and it works on every page where you place the strip. Tip: a strip named after a page (for example <b>about</b> or <b>gallery</b>) shows on that page by itself, until you set that page's layout under Page sections.",
     ],
     tip: "Animations stay paused in the editor so it's calm. Press Play, or hover a logo, to see it move. On your real site they always move.",
     go: ["strips"] },
@@ -6775,9 +6828,66 @@ const LOGO = {
     for (let k = 0; k < 5; k++) scat += `M${(r() * T.w).toFixed(1)} ${(8.6 + r() * 1.6).toFixed(1)}h.6v.6h-.6z`;
     return { w: T.w + 2, h: 11, u: .36, body: `<path class="d" style="opacity:.7" d="${scat}"/>${body}${ash}` };
   },
+  /* ---- designs 27-32: always carry the orange; with no animation they are the clean final logo ---- */
+  /* thermal receipt: a narrow word on paper, printed in passes by an orange head; the paper feeds out a little and pulls back */
+  thermal(label) {
+    const T = squash(label), sx = .7, W = T.w * sx + 7, H = 15.5; let perf = "", tail = "";
+    for (let x = 1.2; x < W - 1; x += 2.2) { perf += `M${x.toFixed(1)} .3h.9v.7h-.9z`; tail += `M${x.toFixed(1)} 1.2h.9v.7h-.9z`; }
+    const ts = fillPath(pixText("14:07").cells, Math.max(1.5, W - 13.5), 11.1, .42, .5);
+    return { w: W, h: H + 3, u: .34, body: `<rect class="c" width="${W}" height="${H}"/><path class="a" d="${perf}"/><path d="M1.5 10h${W - 3}" fill="none" stroke="var(--graph)" stroke-opacity=".35" stroke-width=".25" stroke-dasharray=".8 .6"/><g class="rcT mv"><path class="g" d="${fillPath(T.cells, 3.5, 2.6, sx, 1)}"/></g><path class="a" d="${ts}"/><g class="rcX"><rect class="c" y="${H}" width="${W}" height="2.8"/><path class="a" transform="translate(0 ${H})" d="${tail}"/></g><g class="rcY mv" style="--W:${W}"><rect class="a rcH mv" x="-2" y="2.6" width="2" height="1.75"/></g>` };
+  },
+  /* rotor: every letter is three horizontal bands that spin at their own speeds, lock into the word, then spin up again; rings sit behind, one never stops */
+  rotor(label) {
+    const T = squash(label), X = 7, Y = 5.5, turns = [2, -3, 1, -2, 3, -1], bands = [[0, 2], [3, 4], [5, 6]]; let body = "";
+    T.letters.forEach((L, i) => bands.forEach(([a, b], k) => {
+      const cells = L.cells.filter(([, y]) => y >= a && y <= b);
+      body += `<path class="${k === 1 && i % 2 === 0 ? "a" : "c"} rtr mv" style="--a:${turns[(i * 3 + k) % 6] * 360}deg" d="${fillPath(cells, X, Y)}"/>`;
+    }));
+    const cy = Y + 3.5, rings = `<circle class="rtrR rtr mv" style="--a:720deg" cx="${X + 2.5}" cy="${cy}" r="6.3"/><circle class="rtrS rtr mv" style="--a:-540deg" cx="${X + T.w / 2}" cy="${cy}" r="6.3"/><circle class="rtrK mv" cx="${X + T.w - 2.5}" cy="${cy}" r="6.3"/>`;
+    return { w: T.w + 2 * X, h: 18, u: .34, body: rings + body };
+  },
+  /* perspective tunnel: the face stays put while orange depth layers behind it squeeze toward a vanishing point and then collapse */
+  tunnel(label) {
+    const T = squash(label), X = 3, Y = 3, f = fillPath(T.cells, X, Y), vx = X + T.w / 2, vy = Y + 12.5; let layers = "";
+    for (let k = 6; k >= 1; k--) layers += `<path class="a tn" style="--k:${k};opacity:${(.9 - k * .11).toFixed(2)};transform-origin:${vx}px ${vy}px" d="${f}"/>`;
+    return { w: T.w + 2 * X, h: 16, u: .36, body: `${layers}<path class="c tnF" d="${f}"/>` };
+  },
+  /* blueprint: guide lines draw, the outlines trace, tick marks pop in, an orange dimension line sweeps; the guides then fade */
+  blueprint(label) {
+    const T = squash(label), X = 5, Y = 4, W = T.w + 2 * X, bl = Y + 7, ty = bl + 2.5, dy = bl + 7, H = 24;
+    const guides = `M0 ${Y}h${W}M0 ${bl}h${W}M0 ${Y + 3.5}h${W}M${X} 0v${H}M${X + T.w} 0v${H}`;
+    const small = Array.from({ length: 6 }, () => ""), tall = Array.from({ length: 6 }, () => "");
+    for (let k = 0, x = X; x <= X + T.w + .01; x += 2, k++) { if (k % 5 === 0) tall[k % 6] += `M${x} ${ty}v2.2`; else small[k % 6] += `M${x} ${ty}v1.1`; }
+    const dim = `M${X} ${dy}H${X + T.w}M${X} ${dy - 1.2}v2.4M${X + T.w} ${dy - 1.2}v2.4M${X + 1.5} ${dy - .9}L${X} ${dy}l1.5 .9M${X + T.w - 1.5} ${dy - .9}L${X + T.w} ${dy}l-1.5 .9`;
+    const lbl = pixText(String(Math.round(T.w * 8))), lw = lbl.w * .5;
+    const tx = (t, x, y, c) => `<path class="${c}" d="${fillPath(pixText(t).cells, x, y, .45, .45)}"/>`;
+    return { w: W, h: H, u: .34, body: `<path class="bpG bpg mv" pathLength="1" d="${guides}"/><path class="a bpF" d="${fillPath(T.cells, X, Y)}"/><path class="s bpO" pathLength="1" d="${edgePath(T.cells, X, Y)}"/>` +
+      small.map((d, k) => d ? `<path class="s bpt bpt${k}" d="${d}"/>` : "").join("") + tall.map((d, k) => d ? `<path class="as bpt bpt${k}" d="${d}"/>` : "").join("") +
+      `<g class="bpD mv"><path class="as" d="${dim}"/><path class="a" d="${fillPath(lbl.cells, X + T.w / 2 - lw / 2, dy + 1.4, .5, .5)}"/></g>` + tx("0,0", 1, .5, "d") + tx("X" + Math.round(T.w), W - 11, .5, "a") };
+  },
+  /* soft melt: crisp block letters whose orange feet sag and stretch, one drop forms and falls, then everything snaps back */
+  melt(label) {
+    const T = squash(label), r = mkRand(seedOf(label)), n = T.letters.length, drip = Math.floor(n * .55); let body = "", drop = "";
+    T.letters.forEach((L, i) => {
+      const dy = ((r() - .5) * .8).toFixed(2), top = L.cells.filter(([, y]) => y < 5), bot = L.cells.filter(([, y]) => y >= 5);
+      body += `<g transform="translate(0 ${dy})"><path class="c" stroke="var(--cream)" stroke-width=".3" stroke-linejoin="round" d="${fillPath(top, 0, 1)}"/><path class="a mltB mv" style="--sg:${(1.6 + r() * .9).toFixed(2)}" stroke="var(--ac)" stroke-width=".35" stroke-linejoin="round" d="${fillPath(bot, 0, 1)}"/></g>`;
+      if (i === drip) drop = `<g transform="translate(${L.x + 2.5} 9.2)"><path class="a mltD mv" d="M0 -1.5C.9 -.4 1.2 .4 0 1C-1.2 .4 -.9 -.4 0 -1.5z"/></g>`;
+    });
+    return { w: T.w + 2, h: 19, u: .36, body: body + drop };
+  },
+  /* radar ping: a word inside partial radar arcs, an orange dot circling it; a sweep crosses the letters and pings one of them */
+  radarping(label) {
+    const T = squash(label), n = T.letters.length, X = 8, cy = 12, rx = T.w / 2 + X, ry = 10.5, cx = rx, W = 2 * rx, m = Math.floor(n * .62);
+    const pt = (a, k) => [cx + rx * k * Math.cos(a * Math.PI / 180), cy + ry * k * Math.sin(a * Math.PI / 180)];
+    const arc = (a0, a1, k = 1) => { const [x0, y0] = pt(a0, k), [x1, y1] = pt(a1, k); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${(rx * k).toFixed(2)} ${(ry * k).toFixed(2)} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+    const outer = [[200, 250], [290, 340], [20, 70], [110, 160]].map(([a, b]) => arc(a, b)).join(""), inner = arc(215, 325, .8) + arc(35, 145, .8);
+    let ticks = ""; for (let a = 0; a < 360; a += 30) { const [x0, y0] = pt(a, 1), [x1, y1] = pt(a, 1.09); ticks += `M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}`; }
+    const L = T.letters[m], f = (L.x + 2.5) / T.w, orbit = `M${cx + rx} ${cy}A${rx} ${ry} 0 1 1 ${cx - rx} ${cy}A${rx} ${ry} 0 1 1 ${cx + rx} ${cy}`;
+    return { w: W + 2, h: 24, u: .3, body: `<path class="as rpA" d="${outer}"/><path class="s" style="stroke:var(--cream-2);stroke-width:.2;stroke-dasharray:.7 .9;opacity:.7" d="${inner}"/><path class="s" style="stroke:var(--cream-2);stroke-width:.25;opacity:.7" d="${ticks}"/><path class="c" d="${fillPath(T.cells, X, cy - 3.5)}"/><path class="a rpP mv" style="animation-delay:${((.3 + .3 * f) * 7).toFixed(2)}s" d="${fillPath(L.cells, X, cy - 3.5)}"/><g class="rpS mv" style="--T:${T.w + 2}"><rect class="a" x="${X - 1}" y="${cy - 8.5}" width="1.8" height="17" opacity=".3"/><rect class="a" x="${X - 1 + 1.4}" y="${cy - 8.5}" width=".5" height="17"/></g><circle class="a rpO" r="1.15" style="offset-path:path('${orbit}')"/>` };
+  },
 };
 const LOGO_ORDER = Object.keys(LOGO);
-const LOGO_NAMES = { plate: "Name plate", block: "3D block", bubble: "LED bounce", skid: "Skid", corner: "Corner tag", sweep: "Light sweep", neon: "Neon tube", glitch: "Glitch", wave: "Wave", stamp: "Rubber stamp", ticket: "Barcode scan", bulbs: "Marquee bulbs", tape: "Caution tape", drip: "Drip", vhs: "VHS tape", typewriter: "Typewriter", splitflap: "Split-flap board", stencil: "Stencil spray", odometer: "Odometer", scope: "Oscilloscope", loose: "Loose parts", lock: "Target lock", photocopy: "Photocopy", ticker: "Ticker tape", evaporate: "Pixel evaporation" };
+const LOGO_NAMES = { plate: "Name plate", block: "3D block", bubble: "LED bounce", skid: "Skid", corner: "Corner tag", sweep: "Light sweep", neon: "Neon tube", glitch: "Glitch", wave: "Wave", stamp: "Rubber stamp", ticket: "Barcode scan", bulbs: "Marquee bulbs", tape: "Caution tape", drip: "Drip", vhs: "VHS tape", typewriter: "Typewriter", splitflap: "Split-flap board", stencil: "Stencil spray", odometer: "Odometer", scope: "Oscilloscope", loose: "Loose parts", lock: "Target lock", photocopy: "Photocopy", ticker: "Ticker tape", evaporate: "Pixel evaporation", thermal: "Thermal receipt", rotor: "Rotor", tunnel: "Perspective tunnel", blueprint: "Blueprint", melt: "Soft melt", radarping: "Radar ping" };
 
 /* one item is { t: "Tinker Click🤖", s: "plate" (optional design), i: "robot" | "none" (optional icon) } */
 function logoOf(it, i) {
@@ -7027,7 +7137,10 @@ async function mountHomeSections(paths) {
 /* an app's main screen gets its top and bottom sections around the page's own content */
 async function mountPageSections(page, paths, stale) {
   const D = await loadSections(paths); if (stale()) return;
-  const top = slotHtml(page, "top", D), bot = slotHtml(page, "bottom", D); if (!top && !bot) return;
+  /* a page with no saved layout of its own shows the strip named after it (a strip called "about" appears on About) */
+  let top = slotHtml(page, "top", D); const bot = slotHtml(page, "bottom", D);
+  if (!D.pages[page]) { const S = await loadStrips(paths); if (stale()) return; if (S.strips[page]) top = secHtml({ type: "strip", ref: page }, D); }
+  if (!top && !bot) return;
   const mk = (pos, html) => { const d = document.createElement("div"); d.className = "sec-slot"; d.dataset.pos = pos; d.innerHTML = html; return d; };
   const nodes = [];
   if (top) { const d = mk("top", top); main.prepend(d); nodes.push(d); }
